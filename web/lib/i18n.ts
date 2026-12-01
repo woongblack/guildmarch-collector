@@ -297,7 +297,7 @@ const ko = {
   population: {
     title: "와우 포에버 인구 비율: 호드·얼라 비율과 서버 인구 현황",
     lead: (chars: string, guilds: string) => `등록 길드 ${guilds}곳, 캐릭터 ${chars}명의 진영 비율, 레벨 분포, 명예 킬, 접속 현황입니다. 블리자드 공개 데이터로 일주일에 두 번 갱신합니다.`,
-    meta: (chars: string) => `WoW 포에버 호드와 얼라이언스 비율, 레벨 분포, 명예 킬을 지역과 서버 종류별로 봅니다. 길드 캐릭터 ${chars}명 기준, 월·목요일 갱신.`,
+    meta: (chars: string, horde: string, alliance: string) => `WoW 포에버 진영 비율은 호드 ${horde}, 얼라이언스 ${alliance}입니다(길드 캐릭터 ${chars}명 기준). 지역과 서버 종류별 비율, 레벨 분포, 명예 킬도 봅니다. 월·목요일 갱신.`,
     updated: (date: string) => `${date} 기준`,
     empty: "인구 통계는 다음 갱신 뒤에 나옵니다.",
     key: "한눈에 보기",
@@ -1033,9 +1033,9 @@ const en: Dict = {
     source: "Data: Blizzard public API · surveyed by Guild March",
   },
   population: {
-    title: "WoW Forever population: Horde vs Alliance ratio by region",
+    title: "WoW Forever Horde vs Alliance population by region",
     lead: (chars: string, guilds: string) => `Faction split, level spread, honor and activity for ${chars} characters in ${guilds} registered guilds, from Blizzard's public data. Updated twice a week.`,
-    meta: (chars: string) => `WoW Forever Horde vs Alliance balance, level spread and honorable kills by region and realm type, from ${chars} guild characters. Updated Monday and Thursday.`,
+    meta: (chars: string, horde: string, alliance: string) => `Horde ${horde}, Alliance ${alliance} among ${chars} characters in tracked WoW Forever guilds. Faction ratio, level spread and honorable kills for US, EU, KR and TW PvP and Normal realms. Updated Monday and Thursday.`,
     updated: (date: string) => `Updated ${date}`,
     empty: "The population numbers appear after the next update.",
     key: "At a glance",
@@ -1772,7 +1772,7 @@ const zh: Dict = {
   population: {
     title: "WoW: Forever 人口：各伺服器部落與聯盟比例",
     lead: (chars: string, guilds: string) => `已登記的 ${guilds} 個公會、${chars} 名角色的陣營比例、等級分布、榮譽擊殺與上線情況，依暴雪公開資料每週更新兩次。`,
-    meta: (chars: string) => `WoW: Forever 部落與聯盟比例、等級分布與榮譽擊殺，依地區與伺服器類型區分。以 ${chars} 名公會角色為準，週一與週四更新。`,
+    meta: (chars: string, horde: string, alliance: string) => `WoW: Forever 陣營比例為部落 ${horde}、聯盟 ${alliance}（以 ${chars} 名公會角色為準）。也可依地區與伺服器類型查看比例、等級分布與榮譽擊殺，週一與週四更新。`,
     updated: (date: string) => `${date} 更新`,
     empty: "人口統計會在下次更新後顯示。",
     key: "重點一覽",

@@ -16,13 +16,19 @@ type Props = { params: Promise<{ lang: string }> };
 const MIN_CHARACTERS = 100;
 const shown = () => population().filter((g) => g.characters >= MIN_CHARACTERS);
 const total = (groups: PopulationGroup[]) => groups.reduce((n, g) => n + g.characters, 0);
+// The overall split, for the search snippet: people searching "horde vs alliance" want the number
+const split = (groups: PopulationGroup[]) => {
+  const all = total(groups);
+  const horde = groups.reduce((n, g) => n + g.horde, 0);
+  return [pct(horde, all), pct(all - horde, all)] as const;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const d = t(lang).population;
   const groups = shown();
-  return pageMeta(lang, "/population/", `${d.title} · ${t(lang).siteName}`, d.meta(total(groups).toLocaleString(locales[lang].intl)), { noindex: !groups.length });
+  return pageMeta(lang, "/population/", `${d.title} · ${t(lang).siteName}`, d.meta(total(groups).toLocaleString(locales[lang].intl), ...split(groups)), { noindex: !groups.length });
 }
 
 // R-36, brought forward for search (2026-11-19): the current members of registered guilds, counted
@@ -55,7 +61,7 @@ export default async function Population({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: d.title,
-    description: d.meta(num(total(groups))),
+    description: d.meta(num(total(groups)), ...split(groups)),
     url,
     inLanguage: locales[lang].hreflang,
     ...(at ? { dateModified: new Date(at).toISOString() } : {}),
