@@ -38,6 +38,8 @@ export default async function LangLayout({ children, params }: { children: React
     // The sky colour on html, so the moment before the stylesheet arrives is dark rather than white
     <html lang={locales[lang].html} style={{ backgroundColor: "#101a2e" }}>
       <head>
+        {/* The language's full-text feed of answers and reports (lib/feed.ts) */}
+        <link rel="alternate" type="application/rss+xml" title={`${t(lang).siteName} RSS`} href={`/${lang}/rss.xml`} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {fontSheets(lang).map((href) => <link key={href} rel="preload" as="style" href={href} />)}
