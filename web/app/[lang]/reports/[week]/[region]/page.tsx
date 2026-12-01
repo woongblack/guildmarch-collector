@@ -61,7 +61,7 @@ export default async function ReportPage({ params }: Props) {
       <SiteShell lang={lang} path={`/reports/${week}/${region}/`} scene="lore-archive-raid">
         <main className="page page-narrow">
           <div className="page-head"><h1>{title}</h1></div>
-          <div className="frame"><EmptyState text={d.none} /></div>
+          <div className="frame"><EmptyState text={d.none} lang={lang} /></div>
         </main>
       </SiteShell>
     );

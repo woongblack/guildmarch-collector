@@ -43,7 +43,7 @@ export default async function Weeks({ params }: Props) {
             ))}
           </ul>
         ) : (
-          <div className="frame"><EmptyState text={d.notClosed} /></div>
+          <div className="frame"><EmptyState text={d.notClosed} lang={lang} /></div>
         )}
       </main>
     </SiteShell>

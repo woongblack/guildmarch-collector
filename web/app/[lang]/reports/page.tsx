@@ -31,7 +31,7 @@ export default async function Reports({ params }: Props) {
     <SiteShell lang={lang} path="/reports/" scene="lore-archive-raid">
       <main className="page page-narrow">
         <PageHead title={d.title} lead={d.lead} sample={isSample() ? dict.site.sample : undefined} />
-        {!weeks.length && <div className="frame"><EmptyState text={d.none} /></div>}
+        {!weeks.length && <div className="frame"><EmptyState text={d.none} lang={lang} /></div>}
         {weeks.map((w) => (
           <section key={w} className="frame report-week">
             <h2 className="frame-plate">{dict.weeks.weekTitle(w)}</h2>

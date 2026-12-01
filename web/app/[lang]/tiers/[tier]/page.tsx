@@ -78,7 +78,7 @@ export default async function TierPage({ params }: Props) {
         <section className="frame" aria-labelledby="tier-holders">
           <h2 className="frame-plate" id="tier-holders">{d.holdersTitle}</h2>
           {holders.week === null ? (
-            <EmptyState text={d.noHolders} />
+            <EmptyState text={d.noHolders} lang={lang} />
           ) : holders.rows.length ? (
             <>
               <p className="finder-count">{d.holdersWeek(holders.week)}</p>

@@ -73,7 +73,7 @@ export default async function Place({ params }: Props) {
         <section className="frame" aria-labelledby="place-lord">
           <h2 className="frame-plate" id="place-lord">{d.lordTitle}</h2>
           {v.week === null ? (
-            <EmptyState text={dict.mapPage.empty} />
+            <EmptyState text={dict.mapPage.empty} lang={lang} />
           ) : (
             <>
               <p className="finder-count">{d.lordAt(v.week)}</p>

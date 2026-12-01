@@ -81,7 +81,7 @@ export default async function BadgePage({ params }: Props) {
           {!holders ? (
             <EmptyState text={d.seasonPending} />
           ) : holders.week === null ? (
-            <EmptyState text={d.noHolders} />
+            <EmptyState text={d.noHolders} lang={lang} />
           ) : holders.rows.length ? (
             <>
               <p className="finder-count">{d.holdersWeek(holders.week)}</p>

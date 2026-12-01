@@ -56,7 +56,7 @@ export default async function Week({ params }: Props) {
           {isSample() && i >= 0 && <p className="page-sample">{dict.site.sample}</p>}
         </div>
 
-        {i < 0 && <div className="frame"><EmptyState text={d.notClosed} /></div>}
+        {i < 0 && <div className="frame"><EmptyState text={d.notClosed} lang={lang} /></div>}
         {regions.map((r) => (
           <section key={r.region} className="frame" aria-labelledby={`week-${r.region}`}>
             <h2 className="frame-plate" id={`week-${r.region}`}>{dict.join.regions[r.region]}</h2>

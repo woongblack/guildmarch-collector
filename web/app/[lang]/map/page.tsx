@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { RegionPanel, RegionProvider, RegionTabs } from "@/components/RegionTabs";
 import { PageHead, SiteShell } from "@/components/SiteShell";
 import { TerritoryMapView } from "@/components/TerritoryMap";
+import { EmptyState } from "@/components/EmptyState";
 import { isLang, locales, t } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
 import { regionNames } from "@/lib/map-regions";
@@ -35,7 +36,7 @@ export default async function MapPage({ params }: Props) {
               <RegionPanel key={r} region={r}>
                 {maps.length
                   ? <TerritoryMapView lang={lang} maps={maps} regions={mapRegions()} regionNames={regionNames(lang)} labels={regionLabels()} centres={mapCentres()} />
-                  : <p className="frame page-empty">{d.empty}</p>}
+                  : <div className="frame"><EmptyState text={d.empty} lang={lang} /></div>}
               </RegionPanel>
             );
           })}
