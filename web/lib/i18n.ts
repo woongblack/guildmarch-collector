@@ -20,7 +20,7 @@ const ko = {
     homeTitle: "와우 포에버 길드 순위: 주간 길드 랭킹 · Guild March",
     // <title> only, worded the way people search (the menu, h1 and breadcrumbs keep the short names)
     pageTitles: {
-      guilds: "와우 포에버 길드 찾기: 지역·진영별 길드 목록",
+      guilds: "와우 포에버 길드 검색: 이름·지역·진영으로 길드 찾기",
       map: "와우 포에버 길드 영토 지도",
       factions: "와우 포에버 진영 통계: 호드·얼라 주간 비교",
       ranks: "와우 포에버 지역별 길드 순위: 한국·대만·북미·유럽",
@@ -30,7 +30,7 @@ const ko = {
       register: "와우 포에버 길드 등록: 무료로 주간 순위 참여",
     },
     home: "WoW 포에버(World of Warcraft: Forever) 길드 주간 순위. 길드 이름만 등록하면 레벨·업적·명예 킬로 매주 점수와 리그 순위, 등급, 영토를 자동으로 계산하는 무료 비공식 사이트입니다.",
-    guilds: "WoW 포에버 등록 길드를 지역·룰셋·진영으로 찾아 이번 주 순위, 등급, 영토를 확인하세요.",
+    guilds: "WoW 포에버 등록 길드를 이름으로 검색하거나 지역·룰셋·진영으로 찾아 이번 주 순위, 등급, 영토를 확인하세요.",
     map: "WoW 포에버 길드 영토 지도. 주가 마감될 때마다 길드가 등급만큼 땅을 넓히고 빼앗습니다. 지역·룰셋별 지도와 지역 영주를 봅니다.",
     factions: "WoW 포에버 호드와 얼라이언스 주간 비교. 등록 길드의 활동 인원, 레벨 상승, 인원당 점수, 영토 비율을 지역·룰셋별로 봅니다.",
     guide: "Guild March의 점수 산식, 리그와 순위, 배지, 길드 등급, 데이터 출처와 한계를 모두 공개합니다.",
@@ -756,7 +756,7 @@ const en: Dict = {
   meta: {
     homeTitle: "WoW Forever guild ranks: weekly guild rankings · Guild March",
     pageTitles: {
-      guilds: "Find a WoW Forever guild by region and faction",
+      guilds: "Find a WoW Forever guild: search by name, region and faction",
       map: "WoW Forever guild territory map",
       factions: "WoW Forever faction stats: Horde vs Alliance each week",
       ranks: "WoW Forever guild ranks by region: Korea, Taiwan, NA, EU",
@@ -766,7 +766,7 @@ const en: Dict = {
       register: "Add your WoW Forever guild to the weekly ranks",
     },
     home: "Weekly guild rankings for World of Warcraft: Forever. Add your guild by name and get weekly scores, league ranks, tiers and territory from levels, achievements and honorable kills. Free and unofficial.",
-    guilds: "Find registered WoW: Forever guilds by region, ruleset and faction, and see this week's rank, tier and territory.",
+    guilds: "Search registered WoW: Forever guilds by name, or browse by region, ruleset and faction, and see this week's rank, tier and territory.",
     map: "The WoW: Forever guild territory map. Each time a week closes, guilds spread out by their tier and take land. Maps and region lords by region and ruleset.",
     factions: "Horde vs Alliance in WoW: Forever, week by week: registered guilds' active members, levels gained, score per member and map land, by region and ruleset.",
     guide: "How Guild March scores guilds: the formula, leagues and ranks, badges, guild tiers, data sources and limits, all in the open.",
@@ -1491,7 +1491,7 @@ const zh: Dict = {
   meta: {
     homeTitle: "WoW: Forever 公會排名：魔獸世界每週公會排行 · Guild March",
     pageTitles: {
-      guilds: "WoW: Forever 尋找公會：依地區與陣營查看",
+      guilds: "WoW: Forever 公會搜尋：依名稱、地區與陣營尋找公會",
       map: "WoW: Forever 公會領土地圖",
       factions: "WoW: Forever 陣營統計：部落與聯盟每週比較",
       ranks: "WoW: Forever 各地區公會排名：台服、韓服、美服、歐服",
@@ -1501,7 +1501,7 @@ const zh: Dict = {
       register: "登記 WoW: Forever 公會，免費參加每週排名",
     },
     home: "WoW: Forever（魔獸世界）公會每週排名。只要登記公會名稱，就會依等級、成就與榮譽擊殺自動計算每週分數、分組排名、等級與領土。免費的非官方網站。",
-    guilds: "依地區、規則與陣營尋找已登記的 WoW: Forever 公會，查看本週排名、等級與領土。",
+    guilds: "以名稱搜尋已登記的 WoW: Forever 公會，或依地區、規則與陣營瀏覽，查看本週排名、等級與領土。",
     map: "WoW: Forever 公會領土地圖。每週結算時，公會依等級擴張並奪取土地。可依地區與規則查看地圖和地區領主。",
     factions: "WoW: Forever 部落與聯盟每週比較。依地區與規則查看已登記公會的活躍人數、提升等級、每人分數與領土比例。",
     guide: "公開 Guild March 的計分公式、分組與排名、徽章、公會等級、資料來源與限制。",

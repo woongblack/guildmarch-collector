@@ -14,7 +14,8 @@ const out = Object.fromEntries(langs.map((lang) => {
   const d = t(lang);
   return [lang, {
     siteName: d.siteName,
-    tagline: d.meta.homeTitle.split(" — ")[1],
+    // The home title without the site name at its end ("… · Guild March")
+    tagline: d.meta.homeTitle.replace(` · ${d.siteName}`, ""),
     kickers: { answers: d.answers.title, glossary: d.glossaryPage.title, tiers: d.honors.tiersTitle, badges: d.honors.badgesTitle, map: d.mapPage.title, insights: d.insights.title },
     tiers: tierSlugs.map((slug, i) => ({
       slug,
