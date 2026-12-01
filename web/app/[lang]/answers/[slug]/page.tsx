@@ -7,6 +7,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { isLang, locales, t } from "@/lib/i18n";
 import { answerBySlug, answers, categoryOf } from "@/lib/answers";
 import { liveAnswer } from "@/lib/answers-live";
+import { anchor } from "@/lib/anchor";
 import { pageMeta, pageName, SITE_URL } from "@/lib/site";
 
 // Answers about how ranks work, where a link to the ranks themselves helps most
@@ -45,6 +46,9 @@ export default async function AnswerPage({ params }: Props) {
   // Answers with figures (faction ratio, player count) open with the last update's numbers
   const live = liveAnswer(slug, lang);
   const x = live ? { ...a.text[lang], summary: live.summary, sections: [live.section, ...a.text[lang].sections] } : a.text[lang];
+  // Section ids from the English headings, in the same order
+  const liveEn = liveAnswer(slug, "en");
+  const ids = (liveEn ? [liveEn.section, ...a.text.en.sections] : a.text.en.sections).map((s, i) => anchor(s.h) || `section-${i + 1}`);
   const modified = live?.asOf ?? a.updated;
   const url = `${SITE_URL}/${lang}/answers/${slug}/`;
   const updated = new Intl.DateTimeFormat(locales[lang].intl, { year: "numeric", month: "long", day: "numeric", timeZone: live ? locales[lang].zone : "UTC" }).format(new Date(modified));
@@ -99,13 +103,13 @@ export default async function AnswerPage({ params }: Props) {
         <article className="questlog guide">
           <div className="questlog-binding" aria-hidden="true" />
           <div className="questlog-page">
-            {x.sections.map((s) => (
+            {x.sections.map((s, i) => (
               <section key={s.h}>
-                <h2>{s.h}</h2>
+                <h2 id={ids[i] ?? `section-${i + 1}`}>{s.h}</h2>
                 {s.p.map((p) => <p key={p} className="answer-text">{p}</p>)}
               </section>
             ))}
-            <h2>{d.related}</h2>
+            <h2 id="related">{d.related}</h2>
             <ul className="answer-links">
               {a.related.map((p) => <li key={p}><Link href={`/${lang}${p}`}>{pageName(lang, p)}</Link></li>)}
               {answers.filter((o) => o.slug !== slug).map((o) => (

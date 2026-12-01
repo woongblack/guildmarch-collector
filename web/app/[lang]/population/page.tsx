@@ -83,7 +83,7 @@ export default async function Population({ params }: Props) {
             <div className="questlog-page">
               {date && <p className="page-kicker">{d.updated(date)}</p>}
               <section>
-                <h2>{d.key}</h2>
+                <h2 id="at-a-glance">{d.key}</h2>
                 <ul className="pop-keys">
                   {groups.map((g) => (
                     <li key={g.region + g.ruleset}>
@@ -93,12 +93,12 @@ export default async function Population({ params }: Props) {
                 </ul>
               </section>
               <section>
-                <h2>{d.factionsH}</h2>
+                <h2 id="factions-by-realm">{d.factionsH}</h2>
                 <p className="answer-text">{d.factionsP}</p>
                 <FactionSplit lang={lang} groups={groups} />
               </section>
               <section>
-                <h2>{d.levelsH}</h2>
+                <h2 id="levels">{d.levelsH}</h2>
                 <p className="answer-text">{d.levelsP}</p>
                 <div className="pop-scroll">
                   <table className="pop-table">
@@ -115,7 +115,7 @@ export default async function Population({ params }: Props) {
                 </div>
               </section>
               <section>
-                <h2>{d.rulesetsH}</h2>
+                <h2 id="pvp-vs-normal">{d.rulesetsH}</h2>
                 <p className="answer-text">{d.rulesetsP}</p>
                 <div className="pop-scroll">
                   <table className="pop-table">
@@ -147,7 +147,7 @@ export default async function Population({ params }: Props) {
                 </div>
               </section>
               <section>
-                <h2>{d.activityH}</h2>
+                <h2 id="activity">{d.activityH}</h2>
                 <p className="answer-text">{d.activityP}</p>
                 <div className="pop-scroll">
                   <table className="pop-table">
@@ -167,7 +167,7 @@ export default async function Population({ params }: Props) {
                 </div>
               </section>
               <section>
-                <h2>{d.boardsH}</h2>
+                <h2 id="by-region-and-realm">{d.boardsH}</h2>
                 <ul className="answer-links">
                   {groups.map((g) => (
                     <li key={g.region + g.ruleset}>
@@ -180,7 +180,7 @@ export default async function Population({ params }: Props) {
                 </ul>
               </section>
               <section className="insight-method">
-                <h2>{d.method}</h2>
+                <h2 id="method">{d.method}</h2>
                 <ul>{d.methodList.map((m) => <li key={m}>{m}</li>)}</ul>
                 <p className="insight-source">{d.source}</p>
                 <p className="insight-source"><Link href={`/${lang}/factions/`}>{d.related}</Link></p>
