@@ -4,10 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/SiteShell";
-import { isLang, locales, t } from "@/lib/i18n";
+import { isLang, locales, t, type Lang } from "@/lib/i18n";
 import { answerBySlug, answers, categoryOf } from "@/lib/answers";
 import { liveAnswer } from "@/lib/answers-live";
 import { anchor } from "@/lib/anchor";
+import { insightBySlug } from "@/lib/insights";
 import { pageMeta, pageName, SITE_URL } from "@/lib/site";
 
 // Answers about how ranks work, where a link to the ranks themselves helps most
@@ -20,6 +21,15 @@ const imageOf = (lang: string, slug: string) => {
   const own = `/og/${lang}/answers/${slug}.jpg`;
   return existsSync(`${process.cwd()}/public${own}`) ? own : `/og/default-${lang}.jpg`;
 };
+
+// A related link's text: a data report or badge by its own name, other pages by the menu name
+function relatedName(lang: Lang, p: string) {
+  const report = p.match(/^\/insights\/([^/]+)\/$/);
+  if (report) return insightBySlug(report[1])?.text[lang].title ?? pageName(lang, p);
+  const badge = p.match(/^\/badges\/([^/]+)\/$/);
+  if (badge) return `${t(lang).badges[badge[1] as keyof ReturnType<typeof t>["badges"]] ?? badge[1]} · ${pageName(lang, "/badges/")}`;
+  return pageName(lang, p);
+}
 
 export const dynamicParams = false;
 
@@ -111,7 +121,7 @@ export default async function AnswerPage({ params }: Props) {
             ))}
             <h2 id="related">{d.related}</h2>
             <ul className="answer-links">
-              {a.related.map((p) => <li key={p}><Link href={`/${lang}${p}`}>{pageName(lang, p)}</Link></li>)}
+              {a.related.map((p) => <li key={p}><Link href={`/${lang}${p}`}>{relatedName(lang, p)}</Link></li>)}
               {answers.filter((o) => o.slug !== slug).map((o) => (
                 <li key={o.slug}><Link href={`/${lang}/answers/${o.slug}/`}>{o.text[lang].title}</Link></li>
               ))}

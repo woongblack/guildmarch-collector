@@ -101,6 +101,24 @@ const currentOf = (src: SiteData, region: Region) => tablesOf(src, region).at(-1
 const lastClosedOf = (src: SiteData, region: Region) => [...tablesOf(src, region)].reverse().find((t) => t.closed) ?? null;
 const guildIn = (src: SiteData, id: string) => src.guilds.find((g) => g.id === id) ?? null;
 
+// For the guild-size answer: roster sizes (characters on the roster when the open week started) of
+// the guilds found that week, smallest first, and how many guilds each league ranked in the last
+// closed week (the open week's leagues are nearly empty right after the Thursday reset). Real data only.
+export type GuildSizes = { region: Region; members: number[]; leagues: Record<League, number> | null };
+export function guildSizes(): GuildSizes[] {
+  if (isSample()) return [];
+  const src = load().ranks;
+  return regions.flatMap((region) => {
+    const open = currentOf(src, region);
+    if (!open) return [];
+    const members = open.guilds.filter((g) => g.status === "ranked" || g.status === "too-few-active").map((g) => g.members).sort((a, b) => a - b);
+    if (!members.length) return [];
+    const closed = lastClosedOf(src, region);
+    const counts = closed ? (Object.fromEntries(leagues.map((l) => [l, closed.ranked[l].length])) as Record<League, number>) : null;
+    return [{ region, members, leagues: counts }];
+  });
+}
+
 export type RankRow = {
   id: string;
   name: string;

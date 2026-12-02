@@ -174,7 +174,7 @@ export default async function Population({ params }: Props) {
                       <Link href={`/${lang}/population/${g.region}-${g.ruleset}/`}>{d.boardTitle(d.boardWhere(d.regionNames[g.region], dict.join.rulesets[g.ruleset]))}</Link>
                     </li>
                   ))}
-                  {["horde-alliance-ratio", "player-count"].map((slug) => (
+                  {["horde-alliance-ratio", "player-count", "leveling-speed", "pvp-honor-kills"].map((slug) => (
                     <li key={slug}><Link href={`/${lang}/answers/${slug}/`}>{answerBySlug(slug)!.text[lang].title}</Link></li>
                   ))}
                 </ul>

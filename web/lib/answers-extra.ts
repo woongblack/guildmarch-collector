@@ -697,10 +697,11 @@ export const extraAnswers: Answer[] = [
   },
   // The two questions most searched for (site-watch, 2026-11): faction ratio and player count. The
   // numbers come from the last update (lib/answers-live.ts adds them to the page); this text holds
-  // only what doesn't change between updates.
+  // only what doesn't change between updates. The creation-lock section restates Blizzard's EU forum
+  // post of 2026-11-10 (Kaivax, "PvP Faction Balance Updates"); change it when Blizzard changes the locks.
   {
     slug: "horde-alliance-ratio",
-    updated: "2026-11-28",
+    updated: "2026-12-03",
     related: ["/population/", "/factions/"],
     text: {
       ko: {
@@ -710,6 +711,11 @@ export const extraAnswers: Answer[] = [
           { h: "비율은 어떻게 셌나요?", p: [
             "Guild March에 등록된 길드의 현재 길드원 전체를 블리자드 공개 API로 읽고, 길드의 진영으로 호드와 얼라이언스를 나눕니다. 그래서 길드원이 많은 길드의 비중이 큽니다.",
             "부캐도 한 명으로 셉니다. 길드가 없는 캐릭터와 등록하지 않은 길드는 빠지고, 제외를 요청한 길드도 뺍니다. 캐릭터가 100명 미만인 묶음은 숫자가 크게 흔들려 싣지 않습니다.",
+          ] },
+          { h: "호드 생성 제한은 어디에 걸려 있나요?", p: [
+            "블리자드는 11월 10일 공지에서 PvP 서버의 캐릭터 생성을 지역마다 인구가 많은 진영 쪽으로 점점 어렵게 한다고 밝혔습니다. 공지 당시 대상은 북미 PvP 서버의 호드와 유럽 RP-PvP 서버의 얼라이언스였고, 유럽 PvP, 한국, 대만은 공지에 나오지 않습니다.",
+            "목표는 50/50에 가깝게 맞추는 것이고, 공지 당시 가장 기운 지역도 약 55/45였다고 합니다. 언제 풀리는지는 밝히지 않았고, 인구가 바뀌면 제한 진영이 반대로 바뀔 수 있습니다. 지금 상태는 게임의 캐릭터 생성 화면이나 블리자드 공지에서 확인해 주세요.",
+            "Guild March의 비율은 등록 길드 표본이라 블리자드가 말한 서버 전체 비율과 다릅니다. 표본에서 한 진영이 많아 보여도 그 지역에 생성 제한이 걸렸다는 뜻은 아닙니다.",
           ] },
           { h: "PvP 서버와 일반 서버를 왜 따로 보나요?", p: [
             "진영 간 전투가 있는 PvP 서버와 없는 일반 서버는 진영 쏠림이 다르게 나타날 수 있어 섞지 않고 따로 셉니다.",
@@ -731,6 +737,11 @@ export const extraAnswers: Answer[] = [
             "Every current member of each guild registered on Guild March is read from Blizzard's public API and counted under the guild's faction, so large guilds weigh more.",
             "Alts count as characters too. Characters without a guild and guilds that aren't registered are left out, as are guilds that asked to be removed. Groups under 100 characters aren't shown, since one guild would swing them.",
           ] },
+          { h: "Where is Horde character creation locked?", p: [
+            "In a November 10 post, Blizzard said character creation on PvP realms becomes increasingly difficult for the more populous faction in each region. At the time that meant Horde on North American PvP and Alliance on EU Roleplay-PvP. EU PvP, Korea and Taiwan weren't named.",
+            "The goal is as close to 50/50 as possible, and Blizzard said even the most extreme region was then at roughly 55/45. No end date was given, and the locked side can flip as populations shift. Check character creation in the game or Blizzard's posts for the current state.",
+            "Guild March's ratio is a sample of registered guilds, so it differs from the realm-wide split Blizzard describes. A faction looking bigger in the sample doesn't mean creation is locked in that region.",
+          ] },
           { h: "Why are PvP and Normal realms counted separately?", p: [
             "Factions can lean differently on PvP realms, where the factions fight, than on Normal realms, so they're never mixed.",
             "Regions are separate too. Korea, Taiwan, NA and EU are different sets of realms, so one region's ratio says nothing about another's.",
@@ -750,6 +761,11 @@ export const extraAnswers: Answer[] = [
           { h: "比例是怎麼算的？", p: [
             "以暴雪公開 API 讀取 Guild March 已登記公會的所有現有成員，依公會陣營分成部落與聯盟，所以成員多的公會比重較大。",
             "分身也算一名角色。沒有公會的角色、未登記的公會，以及申請移除的公會都不計入。角色未滿 100 名的組別數字波動太大，不予列出。",
+          ] },
+          { h: "部落角色建立限制在哪裡？", p: [
+            "暴雪在 11 月 10 日的公告中表示，PvP 伺服器會讓各地區人口較多的陣營越來越難建立角色。公告當時的對象是美服 PvP 伺服器的部落，以及歐服 RP-PvP 伺服器的聯盟；歐服 PvP、韓服、台服沒有在公告中提到。",
+            "目標是盡量接近 50/50，暴雪說公告當時最不平衡的地區也大約是 55/45。沒有公布解除時間，人口改變時，受限的陣營也可能反過來。目前的狀態請在遊戲的角色建立畫面或暴雪公告確認。",
+            "Guild March 的比例是已登記公會的樣本，和暴雪所說的整體伺服器比例不同。樣本中某個陣營看起來較多，不代表該地區有建立限制。",
           ] },
           { h: "為什麼 PvP 與一般伺服器分開看？", p: [
             "有陣營戰鬥的 PvP 伺服器與一般伺服器，陣營偏向可能不同，所以不混在一起，分開計算。",
@@ -824,6 +840,228 @@ export const extraAnswers: Answer[] = [
           ] },
           { h: "數字什麼時候更新？", p: [
             "每週一、週四 07:00（台灣時間）重新統計。登記的公會越多，樣本就越大。",
+          ] },
+        ],
+      },
+    },
+  },
+  // Questions found in search suggestions (2026-12-02) that the population and roster data can
+  // answer: level 60 and leveling speed, honorable kills on PvP realms, guild size. Current numbers
+  // come from lib/answers-live.ts; the speeds are from the leveling report measured 2026-11-17 to 20.
+  {
+    slug: "leveling-speed",
+    updated: "2026-12-03",
+    related: ["/population/", "/insights/leveling-pace-2026-11/"],
+    text: {
+      ko: {
+        title: "와우 포에버 60레벨은 몇 명이고, 레벨업은 얼마나 빠른가요?",
+        summary: "Guild March는 등록 길드 캐릭터의 레벨을 월·목요일마다 세어 60레벨 수와 레벨대 분포를 보여 줍니다. 11월 17~20일 측정에서 50레벨대 캐릭터는 3일에 중앙값 4~5레벨을 올렸고, 가장 빠른 10%는 일주일에 14~16레벨 속도였습니다.",
+        sections: [
+          { h: "레벨업은 얼마나 빠른가요?", p: [
+            "같은 캐릭터를 11월 17일과 20일 아침에 두 번 읽어 3일 동안 오른 레벨을 셌습니다. 중앙값은 50레벨대 4~5레벨, 40레벨대 4레벨, 30레벨대 3레벨, 20레벨대 1~2레벨이고, 10레벨대는 절반 넘게 한 레벨도 오르지 않았습니다.",
+            "높은 레벨이 게임에서 더 빨리 오른다는 뜻은 아닙니다. 많이 플레이하는 사람이 이미 높은 레벨에 가 있고, 낮은 레벨대에는 세워 둔 부캐가 많이 섞여 있습니다.",
+            "가장 빠른 10%는 50레벨대가 3일에 7레벨, 40레벨대가 6레벨로, 일주일이면 14~16레벨입니다. 이 속도를 그대로 이어 가면 40레벨에서 60레벨까지 1주 반 남짓입니다(단순 계산).",
+          ] },
+          { h: "60레벨까지 몇 시간이 걸리나요?", p: [
+            "플레이 시간은 공개 데이터에 없어서 Guild March는 시간으로는 알 수 없습니다. 위 숫자는 달력 기준으로 며칠 동안 몇 레벨이 올랐는지입니다.",
+          ] },
+          { h: "무엇을 셌나요?", p: [
+            "Guild March에 등록된 길드의 현재 길드원을 블리자드 공개 API로 읽습니다. 사람이 아니라 캐릭터를 세므로 부캐도 따로 셉니다.",
+            "길드가 없는 캐릭터와 등록하지 않은 길드는 빠집니다. 길드에 속한 캐릭터만 보므로 전체 평균보다 활발한 쪽으로 치우칠 수 있습니다.",
+          ] },
+          { h: "레벨은 길드 순위 점수에 어떻게 들어가나요?", p: [
+            "주가 시작될 때와 비교해 1레벨에 1점이고, 한 캐릭터가 한 주에 얻는 레벨 점수는 20점까지입니다. 60레벨에 닿으면 캐릭터당 한 번 10점을 따로 받습니다.",
+          ] },
+          { h: "숫자는 언제 바뀌나요?", p: [
+            "월요일과 목요일 08:00(한국 시간)에 다시 셉니다. 접속 중인 캐릭터의 레벨은 로그아웃한 뒤에 반영됩니다.",
+          ] },
+        ],
+      },
+      en: {
+        title: "How many WoW: Forever players are level 60, and how fast do they level?",
+        summary: "Guild March counts the levels of characters in registered guilds every Monday and Thursday and shows how many are level 60 and how the rest spread across levels. Measured from November 17 to 20, characters in their 50s gained a median of 4 to 5 levels in 3 days, and the fastest 10% were on pace for 14 to 16 levels a week.",
+        sections: [
+          { h: "How fast do characters level?", p: [
+            "The same characters were read on the mornings of November 17 and 20 and the levels gained in those 3 days counted. The median was 4 to 5 levels in the 50s, 4 in the 40s, 3 in the 30s and 1 to 2 in the 20s. More than half of the characters in their teens gained no level at all.",
+            "That doesn't mean higher levels go faster in the game. The people who play most are already high, and the low bands are full of parked alts.",
+            "The fastest 10% gained 7 levels in 3 days in the 50s and 6 in the 40s, which is 14 to 16 levels a week. At that pace, level 40 to 60 takes a little over a week and a half (a simple projection).",
+          ] },
+          { h: "How many hours does it take to reach 60?", p: [
+            "Play time isn't in the public data, so Guild March can't tell hours. The numbers above are levels gained over calendar days.",
+          ] },
+          { h: "What is counted?", p: [
+            "The current members of guilds registered on Guild March, read from Blizzard's public API. It counts characters, not people, so alts count separately.",
+            "Characters without a guild and guilds that aren't registered are left out. Only guild members are counted, so the numbers can lean more active than the whole game.",
+          ] },
+          { h: "How do levels count toward guild ranks?", p: [
+            "Each level gained since the week started is 1 point, up to 20 per character a week. Reaching level 60 adds 10 points, once per character.",
+          ] },
+          { h: "When do the numbers change?", p: [
+            "They're counted again every Monday and Thursday at 08:00 KST (Sunday and Wednesday 3 PM PT). Characters who are logged in show their new level after they log out.",
+          ] },
+        ],
+      },
+      "zh-tw": {
+        title: "WoW: Forever 有多少 60 級角色？升級速度多快？",
+        summary: "Guild March 每週一、週四統計已登記公會角色的等級，顯示 60 級的人數與各等級帶的分布。11 月 17 日到 20 日的測量中，50 多級的角色 3 天內升級的中位數是 4 到 5 級，最快的 10% 則是一週 14 到 16 級的速度。",
+        sections: [
+          { h: "升級速度有多快？", p: [
+            "在 11 月 17 日與 20 日早上讀取同一批角色兩次，計算 3 天內升了幾級。中位數是 50 多級 4 到 5 級、40 多級 4 級、30 多級 3 級、20 多級 1 到 2 級；10 多級的角色有一半以上一級都沒升。",
+            "這不代表高等級在遊戲裡升得比較快。玩得最多的人已經在高等級，低等級帶則混了很多暫時放著的分身。",
+            "最快的 10% 在 50 多級是 3 天 7 級、40 多級是 6 級，換算一週 14 到 16 級。照這個速度，從 40 級到 60 級大約一週半多一點（單純推算）。",
+          ] },
+          { h: "升到 60 級要花幾個小時？", p: [
+            "公開資料裡沒有遊戲時間，所以 Guild March 無法以小時計算。上面的數字是以日曆天數計算的升級數。",
+          ] },
+          { h: "統計的是什麼？", p: [
+            "以暴雪公開 API 讀取 Guild March 已登記公會的現有成員。統計的是角色數不是人數，分身會分開計算。",
+            "沒有公會的角色與未登記的公會不計入。因為只看公會成員，數字可能比整體平均更偏向活躍玩家。",
+          ] },
+          { h: "等級怎麼計入公會排名分數？", p: [
+            "和每週開始時相比，每升 1 級得 1 分，每個角色每週最多 20 分。達到 60 級時，每個角色另外得一次 10 分。",
+          ] },
+          { h: "數字什麼時候更新？", p: [
+            "每週一、週四 07:00（台灣時間）重新統計。上線中的角色會在登出後反映新等級。",
+          ] },
+        ],
+      },
+    },
+  },
+  {
+    slug: "pvp-honor-kills",
+    updated: "2026-12-03",
+    related: ["/badges/honor/", "/insights/honor-kills-2026-11/", "/population/"],
+    text: {
+      ko: {
+        title: "와우 포에버 PvP 서버에서는 명예 킬이 얼마나 쌓이나요?",
+        summary: "Guild March는 등록 길드 캐릭터의 누적 명예 킬을 월·목요일마다 읽어 지역과 서버 종류별로 보여 줍니다. 명예 킬은 PvP 서버의 60레벨 캐릭터에게 몰려 있고, 일반 서버에서는 드뭅니다.",
+        sections: [
+          { h: "명예 킬과 명예 점수는 같은 건가요?", p: [
+            "다릅니다. 명예 킬은 다른 진영 플레이어를 처치한 횟수로, 캐릭터 공개 프로필에 누적 수가 나옵니다. Guild March가 세는 것은 이 명예 킬뿐입니다.",
+            "게임 안에서 명예 아이템을 사는 데 쓰는 명예 점수는 Guild March가 세지 않습니다. 이 사이트의 '명예 점수'는 명예 킬로 계산한 길드 순위 점수입니다.",
+          ] },
+          { h: "60레벨이 되면 얼마나 늘어나나요?", p: [
+            "11월 17~20일 측정에서 북미 PvP 서버의 60레벨 캐릭터는 4명 중 1명이 3일 만에 명예 킬 100회를 넘겼습니다. 같은 서버 전체로는 4.7%뿐이었습니다.",
+            "한국 PvP 서버는 같은 3일 동안 100킬을 넘긴 캐릭터가 없었습니다. 당시 60레벨 비율이 2.0%로 북미 PvP 서버(4.8%)의 절반 이하여서, 만렙 구간의 전투가 적었던 것으로 보입니다.",
+          ] },
+          { h: "PvP 길드 순위는 어디서 보나요?", p: [
+            "길드 순위 점수에는 명예 킬 10회마다 1점이 들어갑니다. 한 캐릭터가 한 주에 얻는 명예 점수는 10점, 곧 100킬까지라 한 사람이 혼자 끌어올리지는 못합니다.",
+            "주가 마감되면 리그마다 인원당 명예 점수가 가장 높은 길드가 '명예 1위' 배지를 받습니다. 배지 페이지에서 지난주 명예 1위 길드를 볼 수 있습니다.",
+          ] },
+          { h: "숫자를 볼 때 무엇을 주의해야 하나요?", p: [
+            "10레벨 미만 캐릭터는 공개 프로필이 없어 명예 킬을 읽지 못하고 빠집니다. 서버 종류는 캐릭터가 속한 길드의 서버로 정합니다.",
+            "명예 킬은 로그아웃한 뒤에 공개 프로필에 반영됩니다. 갱신 시각에 접속 중이면 다음 갱신에 한꺼번에 들어갑니다. 갱신은 월요일과 목요일 08:00(한국 시간)입니다.",
+          ] },
+        ],
+      },
+      en: {
+        title: "How many honorable kills do WoW: Forever players get on PvP realms?",
+        summary: "Guild March reads the lifetime honorable kills of characters in registered guilds every Monday and Thursday and shows them by region and realm type. Honorable kills are concentrated on level 60 characters on PvP realms and are rare on Normal realms.",
+        sections: [
+          { h: "Are honorable kills the same as honor points?", p: [
+            "No. Honorable kills are how many enemy players a character has killed, and the lifetime count is on the character's public profile. That count is all Guild March reads.",
+            "Guild March doesn't count the honor points you spend on honor gear in the game. The \"honor points\" on this site are guild rank points worked out from honorable kills.",
+          ] },
+          { h: "How much do kills go up at level 60?", p: [
+            "Measured from November 17 to 20, one in four level 60 characters on NA PvP realms passed 100 honorable kills in 3 days, against 4.7% of all characters on the same realms.",
+            "On Korean PvP realms no character passed 100 kills in those 3 days. Only 2.0% were level 60 there at the time, less than half of NA PvP's 4.8%, so there was little endgame fighting yet.",
+          ] },
+          { h: "Where can I see PvP guild rankings?", p: [
+            "Guild rank points include 1 point per 10 honorable kills, up to 10 points (100 kills) per character a week, so no single player can carry a guild.",
+            "When a week closes, the guild with the most honor points per member in each league gets the Top in honor badge. The badge page lists last week's holders.",
+          ] },
+          { h: "What should I keep in mind when reading the numbers?", p: [
+            "Characters under level 10 have no public profile, so their kills can't be read and they're left out. The realm type is the one of the character's guild.",
+            "Honorable kills reach the public profile after the character logs out. A character logged in at update time shows up in full at the next update. Updates run Monday and Thursday at 08:00 KST (Sunday and Wednesday 3 PM PT).",
+          ] },
+        ],
+      },
+      "zh-tw": {
+        title: "WoW: Forever PvP 伺服器的榮譽擊殺有多少？",
+        summary: "Guild March 每週一、週四讀取已登記公會角色的累計榮譽擊殺，依地區與伺服器類型顯示。榮譽擊殺集中在 PvP 伺服器的 60 級角色，一般伺服器很少。",
+        sections: [
+          { h: "榮譽擊殺和榮譽點數一樣嗎？", p: [
+            "不一樣。榮譽擊殺是擊殺敵對陣營玩家的次數，角色公開資料裡有累計數字。Guild March 只計算這個榮譽擊殺。",
+            "遊戲中用來購買榮譽裝備的榮譽點數，Guild March 不計算。本站的「榮譽分數」是用榮譽擊殺算出的公會排名分數。",
+          ] },
+          { h: "到 60 級後會增加多少？", p: [
+            "11 月 17 日到 20 日的測量中，美服 PvP 伺服器的 60 級角色每 4 名就有 1 名在 3 天內超過 100 次榮譽擊殺；同伺服器全體只有 4.7%。",
+            "韓服 PvP 伺服器在同樣 3 天內沒有角色超過 100 次。當時那裡的 60 級比例只有 2.0%，不到美服 PvP（4.8%）的一半，滿級的戰鬥還不多。",
+          ] },
+          { h: "在哪裡看 PvP 公會排名？", p: [
+            "公會排名分數中，每 10 次榮譽擊殺得 1 分，每個角色每週最多 10 分（100 次），所以一個人無法獨自拉高公會分數。",
+            "每週結束時，各組每人榮譽分數最高的公會會得到「榮譽第一」徽章。徽章頁面可以看到上週的得主。",
+          ] },
+          { h: "看數字時要注意什麼？", p: [
+            "未滿 10 級的角色沒有公開資料，讀不到榮譽擊殺，所以不計入。伺服器類型以角色所屬公會的伺服器為準。",
+            "榮譽擊殺會在登出後反映到公開資料。更新時正在上線的角色，會在下次更新時一次計入。每週一、週四 07:00（台灣時間）更新。",
+          ] },
+        ],
+      },
+    },
+  },
+  {
+    slug: "guild-size",
+    updated: "2026-12-03",
+    related: ["/guilds/", "/insights/guild-size-and-leagues-2026-11/", "/ranks/"],
+    text: {
+      ko: {
+        title: "와우 포에버 길드는 보통 몇 명인가요?",
+        summary: "Guild March는 매주 목요일 주가 시작될 때 등록 길드의 명단 인원을 셉니다. 순위에는 명단 인원이 아니라 그 주에 접속한 10레벨 이상 활동 인원이 쓰이고, 활동 인원 5명부터 순위에 오릅니다.",
+        sections: [
+          { h: "몇 명부터 길드 순위에 오르나요?", p: [
+            "그 주에 접속한 10레벨 이상 길드원이 5명 이상이면 순위에 오릅니다. 활동 인원 5~19명은 소 리그, 20~49명은 중 리그, 50명 이상은 대 리그에서 겨룹니다.",
+            "리그는 매주 활동 인원으로 다시 정하므로 길드가 커지거나 줄면 다음 주에 다른 리그로 옮깁니다.",
+          ] },
+          { h: "작은 길드는 순위에서 불리한가요?", p: [
+            "아닙니다. 순위는 총점이 아니라 활동 인원당 점수로 매깁니다. 1주차 첫날 기준 인원당 점수 중앙값은 소 리그 2.71, 중 리그 3.02, 대 리그 3.14로 거의 같았습니다.",
+          ] },
+          { h: "명단 인원은 무엇을 센 건가요?", p: [
+            "주가 시작될 때 블리자드 공개 API의 길드 명단에 있던 캐릭터 수입니다. 부캐와 10레벨 미만 캐릭터도 한 명으로 세므로 실제 사람 수보다 많습니다.",
+            "명단 중 실제로 그 주에 접속하는 비율은 1주차 첫날 기준 50~60%였습니다.",
+          ] },
+          { h: "숫자는 언제 바뀌나요?", p: [
+            "명단 인원은 매주 목요일 08:00(한국 시간) 주가 시작될 때 정해집니다. 주중에 들어온 길드원은 다음 주부터 셉니다.",
+          ] },
+        ],
+      },
+      en: {
+        title: "How big are WoW: Forever guilds?",
+        summary: "Guild March counts the roster of each registered guild when the week starts every Thursday. Ranks use active members instead (level 10 and up and logged in that week), and a guild is ranked from 5 active members.",
+        sections: [
+          { h: "How many members does a guild need to be ranked?", p: [
+            "A guild is ranked when at least 5 members of level 10 and up log in that week. 5 to 19 active members play in the small league, 20 to 49 in the medium league and 50 or more in the large league.",
+            "Leagues are set again each week from active members, so a guild that grows or shrinks moves league the next week.",
+          ] },
+          { h: "Are small guilds at a disadvantage?", p: [
+            "No. Ranks use points per active member, not total points. On the first day of week 1 the median points per member were 2.71 in the small league, 3.02 in the medium league and 3.14 in the large league, almost the same.",
+          ] },
+          { h: "What does the roster count include?", p: [
+            "The characters on the guild roster in Blizzard's public API when the week starts. Alts and characters under level 10 count too, so it's more than the number of people.",
+            "On the first day of week 1, 50 to 60% of roster characters had logged in that week.",
+          ] },
+          { h: "When do the numbers change?", p: [
+            "Rosters are counted when the week starts, Thursday at 08:00 KST (Wednesday 3 PM PT). Members who join mid-week count from the next week.",
+          ] },
+        ],
+      },
+      "zh-tw": {
+        title: "WoW: Forever 公會通常有多少人？",
+        summary: "Guild March 在每週四一週開始時統計已登記公會的名單人數。排名用的則是活躍人數（10 級以上且當週上線的成員），活躍人數 5 名起就能上榜。",
+        sections: [
+          { h: "公會要幾個人才能上榜？", p: [
+            "當週有 5 名以上 10 級以上的成員上線就能上榜。活躍 5 到 19 名在小型組、20 到 49 名在中型組、50 名以上在大型組競爭。",
+            "分組每週依活躍人數重新決定，公會變大或變小時，下週就會換組。",
+          ] },
+          { h: "小公會在排名上吃虧嗎？", p: [
+            "不會。排名看的是每位活躍成員的平均分數，不是總分。第 1 週第一天的每人分數中位數是小型組 2.71、中型組 3.02、大型組 3.14，幾乎一樣。",
+          ] },
+          { h: "名單人數算的是什麼？", p: [
+            "一週開始時，暴雪公開 API 公會名單上的角色數。分身與未滿 10 級的角色也各算一名，所以會比實際人數多。",
+            "第 1 週第一天，名單中當週有上線的比例是 50% 到 60%。",
+          ] },
+          { h: "數字什麼時候更新？", p: [
+            "名單人數在每週四 07:00（台灣時間）一週開始時決定。週中加入的成員從下週開始計算。",
           ] },
         ],
       },
