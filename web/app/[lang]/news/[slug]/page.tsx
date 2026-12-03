@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/SiteShell";
 import { lastRun, population } from "@/lib/data";
 import { isLang, locales, t, type Lang } from "@/lib/i18n";
-import { news, newsBySlug, type News } from "@/lib/news";
+import { news, newsBySlug, newsImage, type News } from "@/lib/news";
 import { pageMeta, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const text = x.text[lang];
   return pageMeta(lang, `/news/${slug}/`, `${text.title} · ${t(lang).siteName}`, text.summary, {
     article: { published: x.date, modified: x.updated },
+    image: newsImage(slug)?.og,
   });
 }
 
@@ -49,6 +50,7 @@ export default async function NewsPost({ params }: Props) {
   const url = `${SITE_URL}/${lang}/news/${slug}/`;
   const fmt = new Intl.DateTimeFormat(locales[lang].intl, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   const stat = statLine(x, lang);
+  const img = newsImage(slug);
   const ld = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -57,7 +59,7 @@ export default async function NewsPost({ params }: Props) {
     inLanguage: locales[lang].hreflang,
     datePublished: x.date,
     dateModified: x.updated ?? x.date,
-    image: `${SITE_URL}/og/default-${lang}.jpg`,
+    image: `${SITE_URL}${img?.og ?? `/og/default-${lang}.jpg`}`,
     mainEntityOfPage: url,
     author: { "@id": `${SITE_URL}/#org` },
     publisher: { "@id": `${SITE_URL}/#org` },
@@ -76,6 +78,7 @@ export default async function NewsPost({ params }: Props) {
           <h1>{text.title}</h1>
           <p className="page-lead">{text.summary}</p>
         </div>
+        {img && <img className="news-image" src={img.page} alt="" width={1600} height={900} />}
         <article className="questlog guide">
           <div className="questlog-binding" aria-hidden="true" />
           <div className="questlog-page">

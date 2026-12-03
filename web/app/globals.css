@@ -1103,6 +1103,9 @@ html[lang="en"] .hero h1 { font-size: clamp(30px, 3.5vw, 46px); }
 .insight-method ul { margin: 0 0 8px; padding-left: 18px; color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
 .insight-source { font-size: 13px; color: var(--ink-soft); }
 .insight-card h2 { margin: 4px 0 8px; font-size: 20px; }
+.news-image, .news-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--trim); border-radius: 4px; }
+.news-image { margin: 0 0 24px; }
+.news-thumb { margin: 0 0 12px; }
 .insight-card h2 a { color: var(--gold); text-decoration: none; }
 @media (max-width: 600px) { .ichart li { grid-template-columns: 1fr auto; } .ichart-track { grid-column: 1 / -1; order: 3; } }
 

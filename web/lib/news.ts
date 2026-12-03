@@ -2,6 +2,7 @@
 // announcements that matter for guilds and ranks, and changes to the site. Each post says what
 // changes in our own words, links the official source, and adds what it means for Guild March
 // ranks; it never copies the announcement. Posts go up only after the owner has read them.
+import { existsSync } from "node:fs";
 import type { Lang } from "./i18n.ts";
 
 type Text = { title: string; summary: string; what: string[]; impact: string[] };
@@ -72,5 +73,13 @@ export const news: News[] = [
 ];
 
 export const newsBySlug = (slug: string) => news.find((x) => x.slug === slug) ?? null;
+
+// A post's picture, made by the news task (scripts/news_image.py): the wide one shown on the page,
+// and the 1200 x 630 link preview. Posts without one use the language's default preview.
+export function newsImage(slug: string) {
+  const page = `/images/news/${slug}.webp`;
+  if (!existsSync(`${process.cwd()}/public${page}`)) return null;
+  return { page, og: `/og/news/${slug}.jpg` };
+}
 // Newest first
 export const latestNews = () => [...news].sort((a, b) => b.date.localeCompare(a.date));
