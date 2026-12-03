@@ -28,7 +28,7 @@ export type Scene =
 const menu = ["guilds", "map", "population", "factions", "insights", "guide"] as const;
 // Footer: the reference pages, so every page links to every hub
 const footerLinks = [
-  ["guide", "guide"], ["answers", "answers"], ["glossary", "glossary"], ["tiers", "tiers"], ["badges", "badges"],
+  ["news", "news"], ["guide", "guide"], ["answers", "answers"], ["glossary", "glossary"], ["tiers", "tiers"], ["badges", "badges"],
   ["boards", "ranks"], ["population", "population"], ["weeks", "weeks"], ["reports", "reports"], ["characters", "characters"], ["optOut", "opt-out"],
 ] as const;
 // Second row: who runs the site and the policies (R-34)

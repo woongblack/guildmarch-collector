@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { answers } from "@/lib/answers";
 import { liveSlugs } from "@/lib/answers-live";
 import { insights } from "@/lib/insights";
+import { news } from "@/lib/news";
 import { reportList, reportNotes } from "@/lib/report";
 import { guildsSample, population, boardIndexable, boards, closedWeeks, factions, guildIds, guildIndexable, isSample, lastRun, placeIndexable, sideIndexable } from "@/lib/data";
 import { terms } from "@/lib/glossary";
@@ -61,8 +62,13 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     "/badges/",
     ...badges.map((x) => `/badges/${x}/`),
   ];
+  // The bare address is a page of its own (the English home, canonical to itself; app/(root))
+  const root = { url: `${SITE_URL}/`, lastModified: run, alternates: { languages: languageAlternates("/", SITE_URL) } };
   return [
+    root,
     ...data.map((p) => entry(p, run)),
+    ...(news.length ? entry("/news/", newest(news.map((x) => x.updated ?? x.date))) : []),
+    ...news.map((x) => entry(`/news/${x.slug}/`, new Date(x.updated ?? x.date))),
     ...entry("/insights/", newest(insights.map((x) => x.updated ?? x.date))),
     ...insights.map((x) => entry(`/insights/${x.slug}/`, new Date(x.updated ?? x.date))),
     ...entry("/answers/", newest(answers.map((a) => a.updated))),

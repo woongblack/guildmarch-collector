@@ -1,4 +1,4 @@
-// Full-text RSS per language: the answers, the data reports and the weekly reports that carry the
+// Full-text RSS per language: the news posts, the answers, the data reports and the weekly reports that carry the
 // owner's notes, the pages whose text is written rather than tables. Naver Search Advisor takes it as
 // a content feed beside the sitemap and comes back to it on its own schedule. The ranks and guild
 // pages stay out: they change with every update and the sitemap already lists them.
@@ -7,6 +7,7 @@
 import { answers } from "@/lib/answers";
 import { liveAnswer } from "@/lib/answers-live";
 import { insights } from "@/lib/insights";
+import { news } from "@/lib/news";
 import { isSample, type Region } from "@/lib/data";
 import { reportList, reportNotes } from "@/lib/report";
 import { locales, t, type Lang } from "@/lib/i18n";
@@ -51,6 +52,18 @@ function items(lang: Lang): Item[] {
     };
   });
 
+  const newsItems = news.map((n) => {
+    const x = n.text[lang];
+    const source = n.source ? `<p>${esc(d.news.source)}: <a href="${esc(n.source.url)}">${esc(n.source.name)}</a></p>` : "";
+    return {
+      title: x.title,
+      link: `${base}/news/${n.slug}/`,
+      date: n.updated ?? n.date,
+      summary: x.summary,
+      html: paras([x.summary]) + sections([{ h: d.news.what, p: x.what }, { h: d.news.impact, p: x.impact }]) + source,
+    };
+  });
+
   // Weekly reports are indexed only with the owner's notes; the same ones go in the feed
   const reportItems = isSample() ? [] : reportList().flatMap(({ week, region }) => {
     const notes = reportNotes(week, region, lang);
@@ -65,7 +78,7 @@ function items(lang: Lang): Item[] {
     }];
   });
 
-  return [...answerItems, ...insightItems, ...reportItems].sort((a, b) => b.date.localeCompare(a.date));
+  return [...newsItems, ...answerItems, ...insightItems, ...reportItems].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function rss(lang: Lang) {

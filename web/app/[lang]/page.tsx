@@ -12,6 +12,7 @@ import { RegionPanel, RegionProvider, RegionTabs } from "@/components/RegionTabs
 import { SiteShell } from "@/components/SiteShell";
 import { isLang, locales, t, updatedAt } from "@/lib/i18n";
 import { insights } from "@/lib/insights";
+import { latestNews } from "@/lib/news";
 import { answerBySlug } from "@/lib/answers";
 import { pageMeta } from "@/lib/site";
 import { isSample, lastRun, rankView, shownRegions, type Region } from "@/lib/data";
@@ -40,6 +41,9 @@ export default async function Landing({ params }: { params: Promise<{ lang: stri
     const live = d.rank.live(w, updatedAt(lang, run));
     return v?.firstDay ? `${live} · ${d.rank.firstDay}` : live;
   };
+  // The newest news posts, dated, so the home page shows the site is kept up
+  const posts = latestNews().slice(0, 3);
+  const newsDate = new Intl.DateTimeFormat(locales[lang].intl, { month: "long", day: "numeric", timeZone: "UTC" });
   // The newest reports, so the guides are one click from the home page
   const reports = [...insights].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
   // The questions people search for most, linked from the home page so they're found and crawled first
@@ -130,6 +134,21 @@ export default async function Landing({ params }: { params: Promise<{ lang: stri
             </ul>
           </aside>
         </section>
+
+        {posts.length > 0 && (
+          <section className="home-reports home-news" aria-labelledby="news-title">
+            <h2 id="news-title">{d.news.homeKicker}</h2>
+            <ul>
+              {posts.map((x) => (
+                <li key={x.slug}>
+                  <time dateTime={x.date}>{newsDate.format(new Date(x.date))}</time> <Link href={`/${lang}/news/${x.slug}/`}>{x.text[lang].title}</Link>
+                  <p>{x.text[lang].summary}</p>
+                </li>
+              ))}
+            </ul>
+            <Link className="link-quiet" href={`/${lang}/news/`}>{d.news.all} →</Link>
+          </section>
+        )}
 
         <section className="home-reports" aria-labelledby="reports-title">
           <h2 id="reports-title">{d.insights.homeKicker}</h2>

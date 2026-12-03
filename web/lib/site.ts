@@ -6,10 +6,13 @@ import { langs, locales, t, type Lang } from "./i18n.ts";
 
 export const SITE_URL = "https://guildmarch.com";
 // hreflang map for a path: every language version plus English as the default
+// x-default is English, except for the home page, whose default is the bare address: it serves the
+// English home as its own page (canonical to itself), so Google reads it as the domain's home page
+// and takes the site name from it
 export function languageAlternates(path: string, base = "") {
   return {
     ...Object.fromEntries(langs.map((l) => [locales[l].hreflang, `${base}/${l}${path}`])),
-    "x-default": `${base}/en${path}`,
+    "x-default": path === "/" ? `${base}/` : `${base}/en${path}`,
   };
 }
 
@@ -88,7 +91,7 @@ export function pageName(lang: Lang, path: string) {
   const names: Record<string, string> = {
     "/": s.home, "/guide/": s.guide, "/ranks/": s.boards, "/map/": s.map, "/factions/": s.factions,
     "/guilds/": s.guilds, "/register/": s.register, "/weeks/": s.weeks, "/opt-out/": s.optOut,
-    "/glossary/": s.glossary, "/answers/": s.answers, "/reports/": s.reports, "/characters/": s.characters, "/insights/": s.insights, "/population/": s.population, "/tiers/": s.tiers, "/badges/": s.badges,
+    "/glossary/": s.glossary, "/answers/": s.answers, "/reports/": s.reports, "/characters/": s.characters, "/insights/": s.insights, "/news/": s.news, "/population/": s.population, "/tiers/": s.tiers, "/badges/": s.badges,
     "/about/": s.about, "/contact/": s.contact, "/privacy/": s.privacy, "/terms/": s.terms,
   };
   return names[path] ?? path;

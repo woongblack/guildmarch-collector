@@ -418,6 +418,9 @@ html[lang="en"] .hero h1 { font-size: clamp(30px, 3.5vw, 46px); }
 .home-reports li a:hover { text-decoration: underline; }
 .home-reports li p { margin-top: 4px; font-size: 15px; line-height: 1.5; }
 .home-reports + .home-questions { margin-top: -40px; }
+/* News dates sit before the title, small and muted, so the block reads as dated posts */
+.home-news li time { display: block; font-size: 13px; letter-spacing: .04em; opacity: .75; margin-bottom: 2px; }
+.home-news + .home-reports { margin-top: -40px; }
 
 /* Register */
 .join { max-width: 680px; margin: 0 auto 72px; padding: 44px 34px 28px; text-align: center; scroll-margin-top: 28px; }
