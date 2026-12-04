@@ -10,7 +10,8 @@ import type { PopulationGroup } from "@/lib/site-data";
 
 export const liveSlugs = new Set(["horde-alliance-ratio", "player-count", "leveling-speed", "pvp-honor-kills", "guild-size"]);
 
-type Live = { summary: string; section: { h: string; p: string[] }; asOf: string };
+// title: the search result title with the current figure, for the answers whose searches want a number
+type Live = { summary: string; section: { h: string; p: string[] }; asOf: string; title?: string };
 
 // Same rounding as the population page: one decimal under 10%, whole numbers above
 const pct = (n: number, of: number) => {
@@ -41,6 +42,8 @@ export function liveAnswer(slug: string, lang: Lang): Live | null {
   const num = (n: number) => n.toLocaleString(locales[lang].intl);
   const date = new Intl.DateTimeFormat(locales[lang].intl, { year: "numeric", month: "long", day: "numeric", timeZone: locales[lang].zone }).format(new Date(run));
   const asOf = new Date(run).toISOString();
+  // Month and day for search titles, where the year only takes room
+  const day = new Intl.DateTimeFormat(locales[lang].intl, { month: lang === "en" ? "short" : "long", day: "numeric", timeZone: locales[lang].zone }).format(new Date(run));
 
   if (slug === "horde-alliance-ratio") {
     // Groups too small for their own page swing with one guild, so they're left out here too
@@ -62,21 +65,24 @@ export function liveAnswer(slug: string, lang: Lang): Live | null {
     const text = {
       ko: {
         summary: `${date} 기준 Guild March 등록 길드 캐릭터 ${num(n)}명 가운데 호드 길드가 ${H}, 얼라이언스 길드가 ${A}입니다.${spread ? ` 인구 불균형이 가장 큰 곳은 ${where(most)}로 ${s}가 ${mostShare}이고, 가장 고른 곳은 ${where(even)}(호드 ${pct(even.horde, even.characters)})입니다.` : ""} 서버 전체가 아니라 등록 길드 표본이라 실제 비율과 다를 수 있습니다.`,
+        title: `와우 포에버 호드 얼라 비율: 호드 ${H}, 얼라이언스 ${A} (${day} 기준)`,
         h: "지역·서버별 호드와 얼라이언스 비율은?",
         row: (r: (typeof rows)[number]) => `${r.where}: 호드 ${r.h}, 얼라이언스 ${r.a} (캐릭터 ${r.n}명)`,
       },
       en: {
         summary: `As of ${date}, ${H} of the ${num(n)} characters in guilds registered on Guild March are in Horde guilds and ${A} in Alliance guilds.${spread ? ` The biggest imbalance is on ${where(most)}, where ${s} is ${mostShare}; the most even is ${where(even)} (Horde ${pct(even.horde, even.characters)}).` : ""} It's a sample of registered guilds, not whole realms, so the real ratio can differ.`,
+        title: `WoW Forever Horde vs Alliance ratio: ${H} Horde, ${A} Alliance (${day})`,
         h: "What is the Horde vs Alliance ratio in each region and realm type?",
         row: (r: (typeof rows)[number]) => `${r.where}: Horde ${r.h}, Alliance ${r.a} (${r.n} characters)`,
       },
       "zh-tw": {
         summary: `截至 ${date}，Guild March 已登記公會的 ${num(n)} 名角色中，部落公會佔 ${H}，聯盟公會佔 ${A}。${spread ? `人口最不平衡的是${where(most)}，${s}佔 ${mostShare}；最平均的是${where(even)}（部落 ${pct(even.horde, even.characters)}）。` : ""}這是已登記公會的樣本，不是整個伺服器，實際比例可能不同。`,
+        title: `WoW: Forever 部落與聯盟比例：部落 ${H}、聯盟 ${A}（${day}）`,
         h: "各地區與伺服器的部落與聯盟比例是多少？",
         row: (r: (typeof rows)[number]) => `${r.where}：部落 ${r.h}，聯盟 ${r.a}（角色 ${r.n} 名）`,
       },
     }[lang];
-    return { summary: text.summary, section: { h: text.h, p: rows.map(text.row) }, asOf };
+    return { summary: text.summary, section: { h: text.h, p: rows.map(text.row) }, asOf, title: text.title };
   }
 
   if (slug === "leveling-speed") {
@@ -187,19 +193,22 @@ export function liveAnswer(slug: string, lang: Lang): Live | null {
   const text = {
     ko: {
       summary: `블리자드는 WoW 포에버의 서버별 인구수를 공개하지 않아 정확한 전체 인구수는 알 수 없습니다. Guild March가 ${date}에 센 등록 길드 ${num(guilds)}곳의 캐릭터는 ${num(n)}명이고, 그중 60레벨은 ${num(at60)}명입니다. 길드가 없는 캐릭터와 등록하지 않은 길드는 빠지므로 전체 인구의 일부입니다.`,
+      title: `와우 포에버 인구수: 길드 캐릭터 ${num(n)}명 (${day} 기준)`,
       h: "지역별로는 몇 명인가요?",
       row: (r: Row) => `${r.name}: 캐릭터 ${num(r.n)}명(길드 ${num(r.g)}곳), 60레벨 ${r.at60}`,
     },
     en: {
       summary: `Blizzard doesn't publish population numbers for WoW: Forever realms, so the exact total isn't known. On ${date}, Guild March counted ${num(n)} characters in ${num(guilds)} registered guilds, ${num(at60)} of them at level 60. Characters without a guild and guilds that aren't registered are left out, so this is part of the population.`,
+      title: `How many people play WoW: Forever? ${num(n)} characters counted (${day})`,
       h: "How many characters are there in each region?",
       row: (r: Row) => `${r.name}: ${num(r.n)} characters in ${num(r.g)} guilds, ${r.at60} at level 60`,
     },
     "zh-tw": {
       summary: `暴雪沒有公布 WoW: Forever 各伺服器的人口數，所以無法得知確切的總人數。Guild March 在 ${date} 統計的 ${num(guilds)} 個已登記公會共有 ${num(n)} 名角色，其中 60 級 ${num(at60)} 名。沒有公會的角色與未登記的公會不計入，所以這只是人口的一部分。`,
+      title: `WoW: Forever 有多少玩家？已統計 ${num(n)} 名角色（${day}）`,
       h: "各地區有多少角色？",
       row: (r: Row) => `${r.name}：角色 ${num(r.n)} 名（公會 ${num(r.g)} 個），60 級 ${r.at60}`,
     },
   }[lang];
-  return { summary: text.summary, section: { h: text.h, p: regions.map(text.row) }, asOf };
+  return { summary: text.summary, section: { h: text.h, p: regions.map(text.row) }, asOf, title: text.title };
 }

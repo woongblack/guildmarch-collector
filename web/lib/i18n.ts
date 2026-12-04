@@ -32,6 +32,7 @@ const ko = {
     },
     home: "WoW 포에버(World of Warcraft: Forever) 길드 주간 순위. 길드 이름만 등록하면 레벨·업적·명예 킬로 매주 점수와 리그 순위, 등급, 영토를 자동으로 계산하는 무료 비공식 사이트입니다.",
     guilds: "WoW 포에버 등록 길드를 이름으로 검색하거나 지역·룰셋·진영으로 찾아 이번 주 순위, 등급, 영토를 확인하세요.",
+    guildsTitle: (n: string) => `와우 포에버 길드 검색: 등록 길드 ${n}곳을 이름·지역·진영으로 찾기`,
     map: "WoW 포에버 길드 영토 지도. 주가 마감될 때마다 길드가 등급만큼 땅을 넓히고 빼앗습니다. 지역·룰셋별 지도와 지역 영주를 봅니다.",
     factions: "WoW 포에버 호드와 얼라이언스 주간 비교. 등록 길드의 활동 인원, 레벨 상승, 인원당 점수, 영토 비율을 지역·룰셋별로 봅니다.",
     guide: "Guild March의 점수 산식, 리그와 순위, 배지, 길드 등급, 데이터 출처와 한계를 모두 공개합니다.",
@@ -298,6 +299,8 @@ const ko = {
   },
   population: {
     title: "와우 포에버 인구 비율: 호드·얼라 비율과 서버 인구 현황",
+    // The <title> in search results: the query words people use plus the current numbers
+    metaTitle: (chars: string, horde: string, alliance: string) => `와우 포에버 인구수·호드 얼라 비율: 호드 ${horde}, 얼라 ${alliance} (캐릭터 ${chars}명)`,
     lead: (chars: string, guilds: string) => `등록 길드 ${guilds}곳, 캐릭터 ${chars}명의 진영 비율, 레벨 분포, 명예 킬, 접속 현황입니다. 블리자드 공개 데이터로 일주일에 두 번 갱신합니다.`,
     meta: (chars: string, horde: string, alliance: string) => `WoW 포에버 진영 비율은 호드 ${horde}, 얼라이언스 ${alliance}입니다(길드 캐릭터 ${chars}명 기준). 지역과 서버 종류별 비율, 레벨 분포, 명예 킬도 봅니다. 월·목요일 갱신.`,
     updated: (date: string) => `${date} 기준`,
@@ -329,6 +332,7 @@ const ko = {
     regionNames: { kr: "한국", tw: "대만", us: "북미", eu: "유럽" },
     boardWhere: (region: string, ruleset: string) => `${region} ${ruleset} 서버`,
     boardTitle: (where: string) => `와우 포에버 ${where} 인구: 호드·얼라 비율`,
+    boardMetaTitle: (where: string, horde: string, alliance: string) => `와우 포에버 ${where} 인구: 호드 ${horde}, 얼라 ${alliance}`,
     boardMeta: (where: string, horde: string, chars: string) => `WoW 포에버 ${where} 호드·얼라이언스 비율(호드 ${horde}), 레벨 분포, 60레벨 비율, 명예 킬. 길드 캐릭터 ${chars}명 기준, 월·목요일 갱신.`,
     boardLead: (chars: string, guilds: string) => `등록 길드 ${guilds}곳, 캐릭터 ${chars}명 기준입니다. 블리자드 공개 데이터로 일주일에 두 번 갱신합니다.`,
     boardSummary: (where: string, horde: string, alliance: string) => `${where}의 길드 캐릭터는 호드 ${horde}, 얼라이언스 ${alliance}입니다.`,
@@ -787,6 +791,7 @@ const en: Dict = {
     },
     home: "Weekly guild rankings for World of Warcraft: Forever. Add your guild by name and get weekly scores, league ranks, tiers and territory from levels, achievements and honorable kills. Free and unofficial.",
     guilds: "Search registered WoW: Forever guilds by name, or browse by region, ruleset and faction, and see this week's rank, tier and territory.",
+    guildsTitle: (n: string) => `Find a WoW Forever guild: search ${n} guilds by name, region and faction`,
     map: "The WoW: Forever guild territory map. Each time a week closes, guilds spread out by their tier and take land. Maps and region lords by region and ruleset.",
     factions: "Horde vs Alliance in WoW: Forever, week by week: registered guilds' active members, levels gained, score per member and map land, by region and ruleset.",
     guide: "How Guild March scores guilds: the formula, leagues and ranks, badges, guild tiers, data sources and limits, all in the open.",
@@ -1053,6 +1058,8 @@ const en: Dict = {
   },
   population: {
     title: "WoW Forever Horde vs Alliance population by region",
+    // The <title> in search results: the query words people use plus the current numbers
+    metaTitle: (chars: string, horde: string, alliance: string) => `WoW Forever population: ${horde} Horde vs ${alliance} Alliance (${chars} characters)`,
     lead: (chars: string, guilds: string) => `Faction split, level spread, honor and activity for ${chars} characters in ${guilds} registered guilds, from Blizzard's public data. Updated twice a week.`,
     meta: (chars: string, horde: string, alliance: string) => `Horde ${horde}, Alliance ${alliance} among ${chars} characters in tracked WoW Forever guilds. Faction ratio, level spread and honorable kills for US, EU, KR and TW PvP and Normal realms. Updated Monday and Thursday.`,
     updated: (date: string) => `Updated ${date}`,
@@ -1084,6 +1091,7 @@ const en: Dict = {
     regionNames: { kr: "Korea", tw: "Taiwan", us: "NA", eu: "EU" },
     boardWhere: (region: string, ruleset: string) => `${region} ${ruleset}`,
     boardTitle: (where: string) => `WoW Forever ${where} population: Horde vs Alliance ratio`,
+    boardMetaTitle: (where: string, horde: string, alliance: string) => `WoW Forever ${where} population: ${horde} Horde vs ${alliance} Alliance`,
     boardMeta: (where: string, horde: string, chars: string) => `WoW Forever ${where} realms: Horde vs Alliance ratio (${horde} Horde), level spread, share at 60 and honorable kills, from ${chars} guild characters. Updated Monday and Thursday.`,
     boardLead: (chars: string, guilds: string) => `From ${chars} characters in ${guilds} registered guilds, read from Blizzard's public data twice a week.`,
     boardSummary: (where: string, horde: string, alliance: string) => `Guild characters on ${where} realms are ${horde} Horde and ${alliance} Alliance.`,
@@ -1541,6 +1549,7 @@ const zh: Dict = {
     },
     home: "WoW: Forever（魔獸世界）公會每週排名。只要登記公會名稱，就會依等級、成就與榮譽擊殺自動計算每週分數、分組排名、等級與領土。免費的非官方網站。",
     guilds: "以名稱搜尋已登記的 WoW: Forever 公會，或依地區、規則與陣營瀏覽，查看本週排名、等級與領土。",
+    guildsTitle: (n: string) => `WoW: Forever 公會搜尋：從 ${n} 個已登記公會依名稱、地區與陣營尋找`,
     map: "WoW: Forever 公會領土地圖。每週結算時，公會依等級擴張並奪取土地。可依地區與規則查看地圖和地區領主。",
     factions: "WoW: Forever 部落與聯盟每週比較。依地區與規則查看已登記公會的活躍人數、提升等級、每人分數與領土比例。",
     guide: "公開 Guild March 的計分公式、分組與排名、徽章、公會等級、資料來源與限制。",
@@ -1807,6 +1816,8 @@ const zh: Dict = {
   },
   population: {
     title: "WoW: Forever 人口：各伺服器部落與聯盟比例",
+    // The <title> in search results: the query words people use plus the current numbers
+    metaTitle: (chars: string, horde: string, alliance: string) => `WoW: Forever 人口與陣營比例：部落 ${horde}、聯盟 ${alliance}（${chars} 名角色）`,
     lead: (chars: string, guilds: string) => `已登記的 ${guilds} 個公會、${chars} 名角色的陣營比例、等級分布、榮譽擊殺與上線情況，依暴雪公開資料每週更新兩次。`,
     meta: (chars: string, horde: string, alliance: string) => `WoW: Forever 陣營比例為部落 ${horde}、聯盟 ${alliance}（以 ${chars} 名公會角色為準）。也可依地區與伺服器類型查看比例、等級分布與榮譽擊殺，週一與週四更新。`,
     updated: (date: string) => `${date} 更新`,
@@ -1838,6 +1849,7 @@ const zh: Dict = {
     regionNames: { kr: "韓服", tw: "台服", us: "美服", eu: "歐服" },
     boardWhere: (region: string, ruleset: string) => `${region} ${ruleset} 伺服器`,
     boardTitle: (where: string) => `WoW: Forever ${where}人口：部落與聯盟比例`,
+    boardMetaTitle: (where: string, horde: string, alliance: string) => `WoW: Forever ${where}人口：部落 ${horde}、聯盟 ${alliance}`,
     boardMeta: (where: string, horde: string, chars: string) => `WoW: Forever ${where}的部落與聯盟比例（部落 ${horde}）、等級分布、60 級比例與榮譽擊殺。以 ${chars} 名公會角色計算，週一與週四更新。`,
     boardLead: (chars: string, guilds: string) => `以已登記的 ${guilds} 個公會、${chars} 名角色計算，每週兩次以暴雪公開資料更新。`,
     boardSummary: (where: string, horde: string, alliance: string) => `${where}的公會角色中，部落佔 ${horde}，聯盟佔 ${alliance}。`,

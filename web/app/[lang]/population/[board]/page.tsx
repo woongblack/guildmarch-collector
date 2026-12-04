@@ -37,7 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = t(lang).population;
   const where = whereOf(lang, b);
   const g = b.group;
-  return pageMeta(lang, `/population/${board}/`, `${d.boardTitle(where)} · ${t(lang).siteName}`,
+  // The search result title carries the split; the page heading stays boardTitle
+  const title = g ? d.boardMetaTitle(where, pct(g.horde, g.characters), pct(g.characters - g.horde, g.characters)) : d.boardTitle(where);
+  return pageMeta(lang, `/population/${board}/`, `${title} · ${t(lang).siteName}`,
     g ? d.boardMeta(where, pct(g.horde, g.characters), g.characters.toLocaleString(locales[lang].intl)) : d.tooFew,
     { noindex: !g });
 }

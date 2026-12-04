@@ -28,7 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLang(lang)) return {};
   const d = t(lang).population;
   const groups = shown();
-  return pageMeta(lang, "/population/", `${d.title} · ${t(lang).siteName}`, d.meta(total(groups).toLocaleString(locales[lang].intl), ...split(groups)), { noindex: !groups.length });
+  const chars = total(groups).toLocaleString(locales[lang].intl);
+  // The search result title carries the numbers too; the page heading stays d.title
+  const title = groups.length ? d.metaTitle(chars, ...split(groups)) : d.title;
+  return pageMeta(lang, "/population/", `${title} · ${t(lang).siteName}`, d.meta(chars, ...split(groups)), { noindex: !groups.length });
 }
 
 // R-36, brought forward for search (2026-11-19): the current members of registered guilds, counted
