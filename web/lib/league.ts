@@ -157,7 +157,10 @@ export function scoreGuild(
   if (g.registeredAt > weekStart) {
     return { ...base, members: 0, active: 0, parts: empty, total: 0, perMember: 0, league: null, status: "pending", members_detail: [] };
   }
-  const startView = g.views[startDay];
+  // The week starts from the run on its first day, or the last run in the week before when that
+  // run was missed (2026-11-26 had none, and week 2 scored zero for every guild)
+  let startView = g.views[startDay];
+  for (let d = startDay - 1; !startView && d >= Math.max(0, startDay - 7); d--) startView = g.views[d];
   if (!startView?.roster) {
     return { ...base, members: 0, active: 0, parts: empty, total: 0, perMember: 0, league: null, status: "not-found", members_detail: [] };
   }
