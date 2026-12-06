@@ -496,6 +496,7 @@ export const extraAnswers: Answer[] = [
       },
       en: {
         title: "What happens to our rank if a change in active members moves us to another league?",
+        metaTitle: "What happens to our rank if we move league?",
         summary: "Leagues are set each week from that week's active members. In a week a guild changes league, it's ranked within the new league, the table shows it as moved instead of up or down, and it can't earn the Biggest climb badge that week.",
         sections: [
           { h: "How is the league set?", p: [
@@ -648,48 +649,63 @@ export const extraAnswers: Answer[] = [
   },
   {
     slug: "dungeons-and-raids",
-    updated: "2026-11-24",
+    updated: "2026-12-06",
     related: ["/guide/", "/"],
     text: {
       ko: {
         title: "던전과 레이드는 점수에 들어가나요?",
-        summary: "아직 따로 세지 않습니다. 지금 점수는 레벨, 60레벨 달성, 업적, 명예 킬 네 가지입니다. 던전이나 레이드에서 얻은 업적은 업적 점수로 들어가고, 우두머리 처치 점수는 레이드가 열리는 12월 9일 뒤에 넣을 예정입니다.",
+        summary: "12월 10일 4주차부터 들어갑니다. 주 시작 때 60레벨인 캐릭터가 60레벨 던전의 마지막 보스를 잡으면 1회에 2점(캐릭터당 주 10점까지), 레이드 보스를 잡으면 1마리에 1점입니다. 던전이나 레이드에서 얻은 업적은 지금처럼 업적 점수로 셉니다.",
         sections: [
-          { h: "지금은 무엇을 세나요?", p: [
-            "레벨 1에 1점(캐릭터당 주 20점까지), 60레벨 달성 10점, 업적 하나에 5점(상한 없음), 명예 킬 10회에 1점(캐릭터당 주 10점까지)입니다.",
-            "던전과 레이드에서 얻은 업적도 다른 업적과 똑같이 하나에 5점으로 셉니다.",
+          { h: "무엇을 세나요?", p: [
+            "60레벨 던전의 마지막 보스 처치 1회에 2점, 캐릭터당 주 10점까지입니다. 낮은 던전은 60레벨이 혼자 몇 분 만에 돌 수 있어서 세지 않습니다.",
+            "세는 던전은 7곳입니다. 검은바위 나락, 검은바위 첨탑 하층, 검은바위 첨탑 상층, 혈투의 전장, 스칼로맨스, 스트라솔름, 그리고 포에버의 새 던전 Shaper's Terrace입니다. 혈투의 전장과 스트라솔름은 통계에 보스가 하나씩만 있어서 그 보스(고르독 왕, 리븐데어 남작)를 잡아야 셉니다.",
+            "레이드 보스 처치 1마리에 1점입니다. 레이드는 매주 귀속이 초기화되므로 같은 보스는 주에 한 번까지 셉니다.",
+            "주 시작 때 이미 60레벨인 캐릭터만 셉니다. 60레벨까지 가는 동안 도는 던전은 레벨 점수로 이미 들어갑니다.",
           ] },
-          { h: "던전·레이드 처치는 언제부터 세나요?", p: [
-            "던전·레이드 처치 점수는 12월 9일 레이드 개방 뒤에 넣을 예정입니다. 60레벨 근처에서 레벨 점수가 줄어드는 것을 채우려는 것입니다.",
-            "점수 방식은 아직 정하지 않았습니다. 정해지면 규칙 안내와 첫 화면 점수표에 먼저 공개합니다.",
+          { h: "처치 수는 어디서 읽나요?", p: [
+            "블리자드 공개 API의 캐릭터 통계 중 \"던전 및 공격대\"에 보스별 누적 처치 수가 있습니다. 주 시작 때와 지금의 차이를 셉니다. 명예 킬과 같은 방식입니다.",
+            "통계는 월요일과 목요일 갱신 때 읽습니다. 갱신 시각에 접속해 있으면 접속을 끝낸 뒤 다음 갱신에 반영됩니다.",
+          ] },
+          { h: "다른 점수는 그대로인가요?", p: [
+            "그대로입니다. 레벨 1에 1점(캐릭터당 주 20점까지), 60레벨 달성 10점, 업적 하나에 5점(상한 없음), 명예 킬 10회에 1점(캐릭터당 주 10점까지)입니다.",
           ] },
         ],
       },
       en: {
         title: "Do dungeons and raids count toward the score?",
-        summary: "Not on their own yet. The score has four parts today: levels, reaching level 60, achievements and honorable kills. Achievements earned in dungeons and raids count as achievements, and boss kill points are planned for after raids open on December 9.",
+        summary: "Yes, from week 4, starting December 10. For characters already level 60 when the week starts, each last-boss kill in a level-60 dungeon is worth 2 points (up to 10 per character a week) and each raid boss kill is worth 1. Achievements earned in dungeons and raids still count as achievements.",
         sections: [
-          { h: "What counts now?", p: [
-            "1 point per level (up to 20 per character a week), 10 for reaching level 60, 5 per achievement (no limit) and 1 per 10 honorable kills (up to 10 per character a week).",
-            "Achievements earned in dungeons and raids are worth 5 points each, like any other achievement.",
+          { h: "What counts?", p: [
+            "2 points per last-boss kill in a level-60 dungeon, up to 10 per character a week. Lower dungeons don't count, since a level-60 character can clear them alone in minutes.",
+            "Seven dungeons count: Blackrock Depths, Lower Blackrock Spire, Upper Blackrock Spire, Dire Maul, Scholomance, Stratholme and Forever's new Shaper's Terrace. Dire Maul and Stratholme have only one boss in the statistics, so the kill counts only for that boss (King Gordok, Baron Rivendare).",
+            "1 point per raid boss kill. Raid lockouts reset every week, so each boss counts once a week.",
+            "Only characters already level 60 when the week starts count. Dungeons run on the way to 60 already score as levels.",
           ] },
-          { h: "When will dungeon and raid kills count?", p: [
-            "Dungeon and raid kill points are planned for after raids open on December 9, to make up for level points drying up near level 60.",
-            "How they'll be scored isn't decided yet. Once it is, it goes up on the rules page and the landing page's scoring table first.",
+          { h: "Where do the kill counts come from?", p: [
+            "The character statistics in Blizzard's public API list lifetime kills for each boss under \"Dungeons & Raids\". The score is the difference between the start of the week and now, the same way honorable kills work.",
+            "Statistics are read in the Monday and Thursday updates. A character logged in at update time shows up after logging out, at the next update.",
+          ] },
+          { h: "Do the other points change?", p: [
+            "No. 1 point per level (up to 20 per character a week), 10 for reaching level 60, 5 per achievement (no limit) and 1 per 10 honorable kills (up to 10 per character a week).",
           ] },
         ],
       },
       "zh-tw": {
         title: "地城與團隊副本會計入分數嗎？",
-        summary: "目前還沒有另外計算。現在的分數有四項：等級、達到 60 級、成就與榮譽擊殺。在地城與團隊副本獲得的成就會算進成就分數，首領擊殺分數預計在 12 月 9 日團隊副本開放後加入。",
+        summary: "從 12 月 10 日第 4 週開始計入。一週開始時已達 60 級的角色，每擊殺 1 次 60 級地城的最終首領得 2 分（每個角色每週最多 10 分），每擊殺 1 個團隊副本首領得 1 分。在地城與團隊副本獲得的成就仍照常算進成就分數。",
         sections: [
-          { h: "目前計算哪些項目？", p: [
-            "每 1 級得 1 分（每個角色每週最多 20 分），達到 60 級得 10 分，每個成就得 5 分（無上限），每 10 次榮譽擊殺得 1 分（每個角色每週最多 10 分）。",
-            "在地城與團隊副本獲得的成就，也和其他成就一樣每個 5 分。",
+          { h: "計算哪些項目？", p: [
+            "60 級地城的最終首領每擊殺 1 次得 2 分，每個角色每週最多 10 分。較低等級的地城不計分，因為 60 級角色幾分鐘就能單人通關。",
+            "計分的地城共 7 個：黑石深淵、黑石塔下層、黑石塔上層、厄運之槌、通靈學院、斯坦索姆，以及 Forever 的新地城 Shaper's Terrace。厄運之槌與斯坦索姆在統計中只有一個首領，必須擊殺該首領（戈多克大王、瑞文戴爾男爵）才會計分。",
+            "團隊副本首領每擊殺 1 個得 1 分。團隊副本每週重置進度鎖定，同一個首領每週最多算 1 次。",
+            "只計算一週開始時已達 60 級的角色。升到 60 級途中打的地城已經算在等級分數裡。",
           ] },
-          { h: "地城與團隊副本擊殺什麼時候開始計分？", p: [
-            "地城・團隊副本擊殺分數預計在 12 月 9 日團隊副本開放後加入，用來補足接近 60 級時等級分數的減少。",
-            "計分方式還沒有決定。決定後會先公布在規則說明與首頁的分數表。",
+          { h: "擊殺次數從哪裡讀取？", p: [
+            "暴雪公開 API 的角色統計中，「地城與團隊副本」列有每個首領的累計擊殺次數。分數是一週開始時與現在的差距，和榮譽擊殺的算法相同。",
+            "統計會在週一與週四更新時讀取。更新時正在上線的角色，會在下線後的下一次更新反映。",
+          ] },
+          { h: "其他分數有變嗎？", p: [
+            "沒有。每 1 級得 1 分（每個角色每週最多 20 分），達到 60 級得 10 分，每個成就得 5 分（無上限），每 10 次榮譽擊殺得 1 分（每個角色每週最多 10 分）。",
           ] },
         ],
       },
@@ -855,6 +871,7 @@ export const extraAnswers: Answer[] = [
     text: {
       ko: {
         title: "와우 포에버 60레벨은 몇 명이고, 레벨업은 얼마나 빠른가요?",
+        metaTitle: "와우 포에버 60레벨 인원과 레벨업 속도",
         summary: "Guild March는 등록 길드 캐릭터의 레벨을 월·목요일마다 세어 60레벨 수와 레벨대 분포를 보여 줍니다. 11월 17~20일 측정에서 50레벨대 캐릭터는 3일에 중앙값 4~5레벨을 올렸고, 가장 빠른 10%는 일주일에 14~16레벨 속도였습니다.",
         sections: [
           { h: "레벨업은 얼마나 빠른가요?", p: [
@@ -879,6 +896,7 @@ export const extraAnswers: Answer[] = [
       },
       en: {
         title: "How many WoW: Forever players are level 60, and how fast do they level?",
+        metaTitle: "WoW: Forever level 60 count and leveling speed",
         summary: "Guild March counts the levels of characters in registered guilds every Monday and Thursday and shows how many are level 60 and how the rest spread across levels. Measured from November 17 to 20, characters in their 50s gained a median of 4 to 5 levels in 3 days, and the fastest 10% were on pace for 14 to 16 levels a week.",
         sections: [
           { h: "How fast do characters level?", p: [
@@ -956,6 +974,7 @@ export const extraAnswers: Answer[] = [
       },
       en: {
         title: "How many honorable kills do WoW: Forever players get on PvP realms?",
+        metaTitle: "WoW: Forever honorable kills on PvP realms",
         summary: "Guild March reads the lifetime honorable kills of characters in registered guilds every Monday and Thursday and shows them by region and realm type. Honorable kills are concentrated on level 60 characters on PvP realms and are rare on Normal realms.",
         sections: [
           { h: "Are honorable kills the same as honor points?", p: [
@@ -1002,7 +1021,7 @@ export const extraAnswers: Answer[] = [
   },
   {
     slug: "guild-size",
-    updated: "2026-12-03",
+    updated: "2026-12-06",
     related: ["/guilds/", "/insights/guild-size-and-leagues-2026-11/", "/ranks/"],
     text: {
       ko: {
@@ -1019,6 +1038,10 @@ export const extraAnswers: Answer[] = [
           { h: "명단 인원은 무엇을 센 건가요?", p: [
             "주가 시작될 때 블리자드 공개 API의 길드 명단에 있던 캐릭터 수입니다. 부캐와 10레벨 미만 캐릭터도 한 명으로 세므로 실제 사람 수보다 많습니다.",
             "명단 중 실제로 그 주에 접속하는 비율은 1주차 첫날 기준 50~60%였습니다.",
+          ] },
+          { h: "길드에는 최대 몇 명까지 들어갈 수 있나요?", p: [
+            "캐릭터 1,000명입니다. 블리자드 고객지원의 월드 오브 워크래프트 안내(\"Can't Join Guild\", 2026년 12월 6일 확인)에 길드 인원 상한이 캐릭터 1,000명이고, 가득 찬 길드에는 들어갈 수 없다고 나와 있습니다. 사람 수가 아니라 캐릭터 수라서 부캐도 한 자리씩 차지합니다.",
+            "WoW 포에버에 따로 다른 상한이 공지된 적은 없습니다. 클래식 계열은 길드를 만든 서버(또는 연결된 서버)의 캐릭터만 들어갈 수 있다는 조건이 더 붙습니다.",
           ] },
           { h: "숫자는 언제 바뀌나요?", p: [
             "명단 인원은 매주 목요일 08:00(한국 시간) 주가 시작될 때 정해집니다. 주중에 들어온 길드원은 다음 주부터 셉니다.",
@@ -1040,6 +1063,10 @@ export const extraAnswers: Answer[] = [
             "The characters on the guild roster in Blizzard's public API when the week starts. Alts and characters under level 10 count too, so it's more than the number of people.",
             "On the first day of week 1, 50 to 60% of roster characters had logged in that week.",
           ] },
+          { h: "How many people can be in a guild?", p: [
+            "1,000 characters. Blizzard Support's World of Warcraft article \"Can't Join Guild\" (checked December 6, 2026) gives a guild member limit of 1,000 characters, and a full guild can't take new members. It counts characters, not people, so alts take a place each.",
+            "No separate limit has been announced for WoW: Forever. In the Classic games a character can also only join a guild from the realm it was made on or a connected realm.",
+          ] },
           { h: "When do the numbers change?", p: [
             "Rosters are counted when the week starts, Thursday at 08:00 KST (Wednesday 3 PM PT). Members who join mid-week count from the next week.",
           ] },
@@ -1059,6 +1086,10 @@ export const extraAnswers: Answer[] = [
           { h: "名單人數算的是什麼？", p: [
             "一週開始時，暴雪公開 API 公會名單上的角色數。分身與未滿 10 級的角色也各算一名，所以會比實際人數多。",
             "第 1 週第一天，名單中當週有上線的比例是 50% 到 60%。",
+          ] },
+          { h: "一個公會最多可以有幾個人？", p: [
+            "1,000 名角色。暴雪客服的魔獸世界說明（\"Can't Join Guild\"，2026 年 12 月 6 日查閱）寫明公會成員上限為 1,000 名角色，已滿的公會無法再加入。算的是角色而不是人數，所以分身也各佔一個名額。",
+            "WoW: Forever 沒有另外公布不同的上限。經典版系列還有一個條件：角色只能加入在同一伺服器（或相連伺服器）建立的公會。",
           ] },
           { h: "數字什麼時候更新？", p: [
             "名單人數在每週四 07:00（台灣時間）一週開始時決定。週中加入的成員從下週開始計算。",

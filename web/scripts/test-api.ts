@@ -294,7 +294,7 @@ check("discord: a deleted webhook, a removed guild and a sixth channel are turne
 });
 
 check("discord: the weekly post shows standing, tier, badges and a link", async () => {
-  const parts = { levels: 0, reached60: 0, achievements: 0, honor: 0 };
+  const parts = { levels: 0, reached60: 0, achievements: 0, honor: 0, dungeons: 0, raids: 0 };
   const row = (over: Partial<GuildWeek>): GuildWeek => ({ id: "7", name: "Innocence", registeredAt: 0, members: 30, active: 13, parts, total: 160, perMember: 12.31, league: null, status: "too-few-active", members_detail: [], badges: [], ...over });
   const ranked = row({ league: "small", status: "ranked", rank: 3, tier: 8, badges: ["rank-3", "climber"], change: { kind: "delta", n: 2 } });
   const others = Array.from({ length: 11 }, (_, i) => row({ id: String(100 + i), league: "small", status: "ranked" }));

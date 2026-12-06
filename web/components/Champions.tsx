@@ -20,7 +20,7 @@ export function Champions({ lang, view, sample }: { lang: Lang; view: RankView; 
           return (
             <li className="champion" key={league}>
               <div className="champion-cloth">
-                <img className="champion-medal" src="/images/badges/badge-rank-1-320.webp" alt={dict.badges["rank-1"]} />
+                <img className="champion-medal" src="/images/badges/badge-rank-1-320.webp" alt={dict.badges["rank-1"]} width={320} height={320} fetchPriority="high" />
                 <p className="champion-league">{d.league[league]}</p>
                 <h3 className="champion-name">{guild.name}</h3>
                 <p className="champion-score">

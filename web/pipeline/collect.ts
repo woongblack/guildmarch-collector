@@ -1,5 +1,6 @@
 // Daily collection (DB_Design.md step 2): opt-out requests first, then for every registered guild
-// the roster and each member's profile, achievements and PvP summary. Read-only on Battle.net.
+// the roster and each member's profile, achievements and PvP summary, and for level-60 members the
+// dungeon and raid boss kills from their statistics (R-15). Read-only on Battle.net.
 import { slugCandidates, token, type BlizzardEnv } from "../server/blizzard.ts";
 import { REGIONS, type Region } from "../server/types.ts";
 import type { Sql } from "./db.ts";
@@ -36,8 +37,8 @@ class Api {
     this.region = region;
   }
 
-  async get(path: string): Promise<Reply> {
-    const url = `https://${this.region}.api.blizzard.com${path}?namespace=profile-forever-${this.region}`;
+  async get(path: string, query = ""): Promise<Reply> {
+    const url = `https://${this.region}.api.blizzard.com${path}?namespace=profile-forever-${this.region}${query}`;
     for (let attempt = 0; ; attempt++) {
       await slot();
       this.calls++;
@@ -69,6 +70,18 @@ async function pool<T>(items: T[], n: number, fn: (item: T) => Promise<void>) {
 }
 
 const seg = (slug: string) => encodeURIComponent(slug.toLowerCase());
+
+// Lifetime counts of the "Dungeons & Raids" statistics, by statistic ID. Asked in English, since
+// without a locale every name comes back in all languages. A statistic shows up once it is above 0.
+function bossKills(body: any): Record<string, number> | null {
+  const cat = (body?.categories ?? []).find((c: any) => c.name === "Dungeons & Raids");
+  if (!cat) return null;
+  const out: Record<string, number> = {};
+  for (const st of [...(cat.statistics ?? []), ...(cat.sub_categories ?? []).flatMap((x: any) => x.statistics ?? [])]) {
+    if (st?.id && typeof st.quantity === "number") out[st.id] = st.quantity;
+  }
+  return out;
+}
 const lowerNames = (name: string) => new Set([name.trim().toLowerCase(), ...slugCandidates(name)]);
 
 // Opt-out requests (R-8). A character request is a person's own data, so it is applied here: the
@@ -139,7 +152,7 @@ async function collectRegion(sql: Sql, region: Region, tok: string) {
     // The last good read per member: if the login time hasn't moved, achievements and honor haven't either
     const prev = new Map(
       (await sql`
-        select distinct on (s.character_id) s.character_id, s.last_login_at, s.honorable_kills
+        select distinct on (s.character_id) s.character_id, s.last_login_at, s.honorable_kills, s.boss_kills
         from character_snapshot s where s.character_id = any(${ids}::bigint[]) and s.http_status = 200
         order by s.character_id, s.fetched_at desc`).map((r) => [String(r.character_id), r]),
     );
@@ -149,7 +162,7 @@ async function collectRegion(sql: Sql, region: Region, tok: string) {
       // Below level 10 the profile is private and always answers 404, and the roster already says
       // the level, so the call is skipped and recorded as that 404 (R-49: about 12% of members)
       if (c.level !== null && c.level < 10) {
-        snaps.push({ run_id: run.id, character_id: c.id, fetched_at: new Date(), http_status: 404, level: null, honorable_kills: null, last_login_at: null });
+        snaps.push({ run_id: run.id, character_id: c.id, fetched_at: new Date(), http_status: 404, level: null, honorable_kills: null, last_login_at: null, boss_kills: null });
         return;
       }
       const base = `/profile/wow/character/${seg(c.slug)}`;
@@ -158,7 +171,14 @@ async function collectRegion(sql: Sql, region: Region, tok: string) {
       const lastLogin = p?.last_login_timestamp ? new Date(p.last_login_timestamp) : null;
       const before = prev.get(String(c.id));
       let honor: number | null = before?.honorable_kills ?? null;
-      if (p && !(before && lastLogin && before.last_login_at?.getTime() === lastLogin.getTime())) {
+      let kills: Record<string, number> | null = before?.boss_kills ?? null;
+      const changed = !(before && lastLogin && before.last_login_at?.getTime() === lastLogin.getTime());
+      // Level 60 only; read again after a login, or when there is no earlier reading to carry
+      if (p && p.level >= 60 && (changed || !kills)) {
+        const st = await api.get(`${base}/achievements/statistics`, "&locale=en_US");
+        if (st.body) kills = bossKills(st.body) ?? {};
+      }
+      if (p && changed) {
         const [a, v] = await Promise.all([api.get(`${base}/achievements`), api.get(`${base}/pvp-summary`)]);
         const listedA = (a.body?.achievements ?? []).filter((x: any) => x.completed_timestamp);
         const done = listedA.length
@@ -175,6 +195,7 @@ async function collectRegion(sql: Sql, region: Region, tok: string) {
         level: p?.level ?? null,
         honorable_kills: p ? honor : null,
         last_login_at: lastLogin,
+        boss_kills: p && p.level >= 60 && kills ? sql.json(kills) : null,
       });
     });
     if (snaps.length) await sql`insert into character_snapshot ${sql(snaps)} on conflict do nothing`;

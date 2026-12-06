@@ -35,7 +35,8 @@ export type Insight = {
   updated?: string;
   // Survey totals for the charts; guides written from the site's own data carry their numbers in the text
   file?: string;
-  text: Record<Lang, { title: string; lead: string; description: string; method: string[]; sections: { h: string; p: string[]; chart?: "levels" | "factions" | "sizes"; table?: InsightTable }[]; close: string[] }>;
+  // metaTitle: a shorter search result title when the heading runs past what a result line shows
+  text: Record<Lang, { title: string; metaTitle?: string; lead: string; description: string; method: string[]; sections: { h: string; p: string[]; chart?: "levels" | "factions" | "sizes"; table?: InsightTable }[]; close: string[] }>;
 };
 
 export const insights: Insight[] = [
@@ -47,6 +48,7 @@ export const insights: Insight[] = [
     text: {
       ko: {
         title: "포에버 출시 11일차, 모집 중인 길드 30곳 · 3,180명 데이터로 본 현황",
+        metaTitle: "포에버 11일차: 모집 길드 30곳·3,180명 현황",
         lead: "첫 주차를 앞두고 지금 사람을 모으고 있는 포에버 길드들이 어떤 모습인지 블리자드 공개 데이터로 들여다봤습니다.",
         description: "WoW 포에버 길드 30곳, 캐릭터 3,180명의 공개 데이터 조사: 길드 크기, 최근 7일 접속 비율, 레벨 분포, 진영별 인원, PvP 서버 명예 킬 참여율.",
         method: [
@@ -70,6 +72,7 @@ export const insights: Insight[] = [
       },
       en: {
         title: "Day 11 of WoW Forever: 30 recruiting guilds and 3,180 characters in numbers",
+        metaTitle: "Day 11 of WoW Forever: 30 guilds, 3,180 characters",
         lead: "Before week one, a look at the Forever guilds now recruiting, through Blizzard's public data.",
         description: "A public-data study of 30 WoW Forever guilds and 3,180 characters: guild size, 7-day activity, level spread, faction size and PvP-server honor kills.",
         method: [
@@ -93,6 +96,7 @@ export const insights: Insight[] = [
       },
       "zh-tw": {
         title: "Forever 開服第 11 天：從 30 個招募中公會、3,180 名角色看現況",
+        metaTitle: "Forever 開服第 11 天：30 個公會、3,180 名角色",
         lead: "第一週開始前，我們用 Blizzard 公開資料看看目前正在招募的 Forever 公會是什麼樣子。",
         description: "WoW Forever 30 個公會、3,180 名角色的公開資料調查：公會規模、近 7 天上線比例、等級分布、陣營人數與 PvP 伺服器榮譽擊殺參與率。",
         method: [

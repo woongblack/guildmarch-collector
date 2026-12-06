@@ -16,7 +16,8 @@ export async function loadTables(sql: Sql, region: Region, nowDay: number): Prom
     where gw.week_id = any(${ids}::bigint[])`;
   const badges = await sql`select week_id, guild_id, badge from guild_week_badge where week_id = any(${ids}::bigint[])`;
   const members = await sql`
-    select week_id, guild_id, character_id, active, levels, reached60, achievements, honor, carried, level_capped, honor_capped
+    select week_id, guild_id, character_id, active, levels, reached60, achievements, honor, dungeons, raids,
+      carried, level_capped, honor_capped, dungeon_capped, raid_capped
     from week_member where week_id = any(${ids}::bigint[]) and eligible`;
   const key = (w: unknown, g: unknown) => `${w}:${g}`;
   const badgeMap = new Map<string, Badge[]>();
@@ -27,9 +28,12 @@ export async function loadTables(sql: Sql, region: Region, nowDay: number): Prom
     list.push({
       id: String(m.character_id),
       active: m.active,
-      parts: { levels: m.levels, reached60: m.reached60, achievements: m.achievements, honor: m.honor },
+      parts: { levels: m.levels, reached60: m.reached60, achievements: m.achievements, honor: m.honor, dungeons: m.dungeons, raids: m.raids },
       carried: m.carried,
-      capped: [...(m.level_capped ? ["levels"] : []), ...(m.honor_capped ? ["honor"] : [])],
+      capped: [
+        ...(m.level_capped ? ["levels"] : []), ...(m.honor_capped ? ["honor"] : []),
+        ...(m.dungeon_capped ? ["dungeons"] : []), ...(m.raid_capped ? ["raids"] : []),
+      ],
     });
   }
 
@@ -37,7 +41,7 @@ export async function loadTables(sql: Sql, region: Region, nowDay: number): Prom
     const closed = w.status === "closed";
     const week = w.number - 1;
     const guilds: GuildWeek[] = rows.filter((r) => r.week_id === w.id).map((r) => {
-      const parts = { levels: r.levels, reached60: r.reached60, achievements: r.achievements, honor: r.honor };
+      const parts = { levels: r.levels, reached60: r.reached60, achievements: r.achievements, honor: r.honor, dungeons: r.dungeons, raids: r.raids };
       const change = r.change === "delta" ? { kind: "delta" as const, n: r.change_n }
         : r.change === "moved" ? { kind: "moved" as const, from: r.moved_from as League }
         : r.change ? { kind: r.change as "new" | "back" } : undefined;

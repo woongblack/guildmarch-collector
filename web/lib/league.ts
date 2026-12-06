@@ -1,6 +1,7 @@
 // Weekly scoring, leagues and badges. Pure functions over daily snapshots, shaped like the
 // Battle.net profile data: one roster per guild per day, one character profile per member per day.
 // Rules marked "tentative" are not in Guild_League_Plan.md yet.
+import { SCORED_STATISTICS } from "./instances.ts";
 
 export type League = "small" | "medium" | "large";
 export const leagues: League[] = ["small", "medium", "large"];
@@ -17,6 +18,12 @@ export const RULES = {
   achievement: 5,
   honorPer10: 1,
   honorCapPerChar: 10,
+  // Dungeons and raids (R-15, from week 4): boss kills of level-60 characters, counted from the
+  // lifetime statistics, for the instances in lib/instances.ts only (Raid_Score_Design.md)
+  dungeonBoss: 2,
+  dungeonCapPerChar: 10,
+  raidBoss: 1,
+  raidCapPerChar: null as number | null,
   // Characters below this level when the week starts neither score nor count as active
   minLevel: 10,
   minActive: 5,
@@ -49,6 +56,8 @@ export type CharacterSnapshot = {
   achievements: number[];
   honorableKills: number;
   lastLogin: number;
+  // Lifetime kills by statistic ID ("Dungeons & Raids"); null when not read (below 60, or before R-15)
+  bossKills?: Record<string, number> | null;
 };
 
 // What one daily collection run saw. null roster: guild not found. null character: that call failed.
@@ -65,7 +74,9 @@ export type TrackedGuild = {
   views: (DailyGuildView | undefined)[];
 };
 
-export type Parts = { levels: number; reached60: number; achievements: number; honor: number };
+export type Parts = { levels: number; reached60: number; achievements: number; honor: number; dungeons: number; raids: number };
+
+export const emptyParts = (): Parts => ({ levels: 0, reached60: 0, achievements: 0, honor: 0, dungeons: 0, raids: 0 });
 
 export type MemberResult = { id: string; active: boolean; parts: Parts; carried: boolean; capped: string[] };
 
@@ -128,17 +139,31 @@ function scoreMember(start: CharacterSnapshot, now: CharacterSnapshot, weekStart
   if (honor > RULES.honorCapPerChar) { honor = RULES.honorCapPerChar; capped.push("honor"); }
   // Achievements count by their own completion time, so a missed day loses nothing
   const earned = now.achievements.filter((t) => t >= weekStart && t < asOf).length;
+  // Boss kills count for characters already 60 when the week starts; the climb to 60 scores as levels
+  let dungeons = 0;
+  let raids = 0;
+  if (start.level >= 60 && start.bossKills && now.bossKills) {
+    for (const [id, kind] of Object.entries(SCORED_STATISTICS)) {
+      const kills = Math.max(0, (now.bossKills[id] ?? 0) - (start.bossKills[id] ?? 0));
+      if (kind === "dungeon") dungeons += kills * RULES.dungeonBoss;
+      else raids += kills * RULES.raidBoss;
+    }
+  }
+  if (dungeons > RULES.dungeonCapPerChar) { dungeons = RULES.dungeonCapPerChar; capped.push("dungeons"); }
+  if (RULES.raidCapPerChar !== null && raids > RULES.raidCapPerChar) { raids = RULES.raidCapPerChar; capped.push("raids"); }
   const parts: Parts = {
     levels: levelGain * RULES.levelPoint,
     reached60: start.level < 60 && now.level >= 60 ? RULES.reached60 : 0,
     achievements: earned * RULES.achievement,
     honor,
+    dungeons,
+    raids,
   };
   return { parts, capped };
 }
 
 export function sumParts(p: Parts) {
-  return p.levels + p.reached60 + p.achievements + p.honor;
+  return p.levels + p.reached60 + p.achievements + p.honor + p.dungeons + p.raids;
 }
 
 export function scoreGuild(
@@ -151,7 +176,7 @@ export function scoreGuild(
   const startDay = week * 7;
   const weekStart = seasonStart + startDay * DAY;
   const base = { id: g.id, name: g.name, registeredAt: g.registeredAt, badges: [] as Badge[] };
-  const empty: Parts = { levels: 0, reached60: 0, achievements: 0, honor: 0 };
+  const empty = emptyParts();
 
   // A guild is scored from the first full week after it registers (tentative)
   if (g.registeredAt > weekStart) {
@@ -184,6 +209,8 @@ export function scoreGuild(
       reached60: acc.reached60 + m.parts.reached60,
       achievements: acc.achievements + m.parts.achievements,
       honor: acc.honor + m.parts.honor,
+      dungeons: acc.dungeons + m.parts.dungeons,
+      raids: acc.raids + m.parts.raids,
     }),
     empty,
   );

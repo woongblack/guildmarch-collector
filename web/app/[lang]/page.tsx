@@ -105,13 +105,6 @@ export default async function Landing({ params }: { params: Promise<{ lang: stri
                   <b className="reward">{item.reward}</b>
                 </li>
               ))}
-              <li className="is-locked">
-                <div>
-                  <strong>{d.score.locked.name}</strong>
-                  <span>{d.score.locked.detail}</span>
-                </div>
-                <b className="reward">{d.score.locked.reward}</b>
-              </li>
             </ul>
             <p className="questlog-note">{d.score.note}</p>
           </div>

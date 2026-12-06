@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const x = a.text[lang];
   const live = liveAnswer(slug, lang);
   // The search result title can carry the current figure; the heading and structured data keep x.title
-  return pageMeta(lang, `/answers/${slug}/`, `${live?.title ?? x.title} · ${t(lang).siteName}`, live?.summary ?? x.summary, { image: imageOf(lang, slug) });
+  return pageMeta(lang, `/answers/${slug}/`, `${live?.title ?? x.metaTitle ?? x.title} · ${t(lang).siteName}`, live?.summary ?? x.summary, { image: imageOf(lang, slug) });
 }
 
 // The answer comes first in a short paragraph, so search and answer engines can quote it whole

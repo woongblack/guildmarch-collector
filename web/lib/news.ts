@@ -5,7 +5,7 @@
 import { existsSync } from "node:fs";
 import type { Lang } from "./i18n.ts";
 
-type Text = { title: string; summary: string; what: string[]; impact: string[] };
+type Text = { title: string; metaTitle?: string; summary: string; what: string[]; impact: string[] };
 export type News = {
   slug: string;
   // Posting date (YYYY-MM-DD) and the date of the last change to the text
@@ -31,6 +31,7 @@ export const news: News[] = [
     text: {
       ko: {
         title: "와우 포에버 레이드 12월 9일 오픈: 하이잘 정상, 오닉시아의 둥지, Barrow Deeps",
+        metaTitle: "와우 포에버 레이드 12/9: 하이잘·오닉시아·Barrow Deeps",
         summary: "블리자드가 12월 9일 와우 포에버에 60레벨 레이드 세 곳을 연다고 공지했습니다. 10인 Barrow Deeps, 20인 하이잘 정상, 40인 오닉시아의 둥지입니다. Guild March는 레이드가 열린 뒤 던전·레이드 기록을 주간 점수에 넣을 계획입니다.",
         what: [
           "12월 9일 60레벨 레이드 세 곳이 열립니다. Barrow Deeps는 10인(우두머리 8), 하이잘 정상(Hyjal Summit)은 20인(우두머리 13), 오닉시아의 둥지는 40인입니다. 지역별 오픈 시각은 공지에 나오지 않았습니다.",
@@ -44,6 +45,7 @@ export const news: News[] = [
       },
       en: {
         title: "WoW: Forever raids open December 9: Hyjal Summit, Onyxia's Lair and Barrow Deeps",
+        metaTitle: "WoW: Forever raids Dec 9: Hyjal, Onyxia, Barrow Deeps",
         summary: "Blizzard has announced three level 60 raids for WoW: Forever on December 9: the 10-player Barrow Deeps, the 20-player Hyjal Summit and the 40-player Onyxia's Lair. Guild March plans to add dungeon and raid progress to the weekly score after they open.",
         what: [
           "Three level 60 raids open on December 9. The Barrow Deeps is 10 players (8 bosses), Hyjal Summit 20 players (13 bosses) and Onyxia's Lair 40 players. The announcement gives no opening time per region.",
@@ -57,6 +59,7 @@ export const news: News[] = [
       },
       "zh-tw": {
         title: "WoW: Forever 團隊副本 12 月 9 日開放：Hyjal Summit、奧妮克希亞的巢穴、Barrow Deeps",
+        metaTitle: "Forever 團隊副本 12/9：Hyjal、奧妮克希亞、Barrow Deeps",
         summary: "暴雪公告 WoW: Forever 將在 12 月 9 日開放三個 60 級團隊副本：10 人的 Barrow Deeps、20 人的 Hyjal Summit 與 40 人的奧妮克希亞的巢穴。Guild March 計畫在副本開放後，把地城與團隊副本紀錄加入每週分數。",
         what: [
           "12 月 9 日開放三個 60 級團隊副本。Barrow Deeps 為 10 人（8 個首領），Hyjal Summit 為 20 人（13 個首領），奧妮克希亞的巢穴為 40 人。公告沒有寫各地區的開放時間。",

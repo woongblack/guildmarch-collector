@@ -43,13 +43,6 @@ export default async function Guide({ params }: Props) {
                   <b className="reward">{item.reward}</b>
                 </li>
               ))}
-              <li className="is-locked">
-                <div>
-                  <strong>{dict.score.locked.name}</strong>
-                  <span>{dict.score.locked.detail}</span>
-                </div>
-                <b className="reward">{dict.score.locked.reward}</b>
-              </li>
             </ul>
             <p className="questlog-note">{dict.score.note}</p>
 

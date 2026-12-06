@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuildFinder } from "@/components/GuildFinder";
 import { LiveStrip } from "@/components/Live";
+import { RegionLinks } from "@/components/RegionLinks";
 import { PageHead, SiteShell } from "@/components/SiteShell";
 import { isLang, locales, t } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
@@ -28,6 +29,7 @@ export default async function Guilds({ params }: Props) {
       <main className="page">
         <PageHead title={d.guilds.title} lead={d.guilds.lead} sample={guildsSample() ? d.site.sample : undefined} />
         <GuildFinder lang={lang} cards={guildCards()} />
+        <RegionLinks lang={lang} />
         <LiveStrip lang={lang} />
       </main>
     </SiteShell>

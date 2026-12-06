@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = { title: "Guild March" };
@@ -6,13 +7,7 @@ export const metadata: Metadata = { title: "Guild March" };
 // Any unknown path lands here, so the page can't know the language and shows all three
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@500;700;800&display=swap"
-        />
-      </head>
+    <html lang="en" className={fontVariables}>
       <body className="lost">
         <div className="world is-dim" style={{ backgroundImage: 'url("/images/scenes/forest-ambush.webp")' }} aria-hidden="true" />
         <main className="lost-card frame">

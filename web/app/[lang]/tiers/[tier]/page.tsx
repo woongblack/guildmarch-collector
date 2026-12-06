@@ -54,7 +54,7 @@ export default async function TierPage({ params }: Props) {
       <main className="page page-narrow">
         <div className="page-head honor-head">
           <p className="page-kicker"><Link href={`/${lang}/tiers/`}>{d.tiersTitle}</Link></p>
-          <TierIcon tier={n} label="" size={128} />
+          <TierIcon tier={n} label="" size={128} eager />
           <h1>{name}</h1>
           <p className="page-lead">{d.tierLead(name)}</p>
           <p className="answer-date">{d.step(n)}</p>

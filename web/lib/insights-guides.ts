@@ -14,6 +14,7 @@ export const guideInsights: Insight[] = [
     text: {
       ko: {
         title: "포에버 레벨업 속도: 길드원 3만 4천 명은 3일 동안 몇 레벨 올렸나",
+        metaTitle: "포에버 레벨업 속도: 3만 4천 명의 3일",
         lead: "같은 캐릭터를 11월 17일과 20일 아침에 두 번 읽어, 레벨대별로 실제로 몇 레벨이 올랐는지 셌습니다. 레벨 점수가 주간 순위에서 어떻게 쌓이는지도 함께 정리합니다.",
         description: "WoW 포에버 길드원 캐릭터 3만 4천 명의 3일간 레벨 상승을 레벨대별로 측정했습니다. 한국과 미주 비교, 레벨 점수 상한(주 20레벨)과 60레벨 보너스가 실제로 어떻게 작동하는지 정리합니다.",
         method: [
@@ -62,6 +63,7 @@ export const guideInsights: Insight[] = [
       },
       en: {
         title: "WoW Forever leveling pace: how many levels 34,000 guild characters gained in three days",
+        metaTitle: "WoW Forever leveling pace: 34,000 characters in 3 days",
         lead: "We read the same characters on the mornings of November 17 and 20 and counted how many levels each level band actually gained, then lined that up with how level points add up in the weekly ranks.",
         description: "Three-day level gains for 34,000 WoW Forever guild characters by level band, Korea against the Americas, and how the 20-level weekly cap and the level-60 bonus work out in practice.",
         method: [
@@ -165,6 +167,7 @@ export const guideInsights: Insight[] = [
     text: {
       ko: {
         title: "포에버 명예 킬: PvP 서버와 일반 서버에서 3일 동안 실제로 얼마나 쌓였나",
+        metaTitle: "포에버 명예 킬: PvP·일반 서버 3일 비교",
         lead: "길드원 3만 5천 명의 명예 킬을 11월 17일과 20일에 읽어 비교했습니다. 서버 종류와 지역에 따라 차이가 크고, 주간 점수의 명예 상한이 누구에게 걸리는지도 보입니다.",
         description: "WoW 포에버 길드원 3만 5천 명의 3일간 명예 킬 증가를 PvP·일반 서버, 한국·미주로 나눠 측정했습니다. 명예 킬 10회당 1점, 캐릭터당 주 10점 상한이 실제로 어떻게 걸리는지 정리합니다.",
         method: [
@@ -210,6 +213,7 @@ export const guideInsights: Insight[] = [
       },
       en: {
         title: "WoW Forever honorable kills: how many PvP and Normal realm characters actually got in three days",
+        metaTitle: "WoW Forever honorable kills in 3 days: 35,000 characters",
         lead: "We compared the honorable kills of 35,000 guild characters on November 17 and 20. Realm type and region make a big difference, and the numbers show who actually hits the weekly honor cap.",
         description: "Three-day honorable kill gains for 35,000 WoW Forever guild characters, split by PvP and Normal realms and by Korea and the Americas, and how the 1 point per 10 kills rule and its 10-point weekly cap play out.",
         method: [
@@ -255,6 +259,7 @@ export const guideInsights: Insight[] = [
       },
       "zh-tw": {
         title: "Forever 榮譽擊殺：PvP 與一般伺服器的角色三天內實際累積了多少",
+        metaTitle: "Forever 榮譽擊殺：PvP 與一般伺服器三天比較",
         lead: "我們比較了 3 萬 5 千名公會角色在 11 月 17 日與 20 日的榮譽擊殺。伺服器類型與地區差異很大，也能看出每週榮譽上限實際影響到誰。",
         description: "WoW Forever 3 萬 5 千名公會角色三天內的榮譽擊殺增加，按 PvP／一般伺服器與韓國／美洲區分，以及每 10 次擊殺 1 分、每週上限 10 分的實際作用。",
         method: [
@@ -307,6 +312,7 @@ export const guideInsights: Insight[] = [
     text: {
       ko: {
         title: "포에버 업적: 레벨대별로 몇 개나 따고, 길드 점수에서 얼마나 차지하나",
+        metaTitle: "포에버 업적: 레벨대별 개수와 점수 비중",
         lead: "등록 길드 캐릭터 3만 9천 명의 업적 수를 레벨대별로 셌습니다. 1주차 첫날 길드 점수의 절반 넘게가 업적에서 나왔습니다.",
         description: "WoW 포에버 길드 캐릭터 3만 9천 명의 업적 수를 레벨대별로 정리하고, 업적 5점·상한 없음·완료 시각 기준 집계라는 Guild March 점수 규칙이 주간 순위에 어떻게 작동하는지 설명합니다.",
         method: [
@@ -350,6 +356,7 @@ export const guideInsights: Insight[] = [
       },
       en: {
         title: "WoW Forever achievements: how many each level band has, and how much of a guild's score they make",
+        metaTitle: "WoW Forever achievements by level band: 39,000 characters",
         lead: "We counted achievements for 39,000 registered guild characters by level band. On the first day of week 1, more than half of all guild points came from achievements.",
         description: "Achievement counts for 39,000 WoW Forever guild characters by level band, and how Guild March's achievement rule (5 points each, no cap, counted by completion time) plays out in the weekly ranks.",
         method: [
@@ -487,6 +494,7 @@ export const guideInsights: Insight[] = [
       },
       en: {
         title: "Guild size and ranks: small, medium and large leagues across 433 guilds in week 1",
+        metaTitle: "Guild size and leagues: 433 WoW Forever guilds, week 1",
         lead: "Can a small guild compete with a big one? We split the 433 guilds ranked on the first day of week 1 by league and compared roster size, activity and points per active member.",
         description: "The 433 WoW Forever guilds ranked in week 1, split into small, medium and large leagues: roster size, active members, activity share and points per active member, and why small guilds aren't at a disadvantage.",
         method: [
@@ -582,6 +590,7 @@ export const guideInsights: Insight[] = [
     text: {
       ko: {
         title: "PvP 서버 vs 일반 서버: 포에버 길드원 4만 7천 명의 레벨·진영·명예 킬 비교",
+        metaTitle: "PvP vs 일반 서버: 길드원 4만 7천 명 비교",
         lead: "어느 서버를 고를지, 길드를 어디에 둘지 고민하는 분을 위해 등록 길드 캐릭터 4만 7천 명의 공개 데이터로 두 서버 종류를 나란히 놓았습니다.",
         description: "WoW 포에버 PvP 서버와 일반 서버를 한국·미주·유럽별로 비교했습니다. 캐릭터 수, 호드 비율, 레벨 중앙값, 60레벨 비율, 명예 킬 참여를 등록 길드 4만 7천 명의 공개 데이터로 정리합니다.",
         method: [
@@ -628,6 +637,7 @@ export const guideInsights: Insight[] = [
       },
       en: {
         title: "PvP vs Normal realms: levels, factions and honor kills across 47,000 WoW Forever guild characters",
+        metaTitle: "PvP vs Normal realms: 47,000 WoW Forever characters",
         lead: "For anyone choosing a realm, or where to put a guild: the two realm types side by side, from public data on 47,000 registered guild characters.",
         description: "WoW Forever PvP and Normal realms compared in Korea, the Americas and Europe: characters, Horde share, median level, share at 60 and honor kill activity, from public data on 47,000 registered guild characters.",
         method: [
@@ -674,6 +684,7 @@ export const guideInsights: Insight[] = [
       },
       "zh-tw": {
         title: "PvP 伺服器 vs 一般伺服器：4 萬 7 千名 Forever 公會角色的等級、陣營與榮譽擊殺比較",
+        metaTitle: "PvP vs 一般伺服器：4 萬 7 千名角色比較",
         lead: "給正在選伺服器、或考慮把公會放在哪裡的人：用 4 萬 7 千名已登錄公會角色的公開資料，把兩種伺服器並排比較。",
         description: "按韓國、美洲、歐洲比較 WoW Forever 的 PvP 與一般伺服器：角色數、部落比例、等級中位數、60 級比例與榮譽擊殺參與，資料來自 4 萬 7 千名已登錄公會角色。",
         method: [
@@ -727,6 +738,7 @@ export const guideInsights: Insight[] = [
     text: {
       ko: {
         title: "길드장의 한 주: 목요일 초기화부터 마감까지 Guild March 쓰는 법",
+        metaTitle: "길드장의 한 주: 목요일 초기화부터 마감까지",
         lead: "주간 순위가 언제 바뀌고 무엇이 세어지는지, 길드장이 한 주 동안 언제 무엇을 보면 되는지 시간 순서대로 정리했습니다.",
         description: "WoW 포에버 길드장을 위한 Guild March 주간 일정: 목요일 08:00(한국 시간) 초기화, 월요일 중간 집계, 주중 모집, 마감과 등급·배지·영토 진군까지 지역별 시각과 함께 정리합니다.",
         method: [
@@ -772,6 +784,7 @@ export const guideInsights: Insight[] = [
       },
       en: {
         title: "A guild leader's week: using Guild March from the Thursday reset to the close",
+        metaTitle: "A guild leader's week: Thursday reset to close",
         lead: "When the weekly ranks change, what counts, and what a guild leader can check when, in order through the week.",
         description: "The Guild March week for WoW Forever guild leaders: the Thursday 08:00 Korea time reset, the Monday mid-week update, mid-week recruiting, and the close with tiers, badges and the territory march, with local times for each region.",
         method: [

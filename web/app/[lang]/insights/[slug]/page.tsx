@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const x = insightBySlug(slug);
   if (!isLang(lang) || !x) return {};
   const text = x.text[lang];
-  return pageMeta(lang, `/insights/${slug}/`, `${text.title} · ${t(lang).siteName}`, text.description, {
+  return pageMeta(lang, `/insights/${slug}/`, `${text.metaTitle ?? text.title} · ${t(lang).siteName}`, text.description, {
     image: `/og/${lang}/insights/${slug}.jpg`,
     article: { published: x.date, modified: x.updated },
   });

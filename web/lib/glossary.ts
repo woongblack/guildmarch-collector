@@ -55,7 +55,7 @@ export const terms: Term[] = [
         term: "인원당 점수",
         short: "길드가 한 주 동안 얻은 총점을 활동 인원으로 나눈 값입니다. 같은 리그 안의 순위는 이 값으로 정합니다.",
         body: [
-          "총점은 네 가지를 더한 값입니다. 레벨 1당 1점(캐릭터당 주 20점까지), 60레벨 달성 10점(캐릭터당 한 번), 업적 하나당 5점(상한 없음), 명예 킬 10회당 1점(캐릭터당 주 10점까지)입니다. 이 총점을 활동 인원으로 나눕니다.",
+          "총점은 여섯 가지를 더한 값입니다. 레벨 1당 1점(캐릭터당 주 20점까지), 60레벨 달성 10점(캐릭터당 한 번), 업적 하나당 5점(상한 없음), 명예 킬 10회당 1점(캐릭터당 주 10점까지), 그리고 12월 10일 4주차부터 60레벨 던전 마지막 보스 처치 1회당 2점(캐릭터당 주 10점까지)과 레이드 보스 1마리당 1점입니다. 던전·레이드는 주 시작 때 60레벨인 캐릭터만 셉니다. 이 총점을 활동 인원으로 나눕니다.",
           "총점이 아니라 인원당 점수로 겨루는 이유는 리그 안에서도 인원 차이가 있기 때문입니다. 소 리그만 해도 5명과 19명이 같은 표에 있으므로, 나누지 않으면 인원이 많은 쪽이 거의 늘 이깁니다.",
           "화면에는 소수점 한 자리까지 보여 주고, 순위도 소수점 한 자리로 반올림한 값으로 매깁니다. 반올림한 값이 같으면 공동 순위이고(1, 2, 2, 4위처럼), 표의 순서는 먼저 등록한 길드가 위입니다.",
           "예를 들어 활동 인원 8명인 길드가 레벨 60점, 업적 45점, 명예 9점으로 총 114점을 얻으면 인원당 점수는 14.3입니다.",
@@ -65,7 +65,7 @@ export const terms: Term[] = [
         term: "Score per member",
         short: "A guild's total points for the week divided by its active members. Guilds in the same league are ranked by it.",
         body: [
-          "Total points add up four things: 1 per level gained (up to 20 per character a week), 10 for reaching level 60 (once per character), 5 per achievement (no limit) and 1 per 10 honorable kills (up to 10 per character a week). The total is divided by the active members.",
+          "Total points add up six things: 1 per level gained (up to 20 per character a week), 10 for reaching level 60 (once per character), 5 per achievement (no limit), 1 per 10 honorable kills (up to 10 per character a week), and from week 4 (December 10) 2 per last-boss kill in a level-60 dungeon (up to 10 per character a week) and 1 per raid boss. Dungeons and raids count only for characters already level 60 when the week starts. The total is divided by the active members.",
           "Guilds compete on points per member rather than total points because sizes differ even within a league. The small league alone puts 5-member and 19-member guilds in the same table, and without dividing the bigger guild would almost always win.",
           "The score is shown to one decimal place, and ranks use the score rounded to one decimal. Guilds with the same rounded score share a rank (1, 2, 2, 4), and the guild that registered first is listed higher.",
           "For example, a guild with 8 active members that earns 60 level points, 45 achievement points and 9 honor points has 114 points in all, or 14.3 per member.",
@@ -75,7 +75,7 @@ export const terms: Term[] = [
         term: "每人分數",
         short: "公會一週總分除以活躍人數的數值。同一組內的名次由這個數值決定。",
         body: [
-          "總分由四項相加：每提升 1 級得 1 分（每個角色每週最多 20 分），達到 60 級得 10 分（每個角色 1 次），每個成就 5 分（無上限），每 10 次榮譽擊殺 1 分（每個角色每週最多 10 分）。總分再除以活躍人數。",
+          "總分由六項相加：每提升 1 級得 1 分（每個角色每週最多 20 分），達到 60 級得 10 分（每個角色 1 次），每個成就 5 分（無上限），每 10 次榮譽擊殺 1 分（每個角色每週最多 10 分），以及從 12 月 10 日第 4 週起，60 級地城最終首領每擊殺 1 次 2 分（每個角色每週最多 10 分）、團隊副本首領每個 1 分。地城與團隊副本只計算一週開始時已達 60 級的角色。總分再除以活躍人數。",
           "比的是每人分數而不是總分，是因為同一組內人數也有差距。光是小型組就有 5 人和 19 人的公會在同一張表上，不除以人數的話，人多的一方幾乎總是會贏。",
           "畫面上顯示到小數點後一位，名次也以四捨五入到小數點後一位的數值決定。數值相同則並列名次（例如第 1、2、2、4 名），表上的順序是先登記的公會在前。",
           "例如活躍 8 人的公會得到等級 60 分、成就 45 分、榮譽 9 分，總共 114 分，每人分數就是 14.3。",

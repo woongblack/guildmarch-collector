@@ -10,7 +10,10 @@ import type { PopulationGroup } from "@/lib/site-data";
 
 export const liveSlugs = new Set(["horde-alliance-ratio", "player-count", "leveling-speed", "pvp-honor-kills", "guild-size"]);
 
-// title: the search result title with the current figure, for the answers whose searches want a number
+// title: the search result title with the current figure, for the answers whose searches want a number.
+// Guild counts here are the guilds whose roster was read at the update, which can be a few fewer
+// than all registered guilds (the guild search title): new ones wait for their first read, and a
+// renamed or disbanded guild isn't found
 type Live = { summary: string; section: { h: string; p: string[] }; asOf: string; title?: string };
 
 // Same rounding as the population page: one decimal under 10%, whole numbers above
@@ -161,17 +164,17 @@ export function liveAnswer(slug: string, lang: Lang): Live | null {
     type Row = (typeof rows)[number];
     const text = {
       ko: {
-        summary: `${date} 기준 Guild March 등록 길드 ${num(every.length)}곳의 명단 인원은 중앙값 ${num(at(every, 0.5))}명이고, 가장 큰 길드는 ${num(every.at(-1)!)}명입니다. 부캐와 10레벨 미만 캐릭터도 한 명으로 셉니다.${lg ? ` 지난주 순위에 오른 길드는 소 리그 ${num(lg.small)}곳, 중 리그 ${num(lg.medium)}곳, 대 리그 ${num(lg.large)}곳입니다.` : ""}`,
+        summary: `블리자드가 정한 길드 인원 상한은 캐릭터 1,000명입니다. ${date} 기준 Guild March가 명단을 읽은 등록 길드 ${num(every.length)}곳의 명단 인원은 중앙값 ${num(at(every, 0.5))}명이고, 가장 큰 길드는 ${num(every.at(-1)!)}명입니다. 부캐와 10레벨 미만 캐릭터도 한 명으로 셉니다.${lg ? ` 지난주 순위에 오른 길드는 소 리그 ${num(lg.small)}곳, 중 리그 ${num(lg.medium)}곳, 대 리그 ${num(lg.large)}곳입니다.` : ""}`,
         h: "지역별 길드 크기는?",
         row: (r: Row) => `${r.name}: 길드 ${r.g}곳, 명단 중앙값 ${r.med}명, 상위 10% ${r.p90}명 이상, 가장 큰 길드 ${r.max}명`,
       },
       en: {
-        summary: `As of ${date}, the ${num(every.length)} guilds registered on Guild March have a median of ${num(at(every, 0.5))} characters on their rosters, and the largest has ${num(every.at(-1)!)}. Alts and characters under level 10 count too.${lg ? ` Last week ${num(lg.small)} guilds were ranked in the small league, ${num(lg.medium)} in the medium league and ${num(lg.large)} in the large league.` : ""}`,
+        summary: `Blizzard caps a guild at 1,000 characters. As of ${date}, the ${num(every.length)} registered guilds whose rosters Guild March read have a median of ${num(at(every, 0.5))} characters on their rosters, and the largest has ${num(every.at(-1)!)}. Alts and characters under level 10 count too.${lg ? ` Last week ${num(lg.small)} guilds were ranked in the small league, ${num(lg.medium)} in the medium league and ${num(lg.large)} in the large league.` : ""}`,
         h: "How big are guilds in each region?",
         row: (r: Row) => `${r.name}: ${r.g} guilds, median roster ${r.med}, top 10% at ${r.p90} or more, largest ${r.max}`,
       },
       "zh-tw": {
-        summary: `截至 ${date}，Guild March 已登記的 ${num(every.length)} 個公會，名單人數中位數是 ${num(at(every, 0.5))} 名，最大的公會有 ${num(every.at(-1)!)} 名。分身與未滿 10 級的角色也各算一名。${lg ? `上週上榜的公會中，小型組 ${num(lg.small)} 個，中型組 ${num(lg.medium)} 個，大型組 ${num(lg.large)} 個。` : ""}`,
+        summary: `暴雪規定的公會上限是 1,000 名角色。截至 ${date}，Guild March 讀取名單的 ${num(every.length)} 個已登記公會，名單人數中位數是 ${num(at(every, 0.5))} 名，最大的公會有 ${num(every.at(-1)!)} 名。分身與未滿 10 級的角色也各算一名。${lg ? `上週上榜的公會中，小型組 ${num(lg.small)} 個，中型組 ${num(lg.medium)} 個，大型組 ${num(lg.large)} 個。` : ""}`,
         h: "各地區的公會規模是多少？",
         row: (r: Row) => `${r.name}：公會 ${r.g} 個，名單中位數 ${r.med} 名，前 10% 為 ${r.p90} 名以上，最大 ${r.max} 名`,
       },
@@ -192,19 +195,19 @@ export function liveAnswer(slug: string, lang: Lang): Live | null {
   type Row = (typeof regions)[number];
   const text = {
     ko: {
-      summary: `블리자드는 WoW 포에버의 서버별 인구수를 공개하지 않아 정확한 전체 인구수는 알 수 없습니다. Guild March가 ${date}에 센 등록 길드 ${num(guilds)}곳의 캐릭터는 ${num(n)}명이고, 그중 60레벨은 ${num(at60)}명입니다. 길드가 없는 캐릭터와 등록하지 않은 길드는 빠지므로 전체 인구의 일부입니다.`,
+      summary: `블리자드는 WoW 포에버의 서버별 인구수를 공개하지 않아 정확한 전체 인구수는 알 수 없습니다. Guild March가 ${date}에 명단을 읽은 등록 길드 ${num(guilds)}곳의 캐릭터는 ${num(n)}명이고, 그중 60레벨은 ${num(at60)}명입니다. 길드가 없는 캐릭터와 등록하지 않은 길드는 빠지므로 전체 인구의 일부입니다.`,
       title: `와우 포에버 인구수: 길드 캐릭터 ${num(n)}명 (${day} 기준)`,
       h: "지역별로는 몇 명인가요?",
       row: (r: Row) => `${r.name}: 캐릭터 ${num(r.n)}명(길드 ${num(r.g)}곳), 60레벨 ${r.at60}`,
     },
     en: {
-      summary: `Blizzard doesn't publish population numbers for WoW: Forever realms, so the exact total isn't known. On ${date}, Guild March counted ${num(n)} characters in ${num(guilds)} registered guilds, ${num(at60)} of them at level 60. Characters without a guild and guilds that aren't registered are left out, so this is part of the population.`,
+      summary: `Blizzard doesn't publish population numbers for WoW: Forever realms, so the exact total isn't known. On ${date}, Guild March counted ${num(n)} characters in the ${num(guilds)} registered guilds whose rosters it read, ${num(at60)} of them at level 60. Characters without a guild and guilds that aren't registered are left out, so this is part of the population.`,
       title: `How many people play WoW: Forever? ${num(n)} characters counted (${day})`,
       h: "How many characters are there in each region?",
       row: (r: Row) => `${r.name}: ${num(r.n)} characters in ${num(r.g)} guilds, ${r.at60} at level 60`,
     },
     "zh-tw": {
-      summary: `暴雪沒有公布 WoW: Forever 各伺服器的人口數，所以無法得知確切的總人數。Guild March 在 ${date} 統計的 ${num(guilds)} 個已登記公會共有 ${num(n)} 名角色，其中 60 級 ${num(at60)} 名。沒有公會的角色與未登記的公會不計入，所以這只是人口的一部分。`,
+      summary: `暴雪沒有公布 WoW: Forever 各伺服器的人口數，所以無法得知確切的總人數。Guild March 在 ${date} 讀取名單的 ${num(guilds)} 個已登記公會共有 ${num(n)} 名角色，其中 60 級 ${num(at60)} 名。沒有公會的角色與未登記的公會不計入，所以這只是人口的一部分。`,
       title: `WoW: Forever 有多少玩家？已統計 ${num(n)} 名角色（${day}）`,
       h: "各地區有多少角色？",
       row: (r: Row) => `${r.name}：角色 ${num(r.n)} 名（公會 ${num(r.g)} 個），60 級 ${r.at60}`,

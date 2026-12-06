@@ -28,7 +28,9 @@ function Filter({ label, value, onChange, options, all }: {
   );
 }
 
-export function GuildFinder({ lang, cards }: { lang: Lang; cards: GuildCard[] }) {
+// fixedRegion: a region's own guild list (/guilds/{region}/), where the cards are that region's and
+// the region filter would only offer empty choices
+export function GuildFinder({ lang, cards, fixedRegion = false }: { lang: Lang; cards: GuildCard[]; fixedRegion?: boolean }) {
   const dict = t(lang);
   const d = dict.guilds;
   const j = dict.join;
@@ -59,7 +61,7 @@ export function GuildFinder({ lang, cards }: { lang: Lang; cards: GuildCard[] })
           <span>{d.search}</span>
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={d.searchPlaceholder} autoComplete="off" />
         </label>
-        <Filter label={j.region} value={region} onChange={setRegion} options={j.regions} all={d.all} />
+        {!fixedRegion && <Filter label={j.region} value={region} onChange={setRegion} options={j.regions} all={d.all} />}
         <Filter label={j.ruleset} value={ruleset} onChange={setRuleset} options={j.rulesets} all={d.all} />
         <Filter label={j.faction} value={faction} onChange={setFaction} options={j.factions} all={d.all} />
       </div>

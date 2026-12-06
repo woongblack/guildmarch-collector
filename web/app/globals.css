@@ -20,18 +20,19 @@
   --epic: #b567f2;
   --legendary: #ff8c1a;
   --danger: #ff7a66;
-  --display: "Hahmlet", "Almendra", serif;
-  --numeral: "Almendra", "Hahmlet", serif;
-  --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  /* The --font-* names come from lib/fonts.ts (self-hosted faces with matched fallbacks) */
+  --display: var(--font-hahmlet), var(--font-almendra), serif;
+  --numeral: var(--font-almendra), var(--font-hahmlet), serif;
+  --body: var(--font-gowun), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --hud-height: 92px;
 }
 /* Traditional Chinese pages: the Korean faces have no Chinese characters, and Chinese breaks
    between any two characters, so the Korean keep-all rule on body doesn't apply */
 :root:lang(zh-Hant-TW) body { word-break: normal; line-break: strict; }
 :root:lang(zh-Hant-TW) {
-  --display: "Noto Serif TC", "Almendra", serif;
-  --numeral: "Almendra", "Noto Serif TC", serif;
-  --body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --display: var(--font-noto-serif-tc), var(--font-almendra), serif;
+  --numeral: var(--font-almendra), var(--font-noto-serif-tc), serif;
+  --body: var(--font-noto-sans-tc), "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -56,6 +57,8 @@ body {
 }
 /* Only the landing has the action bar to clear */
 body:has(.hud) { padding-bottom: calc(var(--hud-height) + 24px + env(safe-area-inset-bottom)); }
+/* Keyboard focus and find-in-page stop above the fixed action bar instead of under it */
+html:has(.hud) { scroll-padding-bottom: calc(var(--hud-height) + 16px + env(safe-area-inset-bottom)); }
 h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { color: inherit; }
@@ -418,6 +421,11 @@ html[lang="en"] .hero h1 { font-size: clamp(30px, 3.5vw, 46px); }
 .home-reports li a:hover { text-decoration: underline; }
 .home-reports li p { margin-top: 4px; font-size: 15px; line-height: 1.5; }
 .home-reports + .home-questions { margin-top: -40px; }
+.guild-questions { margin: 48px 0 0; padding: 0; }
+.region-split ul { display: grid; gap: 10px; }
+.region-split li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 8px 0; border-bottom: 1px solid rgb(255 255 255 / .06); }
+.region-split strong { color: var(--gold); font-family: var(--display); }
+.region-split-links { margin-left: auto; font-size: 14px; }
 /* News dates sit before the title, small and muted, so the block reads as dated posts */
 .home-news li time { display: block; font-size: 13px; letter-spacing: .04em; opacity: .75; margin-bottom: 2px; }
 .home-news + .home-reports { margin-top: -40px; }
@@ -525,6 +533,9 @@ html[lang="en"] .hero h1 { font-size: clamp(30px, 3.5vw, 46px); }
 .finder-head { padding: 0 12px 6px; font-size: 12.500px; color: var(--trim-bright); }
 .finder-rows { border-top: 1px solid #000; border-bottom: 1px solid #000; }
 .finder-rows li:nth-child(even) .finder-row { background: rgb(255 255 255 / .025); }
+/* The guild list renders every registered guild (hundreds of rows) so each guild page is one link
+   from here; rows off screen skip layout and paint until scrolled near (about 56px tall each) */
+.finder-rows > li:not(.finder-head) { content-visibility: auto; contain-intrinsic-size: auto 57px; }
 .finder-row {
   min-height: 56px; padding: 8px 12px; color: var(--text); text-decoration: none;
   border-bottom: 1px solid rgb(255 255 255 / .05);
@@ -747,8 +758,14 @@ html[lang="en"] .hero h1 { font-size: clamp(30px, 3.5vw, 46px); }
 @media (max-width: 760px) {
   .topbar { flex-wrap: wrap; }
   .topbar .lang-links { margin-left: auto; }
-  .sitenav { order: 3; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; }
-  .sitenav .sitenav-cta { margin-left: 0; }
+  /* The menu scrolls sideways on phones: its right edge fades so the cut-off items read as more to
+     scroll, and "Add your guild" leads the row instead of sitting off-screen at its end */
+  .sitenav {
+    order: 3; flex-basis: 100%; overflow-x: auto; scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    padding-right: 24px;
+  }
+  .sitenav .sitenav-cta { margin-left: 0; order: -1; }
   .page { padding: 4px 16px 32px; }
   .page-head { margin-bottom: 36px; }
   .page-lead { font-size: 16.500px; }

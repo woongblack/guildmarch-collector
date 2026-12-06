@@ -4,18 +4,28 @@ import { liveSlugs } from "@/lib/answers-live";
 import { insights } from "@/lib/insights";
 import { news } from "@/lib/news";
 import { reportList, reportNotes } from "@/lib/report";
-import { guildsSample, population, boardIndexable, boards, closedWeeks, factions, guildIds, guildIndexable, isSample, lastRun, placeIndexable, sideIndexable } from "@/lib/data";
+import { regionListIndexable } from "@/lib/guild-regions";
+import { guildsSample, population, regions, boardIndexable, boards, closedWeeks, factions, guildDetail, guildIds, guildIndexable, isSample, lastRun, placeIndexable, sideIndexable } from "@/lib/data";
+import { FIRST_WEEK } from "@/server/types";
 import { terms } from "@/lib/glossary";
 import { POP_MIN } from "@/lib/population-link";
 import { tierSlugs } from "@/lib/league";
 import { regionSlugs } from "@/lib/map-regions";
 import { langs } from "@/lib/i18n";
-import { languageAlternates, SITE_URL } from "@/lib/site";
+import { guildLangs, languageAlternates, SITE_URL } from "@/lib/site";
 
 // Every indexable page, for app/sitemap.ts (all of them) and app/sitemaps/sitemap.ts (in parts).
 // Written at build time with each deploy. lastmod is the day a page's content last changed:
 // the last run for data pages, the article date for reports and answers, and left out for pages
 // whose text only changes with a code edit, so the daily build doesn't stamp every page as new.
+// A closed week's page changed when the week closed; a guild page changed at the last run only if
+// the guild has points in the open week, otherwise when its last week closed.
+
+const WEEK = 7 * 86_400_000;
+// Week n (from 1) closes when week n + 1 starts. Weeks 1 and 2 were scored again and closed anew on
+// 2026-12-04 after the collection gap (pipeline/repair-weeks.ts), so their pages date from then
+const REWRITTEN: Record<number, string> = { 1: "2026-12-04", 2: "2026-12-04" };
+const closedAt = (n: number) => new Date(REWRITTEN[n] ?? FIRST_WEEK + n * WEEK);
 
 const badges = ["rank-1", "rank-2", "rank-3", "streak", "climber", "newcomer", "levels", "achievements", "honor", "season-leader", "continent-ruler", "unbroken-hold", "comeback"];
 const pages = ["/", "/guilds/", "/map/", "/factions/", "/guide/", "/register/", "/opt-out/", "/answers/", "/about/", "/contact/", "/privacy/", "/terms/"];
@@ -23,14 +33,23 @@ const pages = ["/", "/guilds/", "/map/", "/factions/", "/guide/", "/register/", 
 export function sitemapEntries(): MetadataRoute.Sitemap {
   const run = new Date(lastRun() ?? Date.now());
   // Each entry lists every language version, matching the hreflang links on the page
-  const entry = (path: string, lastModified?: Date) =>
-    langs.map((lang) => ({
+  const entry = (path: string, lastModified?: Date, only: readonly (typeof langs)[number][] = langs) =>
+    only.map((lang) => ({
       url: `${SITE_URL}/${lang}${path}`,
       ...(lastModified ? { lastModified } : {}),
-      alternates: { languages: languageAlternates(path, SITE_URL) },
+      alternates: { languages: languageAlternates(path, SITE_URL, only) },
     }));
   const newest = (dates: string[]) => new Date(dates.reduce((a, b) => (a > b ? a : b)));
-  const guilds = guildIds().filter((g) => guildIndexable(g.id)).map((g) => `/guild/${g.region}/${g.id}/`);
+  // Guild pages in the languages they're indexed in (guildLangs)
+  const guildChanged = (id: string) => {
+    const weeks = guildDetail(id)?.weeks ?? [];
+    const open = weeks.find((w) => !w.closed);
+    const closed = weeks.filter((w) => w.closed).at(-1);
+    if ((open && open.total > 0) || !closed) return run;
+    const at = closedAt(closed.week);
+    return at < run ? at : run;
+  };
+  const guilds = guildIds().filter((g) => guildIndexable(g.id)).map((g) => entry(`/guild/${g.region}/${g.id}/`, guildChanged(g.id), guildLangs(g.region)));
   // Data pages (regions, factions, past weeks, map regions) join once real data fills them; until then
   // they are noindex. Rules pages (answers, glossary, tiers, badges) are always listed.
   const ranked = boards().filter((b) => boardIndexable(b.region, b.ruleset)).map((b) => `/ranks/${b.slug}/`);
@@ -43,6 +62,7 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
   });
   const data = [
     "/", "/guilds/", "/map/", "/factions/",
+    ...regions.filter(regionListIndexable).map((r) => `/guilds/${r}/`),
     ...(guildsSample() ? [] : ["/characters/"]),
     ...(population().some((g) => g.characters >= POP_MIN) ? ["/population/"] : []),
     ...population().filter((g) => g.characters >= POP_MIN).map((g) => `/population/${g.region}-${g.ruleset}/`),
@@ -51,7 +71,6 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     ...(weeks.length ? ["/weeks/", ...weeks] : []),
     ...boards().flatMap((b) => factions.filter((f) => sideIndexable(b.region, b.ruleset, f)).map((f) => `/ranks/${b.slug}/${f}/`)),
     ...placed,
-    ...guilds,
   ];
   const fixed = [
     ...pages.filter((p) => !data.includes(p) && p !== "/answers/"),
@@ -66,7 +85,11 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
   const root = { url: `${SITE_URL}/`, lastModified: run, alternates: { languages: languageAlternates("/", SITE_URL) } };
   return [
     root,
-    ...data.map((p) => entry(p, run)),
+    ...data.map((p) => {
+      const week = /^\/weeks\/(\d+)\/$/.exec(p);
+      return entry(p, week ? closedAt(Number(week[1])) : run);
+    }),
+    ...guilds,
     ...(news.length ? entry("/news/", newest(news.map((x) => x.updated ?? x.date))) : []),
     ...news.map((x) => entry(`/news/${x.slug}/`, new Date(x.updated ?? x.date))),
     ...entry("/insights/", newest(insights.map((x) => x.updated ?? x.date))),

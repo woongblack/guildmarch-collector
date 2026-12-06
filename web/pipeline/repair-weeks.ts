@@ -24,7 +24,7 @@ async function summary(label: string) {
     select w.region, w.number, w.status, count(gw.*)::int as guilds,
       count(*) filter (where gw.status = 'ranked')::int as ranked,
       coalesce(sum(gw.active), 0)::int as active,
-      coalesce(sum(gw.levels + gw.reached60 + gw.achievements + gw.honor), 0)::int as points,
+      coalesce(sum(gw.total), 0)::int as points,
       (select count(*) from territory_week t where t.week_id = w.id)::int as maps
     from week w left join guild_week gw on gw.week_id = w.id
     group by w.id order by w.region, w.number`;

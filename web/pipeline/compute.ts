@@ -36,7 +36,7 @@ async function trackedGuilds(sql: Sql, region: Region, byDay: Map<number, Run>, 
   const reads = await sql`select run_id, guild_id, http_status from roster_read where run_id = any(${runIds}::bigint[])`;
   const members = await sql`select guild_id, character_id, joined_seen_at, left_at from guild_member
     where guild_id = any(${guildIds}::bigint[])`;
-  const snaps = await sql`select run_id, character_id, http_status, level, honorable_kills, last_login_at
+  const snaps = await sql`select run_id, character_id, http_status, level, honorable_kills, last_login_at, boss_kills
     from character_snapshot where run_id = any(${runIds}::bigint[])`;
   const charIds = [...new Set(members.map((m) => m.character_id))];
   const done = await sql`select character_id, completed_at from character_achievement where character_id = any(${charIds}::bigint[])`;
@@ -62,7 +62,7 @@ async function trackedGuilds(sql: Sql, region: Region, byDay: Map<number, Run>, 
       for (const id of roster) {
         const s = snapOf.get(`${run.id}:${id}`);
         characters[id] = s && s.http_status === 200 && s.level != null
-          ? { level: s.level, achievements: achievements.get(id) ?? [], honorableKills: s.honorable_kills ?? 0, lastLogin: s.last_login_at?.getTime() ?? 0 }
+          ? { level: s.level, achievements: achievements.get(id) ?? [], honorableKills: s.honorable_kills ?? 0, lastLogin: s.last_login_at?.getTime() ?? 0, bossKills: s.boss_kills ?? null }
           : null;
       }
       views[d] = { roster, characters };
@@ -93,6 +93,8 @@ async function scoreWeek(sql: Sql, region: Region, byDay: Map<number, Run>, week
         reached60: r.parts.reached60,
         achievements: r.parts.achievements,
         honor: r.parts.honor,
+        dungeons: r.parts.dungeons,
+        raids: r.parts.raids,
         league: r.league,
         rank: r.rank ?? null,
         change: r.change?.kind ?? null,
@@ -111,9 +113,13 @@ async function scoreWeek(sql: Sql, region: Region, byDay: Map<number, Run>, week
       reached60: m.parts.reached60,
       achievements: m.parts.achievements,
       honor: m.parts.honor,
+      dungeons: m.parts.dungeons,
+      raids: m.parts.raids,
       carried: m.carried,
       level_capped: m.capped.includes("levels"),
       honor_capped: m.capped.includes("honor"),
+      dungeon_capped: m.capped.includes("dungeons"),
+      raid_capped: m.capped.includes("raids"),
     })));
     for (let i = 0; i < detail.length; i += 1000) await tx`insert into week_member ${tx(detail.slice(i, i + 1000))}`;
     const badges = table.guilds.flatMap((r) => r.badges.map((badge) => ({ week_id: weekId, guild_id: Number(r.id), badge })));

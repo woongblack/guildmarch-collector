@@ -4,13 +4,13 @@
 import { extraAnswers } from "./answers-extra.ts";
 import type { Lang } from "./i18n.ts";
 
-type Text = { title: string; summary: string; sections: { h: string; p: string[] }[] };
+type Text = { title: string; metaTitle?: string; summary: string; sections: { h: string; p: string[] }[] };
 export type Answer = { slug: string; updated: string; related: string[]; text: Record<Lang, Text> };
 
 const firstAnswers: Answer[] = [
   {
     slug: "how-ranking-works",
-    updated: "2026-11-24",
+    updated: "2026-12-05",
     related: ["/guide/", "/ranks/"],
     text: {
       ko: {
@@ -19,7 +19,7 @@ const firstAnswers: Answer[] = [
         sections: [
           { h: "무엇이 점수가 되나요?", p: [
             "레벨 1을 올릴 때마다 1점(캐릭터당 주 20점까지), 60레벨에 닿으면 10점(캐릭터당 한 번), 업적 하나에 5점(상한 없음), 명예 킬 10회에 1점(캐릭터당 주 10점까지)입니다.",
-            "던전과 레이드 기록은 아직 점수에 없습니다. 레이드가 열리는 12월 9일 뒤에 넣을 예정입니다.",
+            "12월 10일 4주차부터는 던전과 레이드 보스 처치도 셉니다. 주 시작 때 60레벨인 캐릭터가 60레벨 던전의 마지막 보스를 잡으면 1회에 2점(캐릭터당 주 10점까지), 레이드 보스는 1마리에 1점입니다.",
           ] },
           { h: "어떤 길드원이 세어지나요?", p: [
             "주가 시작될 때 길드 명단에 있고 10레벨 이상인 구성원만 셉니다. 주중에 들어온 길드원은 다음 주부터 들어갑니다.",
@@ -42,7 +42,7 @@ const firstAnswers: Answer[] = [
         sections: [
           { h: "What earns points?", p: [
             "1 point per level gained (up to 20 per character a week), 10 for reaching level 60 (once per character), 5 per achievement (no limit) and 1 per 10 honorable kills (up to 10 per character a week).",
-            "Dungeon and raid progress doesn't count yet. It's planned for after raids open on December 9.",
+            "From week 4, starting December 10, dungeon and raid boss kills count too: for characters already level 60 when the week starts, 2 points per last-boss kill in a level-60 dungeon (up to 10 per character a week) and 1 per raid boss.",
           ] },
           { h: "Which members count?", p: [
             "Only members who are on the guild roster and at least level 10 when the week starts. Anyone who joins mid-week counts from the next week.",
@@ -65,7 +65,7 @@ const firstAnswers: Answer[] = [
         sections: [
           { h: "哪些行為會得分？", p: [
             "每提升 1 級得 1 分（每個角色每週最多 20 分），達到 60 級得 10 分（每個角色 1 次），每個成就得 5 分（無上限），每 10 次榮譽擊殺得 1 分（每個角色每週最多 10 分）。",
-            "地城與團隊副本紀錄目前還沒有計入分數，預計在 12 月 9 日團隊副本開放後加入。",
+            "從 12 月 10 日第 4 週起，地城與團隊副本首領擊殺也會計分：一週開始時已達 60 級的角色，60 級地城最終首領每擊殺 1 次得 2 分（每個角色每週最多 10 分），團隊副本首領每個得 1 分。",
           ] },
           { h: "哪些成員會被計算？", p: [
             "只計算一週開始時在公會名單中、且等級 10 以上的成員。週中加入的成員從下週開始計算。",
@@ -385,6 +385,7 @@ const firstAnswers: Answer[] = [
       },
       en: {
         title: "How do we use our Guild March record in a recruiting post?",
+        metaTitle: "Using your Guild March record in a recruiting post",
         summary: "Paste your guild page's address into the post and add one line with your league rank, tier and region lord titles. The record is worked out from public game data, so readers can check it themselves.",
         sections: [
           { h: "Where is our guild page?", p: [

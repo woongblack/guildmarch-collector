@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { answerBySlug } from "@/lib/answers";
 import { populationLink } from "@/lib/population-link";
 import { notFound } from "next/navigation";
 import { BadgeIcon } from "@/components/BadgeIcon";
@@ -13,11 +14,11 @@ import { RememberGuild } from "@/components/MyGuild";
 import { ShareCard } from "@/components/ShareCard";
 import { SiteShell } from "@/components/SiteShell";
 import { TierIcon } from "@/components/TierIcon";
-import { isLang, t, updatedAt } from "@/lib/i18n";
+import { isLang, locales, t, updatedAt, type Lang } from "@/lib/i18n";
 import { regionNames } from "@/lib/map-regions";
-import { guildColorOf, guildDetail, guildIds, guildIndexable, guildMembers, guildNeighbours, guildProfile, guildsSample, guildTerritory, guildWar, type WeekResult } from "@/lib/data";
+import { guildColorOf, guildDetail, guildIds, guildIndexable, guildMembers, guildNeighbours, guildProfile, guildsSample, guildTerritory, guildWar, type GuildDetail, type WeekResult } from "@/lib/data";
 import { guildChange } from "@/lib/digest";
-import { pageMeta, SITE_URL } from "@/lib/site";
+import { guildLangs, pageMeta, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string; region: string; id: string }> };
 
@@ -27,14 +28,26 @@ export function generateStaticParams() {
   return guildIds();
 }
 
+// Region, ruleset and faction, and a one-line summary from the guild's last closed week, so each
+// guild's search snippet reads differently; the page's structured data uses the same line
+function guildSummary(lang: Lang, g: GuildDetail) {
+  const j = t(lang).join;
+  const where = `${j.regions[g.region]} ${j.rulesets[g.ruleset]} ${j.factions[g.faction]}`;
+  const last = [...g.weeks].reverse().find((w) => w.closed && w.status === "ranked" && w.league && w.rank);
+  const description = last
+    ? t(lang).meta.guildWeek(g.name, where, last.week, t(lang).rank.leagues[last.league!], last.rank!, last.perMember.toFixed(1), last.tier ? t(lang).tiers.names[last.tier - 1] : null)
+    : t(lang).meta.guild(g.name, where);
+  return { where, description, title: `${g.name} · ${where} · ${t(lang).siteName}` };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, region, id } = await params;
   const g = guildDetail(id);
   if (!isLang(lang) || !g) return {};
-  const j = t(lang).join;
-  const where = `${j.regions[g.region]} ${j.rulesets[g.ruleset]} ${j.factions[g.faction]}`;
-  return pageMeta(lang, `/guild/${region}/${id}/`, `${g.name} · ${where} · ${t(lang).siteName}`, t(lang).meta.guild(g.name, where), {
-    noindex: !guildIndexable(id),
+  const { description, title } = guildSummary(lang, g);
+  return pageMeta(lang, `/guild/${region}/${id}/`, title, description, {
+    noindex: !guildIndexable(id) || !guildLangs(g.region).includes(lang),
+    langs: guildLangs(g.region),
     image: `/og/guild/${region}/${id}/${lang}.jpg`,
   });
 }
@@ -48,7 +61,8 @@ export default async function GuildPage({ params }: Props) {
   const j = dict.join;
   const now = g.now;
   const ranked = now.status === "ranked" && now.league && now.rank;
-  const parts = [now.parts.levels, now.parts.reached60, now.parts.achievements, now.parts.honor];
+  // In the order of dict.score.items
+  const parts = [now.parts.levels, now.parts.reached60, now.parts.achievements, now.parts.honor, now.parts.dungeons, now.parts.raids];
   // A guild with no week yet is waiting for week one, not in the middle of it
   const weekLabel = (w: WeekResult) => (w.closed ? d.weekClosed(w.week) : g.weeks.length ? d.weekLive(w.week) : d.beforeStart);
   const tierName = (tier: number) => dict.tiers.names[tier - 1];
@@ -62,6 +76,7 @@ export default async function GuildPage({ params }: Props) {
   const where = `${j.regions[g.region]} ${j.rulesets[g.ruleset]}`;
   const side = `${where} ${j.factions[g.faction]}`;
   const pop = populationLink(lang, g.region, g.ruleset);
+  const questions = ["raise-weekly-score", "how-ranking-works", "recruiting-post", "horde-alliance-ratio", "player-count"].map(answerBySlug).filter((x) => x !== null);
   // The About text: who the guild is, how its week is going, its levels, where the points came from
   const about = [
     [
@@ -87,20 +102,49 @@ export default async function GuildPage({ params }: Props) {
     return null;
   }
 
-  // Home > Find a guild > this guild, the same trail the page's kicker link shows
-  const breadcrumb = {
+  // The page, the guild it is about, and the trail Home > Find a guild > this guild (the same trail
+  // the page's kicker link shows). The guild is an Organization the page describes, not one Guild
+  // March runs; the site's own Organization and WebSite come from the layout
+  const pageUrl = `${SITE_URL}/${lang}/guild/${region}/${id}/`;
+  const summary = guildSummary(lang, g);
+  const ld = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: dict.siteName, item: `${SITE_URL}/${lang}/` },
-      { "@type": "ListItem", position: 2, name: dict.guilds.title, item: `${SITE_URL}/${lang}/guilds/` },
-      { "@type": "ListItem", position: 3, name: g.name, item: `${SITE_URL}/${lang}/guild/${region}/${id}/` },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: summary.title,
+        description: summary.description,
+        inLanguage: locales[lang].hreflang,
+        isPartOf: { "@id": `${SITE_URL}/#site` },
+        about: { "@id": `${pageUrl}#guild` },
+        primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}/og/guild/${region}/${id}/${lang}.jpg`, width: 1200, height: 630 },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        publisher: { "@id": `${SITE_URL}/#org` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${pageUrl}#guild`,
+        name: g.name,
+        url: pageUrl,
+        description: summary.description,
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: dict.siteName, item: `${SITE_URL}/${lang}/` },
+          { "@type": "ListItem", position: 2, name: dict.guilds.title, item: `${SITE_URL}/${lang}/guilds/` },
+          { "@type": "ListItem", position: 3, name: g.name, item: pageUrl },
+        ],
+      },
     ],
   };
 
   return (
     <SiteShell lang={lang} path={`/guild/${region}/${id}/`} scene="harbor-dock-raid" guild={id} breadcrumb={false}>
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={ld} />
       <RememberGuild region={region} id={id} name={g.name} />
       <main className="page guild-page">
         <div className="page-head">
@@ -125,7 +169,7 @@ export default async function GuildPage({ params }: Props) {
             <h2 className="frame-plate" id="standing-title">{weekLabel(now)}</h2>
             {ranked ? (
               <div className="standing-main">
-                {now.rank! <= 3 && <BadgeIcon id={`rank-${now.rank}`} label="" size={320} />}
+                {now.rank! <= 3 && <BadgeIcon id={`rank-${now.rank}`} label="" size={320} eager />}
                 <div>
                   <p className="standing-rank">{d.rankIn(dict.rank.leagues[now.league!], now.rank!)}</p>
                   <p className="standing-score"><strong>{now.perMember.toFixed(1)}</strong> {d.perMember}</p>
@@ -156,7 +200,7 @@ export default async function GuildPage({ params }: Props) {
             </dl>
             {lastTier && (
               <p className="standing-tier">
-                <TierIcon tier={lastTier} label="" size={128} />
+                <TierIcon tier={lastTier} label="" size={128} eager />
                 <span>{dict.tiers.last}<strong>{tierName(lastTier)}</strong></span>
               </p>
             )}
@@ -318,6 +362,20 @@ export default async function GuildPage({ params }: Props) {
             ))}
           </ol>
           {g.weeks.every((w) => !w.badges.length) && <p className="history-empty">{d.noBadges}</p>}
+        </section>
+
+        {/* Questions a guild's members and recruits ask, and the population answers the guild pages
+            (the site's most numerous pages) can pass links to */}
+        <section className="home-reports home-questions guild-questions" aria-labelledby="questions-title">
+          <h2 id="questions-title">{dict.answers.homeKicker}</h2>
+          <ul>
+            {questions.map((x) => (
+              <li key={x.slug}>
+                <Link href={`/${lang}/answers/${x.slug}/`}>{x.text[lang].title}</Link>
+              </li>
+            ))}
+          </ul>
+          <Link className="link-quiet" href={`/${lang}/answers/`}>{dict.answers.all} →</Link>
         </section>
       </main>
     </SiteShell>

@@ -4,11 +4,13 @@ import { notFound } from "next/navigation";
 import { RankList } from "@/components/RankList";
 import { SiteShell } from "@/components/SiteShell";
 import { Versus } from "@/components/Versus";
-import { isLang, t, updatedAt, type Lang } from "@/lib/i18n";
+import { isLang, locales, t, updatedAt, type Lang } from "@/lib/i18n";
 import { regionNames } from "@/lib/map-regions";
 import { boardIndexable, boards, boardView, factions, isSample, lastRun, type Region, type Ruleset } from "@/lib/data";
 import { populationLink } from "@/lib/population-link";
-import { pageMeta } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMeta, SITE_URL } from "@/lib/site";
+import { FIRST_WEEK } from "@/server/types";
 
 type Props = { params: Promise<{ lang: string; board: string }> };
 
@@ -50,9 +52,29 @@ export default async function Board({ params }: Props) {
   const firstDay = !sample && run !== null && v?.view.firstDay;
   const places = regionNames(lang);
   const pop = populationLink(lang, b.region, b.ruleset);
+  // The board as a dataset: weekly standings measured from the public API since week one. Only on
+  // the indexed boards with real data
+  const url = `${SITE_URL}/${lang}/ranks/${board}/`;
+  const ld = !sample && run !== null && boardIndexable(b.region, b.ruleset) ? {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": `${url}#dataset`,
+    name: d.title(regionName, rulesetName),
+    description: d.meta(regionName, rulesetName),
+    url,
+    inLanguage: locales[lang].hreflang,
+    temporalCoverage: `${new Date(FIRST_WEEK).toISOString().slice(0, 10)}/${new Date(run).toISOString().slice(0, 10)}`,
+    dateModified: new Date(run).toISOString(),
+    isAccessibleForFree: true,
+    creator: { "@id": `${SITE_URL}/#org` },
+    publisher: { "@id": `${SITE_URL}/#org` },
+    isPartOf: `${SITE_URL}/${lang}/ranks/`,
+    variableMeasured: ["points per active member", "league rank", "guild tier", "active members", "region lords", "Horde and Alliance comparison"],
+  } : null;
 
   return (
     <SiteShell lang={lang} path={`/ranks/${board}/`} scene="river-ford-camps">
+      {ld && <JsonLd data={ld} />}
       <main className="page">
         <div className="page-head">
           <p className="page-kicker"><Link href={`/${lang}/ranks/`}>{d.hubTitle}</Link></p>

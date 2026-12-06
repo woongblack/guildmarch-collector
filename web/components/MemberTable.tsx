@@ -21,6 +21,8 @@ export function MemberTable({ lang, members, week }: { lang: Lang; members: Memb
       <td className="num">{m.parts.reached60 || "–"}</td>
       <td className="num">{m.parts.achievements || "–"}</td>
       <td className="num">{m.parts.honor || "–"}{m.capped.includes("honor") && <small title={d.capped}> ★</small>}</td>
+      <td className="num">{m.parts.dungeons || "–"}{m.capped.includes("dungeons") && <small title={d.capped}> ★</small>}</td>
+      <td className="num">{m.parts.raids || "–"}{m.capped.includes("raids") && <small title={d.capped}> ★</small>}</td>
       <td className="num member-total">{m.total || "–"}</td>
     </tr>
   );

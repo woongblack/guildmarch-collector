@@ -35,7 +35,7 @@ function Tooltip({ guild, d, labels, names, tiers, lords }: {
   lords: Dict["mapPage"]["lords"];
 }) {
   const p = guild.parts;
-  const rows = [p.levels, p.reached60, p.achievements, p.honor];
+  const rows = [p.levels, p.reached60, p.achievements, p.honor, p.dungeons, p.raids];
   const earned: Badge[] = guild.lastBadges;
   return (
     <div className="tooltip" aria-live="polite">

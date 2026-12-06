@@ -6,7 +6,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
+  emptyParts,
   leagues,
+  sumParts,
   type Badge,
   type Change,
   type GuildWeek,
@@ -77,6 +79,12 @@ function load(): Loaded {
   if (cache) return cache;
   const file = path.join(process.cwd(), "data", "site.json");
   const real = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as SiteData) : null;
+  // Data exported before the dungeon and raid parts (R-15) has none; they read as 0
+  // (the ranked lists are separate copies of the guild rows once read back from JSON)
+  for (const r of regions) for (const t of real?.regions[r]?.tables ?? []) for (const g of [...t.guilds, ...leagues.flatMap((l) => t.ranked[l] ?? [])]) {
+    g.parts = { ...emptyParts(), ...g.parts };
+    for (const m of g.members_detail ?? []) m.parts = { ...emptyParts(), ...m.parts };
+  }
   if (real && regions.some((r) => real.regions[r]?.tables.length)) {
     return (cache = { ranks: real, guilds: real, ranksSample: false, guildsSample: false });
   }
@@ -249,7 +257,7 @@ function result(table: WeekTable, id: string): WeekResult | null {
 // A guild registered after the last scoring run has no row yet; it waits for its first week
 // members is the roster seen at registration or the last daily read
 function waiting(week: number, members: number): WeekResult {
-  const parts = { levels: 0, reached60: 0, achievements: 0, honor: 0 };
+  const parts = emptyParts();
   return { week, closed: false, status: "pending", league: null, rank: null, members, active: 0, excluded: 0, parts, total: 0, perMember: 0, change: null, badges: [], tier: null };
 }
 
@@ -572,7 +580,7 @@ export function guildMembers(id: string): MemberRow[] {
       level: names[m.id]?.level ?? null,
       active: m.active,
       parts: m.parts,
-      total: m.parts.levels + m.parts.reached60 + m.parts.achievements + m.parts.honor,
+      total: sumParts(m.parts),
       capped: m.capped,
     }))
     .filter((m) => m.name)
