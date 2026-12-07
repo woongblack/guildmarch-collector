@@ -21,8 +21,7 @@ node -e 'fetch(process.argv[1], { signal: AbortSignal.timeout(20000) }).then((r)
 # The live sitemap, so pipeline/indexnow.ts can tell search engines only what this deploy changed
 node -e 'fetch(process.argv[1], { signal: AbortSignal.timeout(20000) }).then((r) => r.ok ? r.text() : Promise.reject(r.status)).then((t) => require("fs").writeFileSync("data/live-sitemap.xml", t)).catch((e) => { console.log("no live sitemap:", e); require("fs").rmSync("data/live-sitemap.xml", { force: true }); })' "${SITE_URL:-https://guildmarch.com}/sitemap.xml"
 
-# The build downloads the typefaces from Google Fonts (lib/fonts.ts). One failed download fails the
-# build, which would leave the collected data unpublished, so a failed build gets one more try.
+# A failed build here would leave hours of collected data unpublished, so it gets one more try.
 npm run build || { echo "build failed; retrying once in 30s"; sleep 30; npm run build; }
 
 if [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then

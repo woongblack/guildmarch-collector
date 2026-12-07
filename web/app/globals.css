@@ -1,3 +1,11 @@
+/* Fallbacks sized to match each web face, so text doesn't jump when the real one arrives. The numbers
+   are next/font's for these faces. */
+@font-face { font-family: "Almendra Fallback"; src: local("Times New Roman"); ascent-override: 95.16%; descent-override: 34.52%; line-gap-override: 0%; size-adjust: 99.94%; }
+@font-face { font-family: "Hahmlet Fallback"; src: local("Times New Roman"); ascent-override: 94.82%; descent-override: 23.54%; line-gap-override: 0%; size-adjust: 122.34%; }
+@font-face { font-family: "Gowun Dodum Fallback"; src: local("Arial"); ascent-override: 119.98%; descent-override: 29.79%; line-gap-override: 0%; size-adjust: 96.68%; }
+@font-face { font-family: "Noto Sans TC Fallback"; src: local("Arial"); ascent-override: 110.73%; descent-override: 27.49%; line-gap-override: 0%; size-adjust: 104.76%; }
+@font-face { font-family: "Noto Serif TC Fallback"; src: local("Times New Roman"); ascent-override: 95.04%; descent-override: 23.62%; line-gap-override: 0%; size-adjust: 121.11%; }
+
 :root {
   --sky-top: #101a2e;
   --sky-low: #3a2c3f;
@@ -20,7 +28,12 @@
   --epic: #b567f2;
   --legendary: #ff8c1a;
   --danger: #ff7a66;
-  /* The --font-* names come from lib/fonts.ts (self-hosted faces with matched fallbacks) */
+  /* Faces loaded in lib/fonts.ts (self-hosted), each with its matched fallback from above */
+  --font-almendra: var(--font-almendra-latin), var(--font-almendra-ext), "Almendra Fallback";
+  --font-hahmlet: "Hahmlet Variable", "Hahmlet Fallback";
+  --font-gowun: "Gowun Dodum", "Gowun Dodum Fallback";
+  --font-noto-sans-tc: "Noto Sans TC Variable", "Noto Sans TC Fallback";
+  --font-noto-serif-tc: "Noto Serif TC Variable", "Noto Serif TC Fallback";
   --display: var(--font-hahmlet), var(--font-almendra), serif;
   --numeral: var(--font-almendra), var(--font-hahmlet), serif;
   --body: var(--font-gowun), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
