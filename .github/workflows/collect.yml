@@ -1,8 +1,11 @@
 # The data update for guildmarch.com, run from the public collector repo, where standard runners
-# don't count against Actions minutes (a run takes about 4 hours, paced by Blizzard's hourly limit).
-# Collect every registered guild, score, export, build and deploy to Cloudflare Pages, then keep an
-# encrypted DB dump for 30 days. Started Monday and Thursday 08:00 KST by the Cloudflare Worker in
-# workers/daily-trigger of the private repo, or by hand from the Actions tab.
+# don't count against Actions minutes. Collect every registered guild, score, export, build and deploy
+# to Cloudflare Pages, then keep an encrypted DB dump for 30 days.
+# Collecting takes about 6 hours, paced by Blizzard's hourly limit, and GitHub stops any job at 6
+# (on 2026-12-07 one was cut off before Europe finished), so each group of regions is a job of its own,
+# one after another, and a last job publishes.
+# Started Monday and Thursday 08:00 KST by the Cloudflare Worker in workers/daily-trigger of the private
+# repo, or by hand from the Actions tab: after a failed run, set groups to the regions still missing.
 # Copied from collector/collect.yml in the private repo by collector/sync.sh; edit it there.
 # Needs repository secrets DATABASE_URL (Supabase session pooler), BLIZZARD_CLIENT_ID,
 # BLIZZARD_CLIENT_SECRET, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and DUMP_PASSPHRASE.
@@ -10,6 +13,10 @@ name: Collect
 
 on:
   workflow_dispatch:
+    inputs:
+      groups:
+        description: Regions to collect, as a JSON list with one job per entry
+        default: '["kr tw eu", "us"]'
 
 permissions:
   contents: read
@@ -21,8 +28,13 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-24.04
-    # 350 leaves room for the build and stays under GitHub's 360-minute ceiling
+    # GitHub's ceiling is 360. North America alone takes about 4 hours; if it nears this, split a region
     timeout-minutes: 350
+    strategy:
+      # One at a time: the hourly limit is shared
+      max-parallel: 1
+      matrix:
+        regions: ${{ fromJSON(inputs.groups) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -38,21 +50,52 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Collect, score, build and deploy
+      - name: Collect
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          REGIONS: ${{ matrix.regions }}
+          PIPELINE: collect
+        run: docker run --rm -e DATABASE_URL -e BLIZZARD_CLIENT_ID -e BLIZZARD_CLIENT_SECRET -e REGIONS -e PIPELINE guild-weekly-site
+
+  publish:
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build and check in Docker
+        uses: docker/build-push-action@v6
+        with:
+          context: web
+          target: deploy
+          load: true
+          tags: guild-weekly-site
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Score, build and deploy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PAGES_PROJECT: ${{ vars.PAGES_PROJECT || 'guildmarch' }}
           PAGES_BRANCH: main
-          PIPELINE: daily
+          PIPELINE: publish
         run: >-
-          docker run --rm -e DATABASE_URL -e BLIZZARD_CLIENT_ID -e BLIZZARD_CLIENT_SECRET
-          -e CLOUDFLARE_API_TOKEN -e CLOUDFLARE_ACCOUNT_ID -e PAGES_PROJECT -e PAGES_BRANCH -e PIPELINE
-          guild-weekly-site
+          docker run --rm -e DATABASE_URL -e CLOUDFLARE_API_TOKEN -e CLOUDFLARE_ACCOUNT_ID
+          -e PAGES_PROJECT -e PAGES_BRANCH -e PIPELINE guild-weekly-site
 
+  dump:
+    needs: [collect, publish]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
       # Even after a failed update, so the data as it stood is kept. The dump holds character data and
       # this repo is public (anyone signed in to GitHub can download its artifacts), so it is encrypted
       # before upload. 30 days: the API terms say character data must go within 30 days of a removal

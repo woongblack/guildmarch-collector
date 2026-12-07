@@ -76,7 +76,7 @@ export default async function GuildPage({ params }: Props) {
   const where = `${j.regions[g.region]} ${j.rulesets[g.ruleset]}`;
   const side = `${where} ${j.factions[g.faction]}`;
   const pop = populationLink(lang, g.region, g.ruleset);
-  const questions = ["raise-weekly-score", "how-ranking-works", "recruiting-post", "horde-alliance-ratio", "player-count"].map(answerBySlug).filter((x) => x !== null);
+  const questions = ["raise-weekly-score", "how-ranking-works", "recruiting-post", "horde-alliance-ratio", "player-count", "leveling-speed"].map(answerBySlug).filter((x) => x !== null);
   // The About text: who the guild is, how its week is going, its levels, where the points came from
   const about = [
     [

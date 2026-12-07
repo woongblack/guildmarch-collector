@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { FactionSplit, pct } from "@/components/PopulationCharts";
 import { PageHead, SiteShell } from "@/components/SiteShell";
+import { answerBySlug } from "@/lib/answers";
 import { isLang, locales, t, type Lang } from "@/lib/i18n";
 import { boards, factions, lastRun, population } from "@/lib/data";
 import { POP_MIN as MIN_CHARACTERS } from "@/lib/population-link";
@@ -177,6 +178,9 @@ export default async function PopulationBoard({ params }: Props) {
                   {factions.map((f) => <li key={f}><Link href={`/${lang}/ranks/${board}/${f}/`}>{d.toSide(dict.join.factions[f])}</Link></li>)}
                   {siblings.map((x) => <li key={x.slug}><Link href={`/${lang}/population/${x.slug}/`}>{d.boardTitle(whereOf(lang, x))}</Link></li>)}
                   <li><Link href={`/${lang}/population/`}>{d.toAll}</Link></li>
+                  {["horde-alliance-ratio", "player-count", "leveling-speed"].map((slug) => (
+                    <li key={slug}><Link href={`/${lang}/answers/${slug}/`}>{answerBySlug(slug)!.text[lang].title}</Link></li>
+                  ))}
                 </ul>
               </section>
               <section className="insight-method">

@@ -1206,7 +1206,7 @@ const en: Dict = {
     byRegion: "Guilds by region",
     regionTitle: (where: string) => `WoW Forever ${where} guilds`,
     regionMetaTitle: (where: string, n: string) => `WoW Forever ${where} guilds: ${n} registered guilds`,
-    regionMeta: (where: string, n: string) => `${n} WoW: Forever guilds in ${where} by PvP or Normal realm and faction, with this week's league rank, tier and points per member, updated Monday and Thursday.`,
+    regionMeta: (where: string, n: string) => `${n} WoW: Forever guilds in ${where} by PvP or Normal realm and faction, with this week's league rank, tier and points per member.`,
     regionLead: (where: string, n: string) => `The ${n} ${where} guilds registered on Guild March. Search by name and filter by realm type and faction.`,
     regionSplit: "Guilds by realm type and faction",
     regionMore: "More",

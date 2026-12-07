@@ -4,7 +4,8 @@
 import { extraAnswers } from "./answers-extra.ts";
 import type { Lang } from "./i18n.ts";
 
-type Text = { title: string; metaTitle?: string; summary: string; sections: { h: string; p: string[] }[] };
+// metaDescription: a search result description for a summary too long to fit whole
+type Text = { title: string; metaTitle?: string; metaDescription?: string; summary: string; sections: { h: string; p: string[] }[] };
 export type Answer = { slug: string; updated: string; related: string[]; text: Record<Lang, Text> };
 
 const firstAnswers: Answer[] = [
@@ -38,6 +39,7 @@ const firstAnswers: Answer[] = [
       },
       en: {
         title: "How are WoW: Forever guilds ranked?",
+        metaDescription: "Members' weekly levels, achievements and honorable kills become points. Guilds rank by points per active member in small, medium and large leagues.",
         summary: "Levels, achievements and honorable kills your members earn in a week are turned into points. Guilds are split into small, medium and large leagues by active members, and ranked within their league by points per active member. Weeks start on Thursday at 08:00 Korea time and ranks update on Monday and Thursday at 08:00.",
         sections: [
           { h: "What earns points?", p: [
