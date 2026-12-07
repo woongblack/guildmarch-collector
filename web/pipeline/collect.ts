@@ -212,20 +212,16 @@ async function collectRegion(sql: Sql, region: Region, tok: string) {
   return { guilds: guilds.length, members, calls: api.calls, failed: api.failed };
 }
 
-export async function collect(sql: Sql, env: BlizzardEnv, regions: readonly Region[] = REGIONS) {
+export async function collect(sql: Sql, env: BlizzardEnv) {
   const tok = await token(env);
-  for (const region of regions) {
+  for (const region of REGIONS) {
     const started = Date.now();
     const r = await collectRegion(sql, region, tok);
     if (r) console.log(`[${region}] ${r.guilds} guilds, ${r.members} members, ${r.calls} calls, ${r.failed} failed, ${Math.round((Date.now() - started) / 1000)}s`);
   }
-}
-
-// Once every region is in: housekeeping. Old snapshots, and characters no roster has listed for 30
-// days. Snapshots a week not closed yet still needs (its first day, and the week before it for a
-// missed run) stay, even past 14 days: on 2026-12-03 a run after a two-week gap deleted week 1's
-// start before closing it.
-export async function tidy(sql: Sql) {
+  // Housekeeping: old snapshots, and characters no roster has listed for 30 days. Snapshots a week
+  // not closed yet still needs (its first day, and the week before it for a missed run) stay, even
+  // past 14 days: on 2026-12-03 a run after a two-week gap deleted week 1's start before closing it.
   const [{ open }] = await sql`select min(starts_at) as open from week where status = 'open'`;
   const keepFrom = Math.min(Date.now() - SNAPSHOT_DAYS * DAY, open ? open.getTime() - 7 * DAY : Infinity);
   await sql`delete from character_snapshot where fetched_at < ${new Date(keepFrom)}`;

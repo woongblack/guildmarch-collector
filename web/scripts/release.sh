@@ -1,20 +1,12 @@
 #!/bin/sh
 # What the site image runs: the data step PIPELINE asks for, the static build, then the Pages deploy.
-#   PIPELINE=collect collect the regions in REGIONS ("kr eu"), then stop: no build, no deploy
-#   PIPELINE=publish score and export what was collected (the last job of the 08:00 update)
-#   PIPELINE=daily   collect, score and export in one go
+#   PIPELINE=daily   collect, score and export (the 08:00 job)
 #   PIPELINE=export  export only, so a code deploy keeps the real standings
 #   unset            no DB: the mock season, for before launch
 # The deploy is skipped without CLOUDFLARE_API_TOKEN.
 set -eu
 
 case "${PIPELINE:-}" in
-  collect)
-    # Split into words on purpose: one argument per region
-    # shellcheck disable=SC2086
-    node pipeline/daily.ts collect ${REGIONS:?set REGIONS}
-    exit 0 ;;
-  publish) node pipeline/daily.ts compute export ;;
   daily) node pipeline/daily.ts ;;
   export) node pipeline/daily.ts export ;;
   "") ;;
@@ -39,7 +31,7 @@ if [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then
     node pipeline/indexnow.ts || echo "indexnow: failed"
   fi
   # R-39: the weekly Discord posts, once the pages they link to are live. Never fails the update.
-  if [ "${PIPELINE:-}" = "daily" ] || [ "${PIPELINE:-}" = "publish" ]; then
+  if [ "${PIPELINE:-}" = "daily" ]; then
     node pipeline/daily.ts discord || echo "discord: posts failed"
   fi
 else
