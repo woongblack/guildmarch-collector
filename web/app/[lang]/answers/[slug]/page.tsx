@@ -9,7 +9,7 @@ import { answerBySlug, answers, categoryOf } from "@/lib/answers";
 import { liveAnswer } from "@/lib/answers-live";
 import { anchor } from "@/lib/anchor";
 import { insightBySlug } from "@/lib/insights";
-import { pageMeta, pageName, SITE_URL } from "@/lib/site";
+import { isoDate, pageMeta, pageName, SITE_URL } from "@/lib/site";
 
 // Answers about how ranks work, where a link to the ranks themselves helps most
 const RANK_QUESTIONS = new Set(["how-ranking-works", "small-guild-chance", "raise-weekly-score", "pvp-vs-normal-realms"]);
@@ -72,8 +72,8 @@ export default async function AnswerPage({ params }: Props) {
         headline: x.title,
         description: x.summary,
         inLanguage: locales[lang].hreflang,
-        datePublished: a.updated,
-        dateModified: modified,
+        datePublished: isoDate(a.updated),
+        dateModified: isoDate(modified),
         mainEntityOfPage: url,
         image: `${SITE_URL}${imageOf(lang, slug)}`,
         author: { "@id": `${SITE_URL}/#org` },

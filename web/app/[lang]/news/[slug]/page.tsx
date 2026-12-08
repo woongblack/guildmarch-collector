@@ -6,7 +6,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { lastRun, population } from "@/lib/data";
 import { isLang, locales, t, type Lang } from "@/lib/i18n";
 import { news, newsBySlug, newsImage, type News } from "@/lib/news";
-import { pageMeta, SITE_URL } from "@/lib/site";
+import { isoDate, pageMeta, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -57,8 +57,8 @@ export default async function NewsPost({ params }: Props) {
     headline: text.title,
     description: text.summary,
     inLanguage: locales[lang].hreflang,
-    datePublished: x.date,
-    dateModified: x.updated ?? x.date,
+    datePublished: isoDate(x.date),
+    dateModified: isoDate(x.updated ?? x.date),
     image: `${SITE_URL}${img?.og ?? `/og/default-${lang}.jpg`}`,
     mainEntityOfPage: url,
     author: { "@id": `${SITE_URL}/#org` },

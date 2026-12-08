@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/SiteShell";
 import { isLang, locales, t } from "@/lib/i18n";
 import { insightBySlug, insights, surveyTotals } from "@/lib/insights";
-import { pageMeta, SITE_URL } from "@/lib/site";
+import { isoDate, pageMeta, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -46,8 +46,8 @@ export default async function InsightPage({ params }: Props) {
         headline: text.title,
         description: text.description,
         inLanguage: locales[lang].hreflang,
-        datePublished: x.date,
-        dateModified: x.updated ?? x.date,
+        datePublished: isoDate(x.date),
+        dateModified: isoDate(x.updated ?? x.date),
         image: `${SITE_URL}/og/${lang}/insights/${slug}.jpg`,
         mainEntityOfPage: url,
         author: { "@id": `${SITE_URL}/#org` },

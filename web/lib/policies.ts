@@ -8,7 +8,7 @@ import type { Lang } from "./i18n";
 
 export const CONTACT_EMAIL = "contact@guildmarch.com";
 // Date the privacy page and terms took effect; change it with any change to their substance
-export const POLICY_DATE = "2026-11-21";
+export const POLICY_DATE = "2026-12-08";
 
 export type PolicySlug = "about" | "contact" | "privacy" | "terms";
 export type PolicyText = { title: string; lead: string; description: string; sections: { h: string; p: string[] }[] };
@@ -59,7 +59,7 @@ const ko: Record<PolicySlug, PolicyText> = {
   privacy: {
     title: "개인정보처리방침",
     lead: "Guild March가 무엇을 저장하고 무엇을 저장하지 않는지 적습니다.",
-    description: "Guild March의 개인정보처리방침. 계정·이메일·IP를 저장하지 않고 공개 게임 데이터만 다룹니다. 분석, 글꼴, 호스팅, 광고 쿠키와 삭제 요청 방법.",
+    description: "Guild March의 개인정보처리방침. 계정·이메일·IP를 저장하지 않고 공개 게임 데이터만 다룹니다. 분석, 호스팅, 광고 쿠키와 삭제 요청 방법.",
     sections: [
       { h: "요약", p: [
         "이 사이트에는 로그인이 없고, 방문자의 이메일, 계정, IP 주소를 저장하지 않습니다. 저장하는 것은 블리자드가 공개하는 게임 데이터와, 방문자가 양식에 적어 보낸 길드·캐릭터 이름, 디스코드 알림을 신청한 채널의 웹후크 주소, 그리고 IP를 되돌릴 수 없게 바꾼 익명 방문 기록뿐입니다.",
@@ -79,11 +79,11 @@ const ko: Record<PolicySlug, PolicyText> = {
       { h: "사이트를 운영하는 데 쓰는 서비스", p: [
         "Cloudflare: 사이트 전송, 보안(과도한 요청 차단), 방문 통계(Cloudflare Web Analytics). 통계는 쿠키를 쓰지 않고 개인을 구별하지 않는 합계로만 봅니다. 요청을 처리하는 동안 Cloudflare가 IP 주소를 다루지만 이 사이트는 그것을 저장하지 않습니다.",
         "Supabase: 게임 데이터와 양식 내용을 저장하는 데이터베이스.",
-        "Google Fonts: 글꼴 파일을 Google 서버에서 받아 옵니다. 이때 브라우저가 Google에 접속합니다.",
         "GitHub: 일주일에 두 번 데이터를 갱신하는 작업을 돌립니다. 방문자 정보는 다루지 않습니다.",
       ] },
       { h: "쿠키와 광고", p: [
         "지금(" + POLICY_DATE + ") 이 사이트는 자체 쿠키를 쓰지 않고 광고도 없습니다.",
+        "최근에 본 길드 3곳까지는 첫 화면의 '내 길드'에 보여 주려고 이 브라우저에만 저장합니다. 서버로 보내지 않으며, 첫 화면의 × 버튼이나 브라우저의 사이트 데이터 삭제로 지울 수 있습니다.",
         "운영비를 위해 Google AdSense 광고를 붙일 수 있습니다. 그 경우 Google을 비롯한 제3자 광고 사업자가 쿠키를 사용해 이 사이트와 다른 사이트 방문 기록을 바탕으로 광고를 보여 줄 수 있습니다. 맞춤 광고는 [Google 광고 설정](https://adssettings.google.com)이나 [aboutads.info](https://www.aboutads.info)에서 끌 수 있습니다. 유럽 경제 지역과 영국 방문자에게는 광고 쿠키 전에 동의를 받습니다.",
         "블리자드에서 받은 게임 데이터는 광고 타기팅에 쓰지 않습니다. 광고를 시작하면 이 페이지를 고치고 시행일을 바꿉니다.",
       ] },
@@ -166,7 +166,7 @@ const en: Record<PolicySlug, PolicyText> = {
   privacy: {
     title: "Privacy Policy",
     lead: "What Guild March keeps, and what it doesn't.",
-    description: "Guild March privacy policy. No accounts, emails or IP addresses are stored; only public game data. Analytics, fonts, hosting, ad cookies and how to ask for removal.",
+    description: "Guild March privacy policy. No accounts, emails or IP addresses are stored; only public game data. Analytics, hosting, ad cookies and how to ask for removal.",
     sections: [
       { h: "In short", p: [
         "There are no logins, and we don't store visitors' emails, accounts or IP addresses. We keep the game data Blizzard makes public, the guild or character names people send through our forms, the webhook URLs of Discord channels signed up for weekly results, and anonymous visit records that can't be turned back into an IP address. Nothing else.",
@@ -186,11 +186,11 @@ const en: Record<PolicySlug, PolicyText> = {
       { h: "Services the site runs on", p: [
         "Cloudflare: delivers the site, blocks excessive requests, and counts visits (Cloudflare Web Analytics). Analytics uses no cookies and shows only totals that don't single anyone out. Cloudflare handles IP addresses while serving requests; this site doesn't store them.",
         "Supabase: the database holding the game data and form entries.",
-        "Google Fonts: font files load from Google's servers, so your browser connects to Google.",
         "GitHub: runs the data update job twice a week. It handles no visitor data.",
       ] },
       { h: "Cookies and advertising", p: [
         `As of ${POLICY_DATE} the site sets no cookies of its own and shows no ads.`,
+        "Up to three guilds you looked at last are saved in this browser only, to show them under \"My guild\" on the home page. They are never sent to the server; remove them with the × button on the home page or by clearing the site's data in your browser.",
         "We may add Google AdSense ads to cover running costs. Third-party vendors, including Google, would then use cookies to show ads based on your visits to this and other sites. You can turn off personalized ads in [Google Ads Settings](https://adssettings.google.com) or at [aboutads.info](https://www.aboutads.info). Visitors in the European Economic Area and the UK are asked for consent before any ad cookies.",
         "Game data from Blizzard is never used to target ads. If ads start, this page will be updated and its date changed.",
       ] },
@@ -273,7 +273,7 @@ const zh: Record<PolicySlug, PolicyText> = {
   privacy: {
     title: "隱私權政策",
     lead: "說明 Guild March 保存什麼、不保存什麼。",
-    description: "Guild March 隱私權政策。不保存帳號、電子郵件或 IP，只處理公開遊戲資料。分析、字型、主機、廣告 Cookie 與刪除申請方式。",
+    description: "Guild March 隱私權政策。不保存帳號、電子郵件或 IP，只處理公開遊戲資料。分析、主機、廣告 Cookie 與刪除申請方式。",
     sections: [
       { h: "摘要", p: [
         "本站沒有登入功能，也不保存訪客的電子郵件、帳號或 IP 位址。保存的只有 Blizzard 公開的遊戲資料，訪客透過表單送出的公會或角色名稱，申請 Discord 通知的頻道 Webhook 網址，以及無法還原成 IP 的匿名造訪紀錄。",
@@ -293,11 +293,11 @@ const zh: Record<PolicySlug, PolicyText> = {
       { h: "網站使用的服務", p: [
         "Cloudflare：傳送網站、安全防護（阻擋過量請求）與造訪統計（Cloudflare Web Analytics）。統計不使用 Cookie，只看不會識別個人的總數。處理請求時 Cloudflare 會接觸 IP 位址，但本站不保存。",
         "Supabase：保存遊戲資料與表單內容的資料庫。",
-        "Google Fonts：字型檔從 Google 伺服器載入，此時瀏覽器會連線到 Google。",
         "GitHub：每週兩次執行資料更新工作，不處理訪客資訊。",
       ] },
       { h: "Cookie 與廣告", p: [
         `截至 ${POLICY_DATE}，本站不使用自己的 Cookie，也沒有廣告。`,
+        "最近查看的公會（最多 3 個）只儲存在這個瀏覽器，用來顯示在首頁的「我的公會」。不會傳送到伺服器，可用首頁的 × 按鈕或清除瀏覽器的網站資料來刪除。",
         "為了支付營運費用，本站可能加入 Google AdSense 廣告。屆時包括 Google 在內的第三方廣告商可能使用 Cookie，依您造訪本站及其他網站的紀錄顯示廣告。您可以在 [Google 廣告設定](https://adssettings.google.com)或 [aboutads.info](https://www.aboutads.info) 關閉個人化廣告。歐洲經濟區與英國的訪客，在使用廣告 Cookie 前會先徵求同意。",
         "從 Blizzard 取得的遊戲資料絕不用於廣告投放。開始放廣告時，會修改本頁並更新施行日期。",
       ] },

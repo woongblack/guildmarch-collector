@@ -54,6 +54,10 @@ export function metaDescription(text: string, max = 160): string {
   return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:·、，.。]+$/, "")}…`;
 }
 
+// Article dates are written as a day ("2026-11-15"). Google's Article check wants a time and a time zone,
+// so a bare day becomes midnight in Korea, where the dates are written; full timestamps pass through
+export const isoDate = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+09:00` : d);
+
 // path comes after the language segment and ends with a slash, like "/guide/"
 export function pageMeta(
   lang: Lang,
@@ -74,7 +78,7 @@ export function pageMeta(
     alternates: opts.noindex ? { canonical: url } : { canonical: url, languages: languageAlternates(path, "", opts.langs) },
     openGraph: {
       ...(opts.article
-        ? { type: "article" as const, publishedTime: opts.article.published, modifiedTime: opts.article.modified ?? opts.article.published }
+        ? { type: "article" as const, publishedTime: isoDate(opts.article.published), modifiedTime: isoDate(opts.article.modified ?? opts.article.published) }
         : { type: "website" as const }),
       url,
       title,
