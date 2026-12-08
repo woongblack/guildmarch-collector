@@ -11,3 +11,10 @@ export function weekRange(lang: Lang, week: number) {
   const fmt = new Intl.DateTimeFormat(locales[lang].intl, { timeZone: zone, year: "numeric", month: "short", day: "numeric", weekday: "short" });
   return t(lang).weeks.range(fmt.format(from), fmt.format(from + WEEK));
 }
+
+// A season's dates from its first and last week (from 1): the first week's start to the last week's close
+export function seasonRange(lang: Lang, from: number, to: number) {
+  const zone = lang === "zh-tw" ? "Asia/Taipei" : "Asia/Seoul";
+  const fmt = new Intl.DateTimeFormat(locales[lang].intl, { timeZone: zone, year: "numeric", month: "short", day: "numeric", weekday: "short" });
+  return t(lang).weeks.range(fmt.format(FIRST_WEEK + (from - 1) * WEEK), fmt.format(FIRST_WEEK + to * WEEK));
+}

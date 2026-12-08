@@ -18,7 +18,8 @@ import {
 } from "./league.ts";
 import { AFFILIATION, GUILDS, mockSeason } from "./mock-season.ts";
 import mapCells from "./map-cells.json";
-import type { Faction, Region, RegionData, Ruleset, SiteData, SiteGuild, TerritoryRecord } from "./site-data.ts";
+import type { Faction, Region, RegionData, Ruleset, SeasonRecord, SiteData, SiteGuild, TerritoryRecord } from "./site-data.ts";
+import { SEASON_TITLES, cellCounts, landRanks, type SeasonTitle } from "./season.ts";
 import { provisionalWeek, runTerritory, type MapCells, type MarchEvent, type TerritoryGuild, type TerritoryWeek } from "./territory.ts";
 
 export type { Badge, Change, Faction, League, Parts, Region, Ruleset };
@@ -371,56 +372,57 @@ function packEvents(events: MarchEvent[] | undefined, index: (id: string | null)
 // Evenly spread hues, bright enough to read over the painted map
 const guildColor = (i: number) => `hsl(${Math.round((i * 137.508) % 360)} 78% 58%)`;
 
+// One map as the browser draws it: its stored weeks, and ahead, the open week's forecast (R-31)
+function mapView(region: Region, ruleset: Ruleset, records: TerritoryRecord[], ahead?: TerritoryRecord): TerritoryMap {
+  const { ranks, guilds } = load();
+  const tables = tablesOf(ranks, region);
+  const mapGuilds = ranks.guilds
+    .filter((g) => g.region === region && g.ruleset === ruleset)
+    .map((g, i) => ({ id: g.id, name: g.name, faction: g.faction, color: guildColor(i) }));
+  const ids = mapGuilds.map((g) => g.id);
+  const regionCount = (mapCells as unknown as MapCells).regions;
+  const index = (id: string | null) => (id ? ids.indexOf(id) : -1);
+  const view = (w: TerritoryRecord, tier: (id: string) => number): TerritoryWeekView => ({
+    week: w.week + 1,
+    owner: w.owner.map(index),
+    capitals: ids.map((id) => w.capitals[id] ?? -1),
+    cells: ids.map((id) => w.owner.filter((o) => o === id).length),
+    lords: ids.map((id) => Object.values(w.lords).filter((l) => l === id).length),
+    regionLords: Array.from({ length: regionCount }, (_, r) => index(w.lords[r] ?? null)),
+    tiers: ids.map(tier),
+    multiplier: w.multiplier,
+    claimed: w.claimed,
+    captured: w.captured,
+    events: packEvents(w.events, index),
+  });
+  const open = ahead ? tables.find((t) => t.week === ahead.week && !t.closed) : undefined;
+  const provisional = open ? new Map(provisionalWeek(open, new Set(ids)).map((g) => [g.id, g.tier])) : null;
+  const map: TerritoryMap = {
+    ruleset,
+    region,
+    // Before week one the map is the mock season, whose guilds have no pages to link to
+    linked: ranks === guilds,
+    guilds: mapGuilds,
+    weeks: records.map((w) => {
+      const table = tables.find((t) => t.week === w.week);
+      return view(w, (id) => table?.guilds.find((g) => g.id === id)?.tier ?? 0);
+    }),
+    forecast: ahead && provisional ? view(ahead, (id) => provisional.get(id) ?? 0) : null,
+    asOf: ranks.lastRun,
+    sieges: [],
+    closesAt: ahead ? FIRST_WEEK + (ahead.week + 1) * 7 * 86_400_000 : null,
+  };
+  if (map.forecast) map.sieges = siegesOf(map.forecast, map.weeks.at(-1) ?? null);
+  return map;
+}
+
 const territoryCache = new Map<Region, TerritoryMap[]>();
-// Maps with at least one closed week; empty before the first week closes
+// The latest season's maps with at least one closed week; empty before the first week closes
 export function territoryView(region: Region): TerritoryMap[] {
   const hit = territoryCache.get(region);
   if (hit) return hit;
-  const { ranks, guilds } = load();
-  const { territory } = ranks.regions[region] ?? emptyRegion();
-  const tables = tablesOf(ranks, region);
-  const maps = rulesets.flatMap((ruleset) => {
-    const records = territory[ruleset];
-    if (!records.length) return [];
-    const mapGuilds = ranks.guilds
-      .filter((g) => g.region === region && g.ruleset === ruleset)
-      .map((g, i) => ({ id: g.id, name: g.name, faction: g.faction, color: guildColor(i) }));
-    const ids = mapGuilds.map((g) => g.id);
-    const regionCount = (mapCells as unknown as MapCells).regions;
-    const index = (id: string | null) => (id ? ids.indexOf(id) : -1);
-    const view = (w: TerritoryRecord, tier: (id: string) => number): TerritoryWeekView => ({
-      week: w.week + 1,
-      owner: w.owner.map(index),
-      capitals: ids.map((id) => w.capitals[id] ?? -1),
-      cells: ids.map((id) => w.owner.filter((o) => o === id).length),
-      lords: ids.map((id) => Object.values(w.lords).filter((l) => l === id).length),
-      regionLords: Array.from({ length: regionCount }, (_, r) => index(w.lords[r] ?? null)),
-      tiers: ids.map(tier),
-      multiplier: w.multiplier,
-      claimed: w.claimed,
-      captured: w.captured,
-      events: packEvents(w.events, index),
-    });
-    const ahead = ranks.regions[region]?.forecast?.[ruleset];
-    const open = ahead ? tables.find((t) => t.week === ahead.week && !t.closed) : undefined;
-    const provisional = open ? new Map(provisionalWeek(open, new Set(ids)).map((g) => [g.id, g.tier])) : null;
-    return [{
-      ruleset,
-      region,
-      // Before week one the map is the mock season, whose guilds have no pages to link to
-      linked: ranks === guilds,
-      guilds: mapGuilds,
-      weeks: records.map((w) => {
-        const table = tables.find((t) => t.week === w.week);
-        return view(w, (id) => table?.guilds.find((g) => g.id === id)?.tier ?? 0);
-      }),
-      forecast: ahead && provisional ? view(ahead, (id) => provisional.get(id) ?? 0) : null,
-      asOf: ranks.lastRun,
-      sieges: [] as Siege[],
-      closesAt: ahead ? FIRST_WEEK + (ahead.week + 1) * 7 * 86_400_000 : null,
-    }];
-  });
-  for (const m of maps) if (m.forecast) m.sieges = siegesOf(m.forecast, m.weeks.at(-1) ?? null);
+  const data = load().ranks.regions[region] ?? emptyRegion();
+  const maps = rulesets.flatMap((ruleset) => (data.territory[ruleset].length ? [mapView(region, ruleset, data.territory[ruleset], data.forecast?.[ruleset])] : []));
   territoryCache.set(region, maps);
   return maps;
 }
@@ -507,6 +509,82 @@ export function factionTerritory(region: Region, week: number): Record<Ruleset, 
     m.guilds.forEach((g, i) => (out[m.ruleset][g.faction] += w.cells[i]));
   }
   return out;
+}
+
+// Finished seasons (R-21 rewards). Real data only: the mock season never plays a season out.
+const seasonsOf = (region: Region): SeasonRecord[] => (isSample() ? [] : load().ranks.regions[region]?.seasons ?? []);
+
+// Finished seasons, oldest first, with their first and last week as the week pages count them (from 1)
+export function seasonList(): { season: number; from: number; to: number }[] {
+  const seen = new Map<number, { season: number; from: number; to: number }>();
+  for (const r of shownRegions()) for (const s of seasonsOf(r)) seen.set(s.season, { season: s.season, from: s.weeks[0] + 1, to: s.weeks[1] + 1 });
+  return [...seen.values()].sort((a, b) => a.season - b.season);
+}
+
+export type SeasonHolder = { id: string; name: string; faction: Faction; cells: number; lords: number; place: number };
+export type SeasonMap = {
+  ruleset: Ruleset;
+  // Guilds holding land when the season ended, and what the whole season added up to
+  guilds: number;
+  claimed: number;
+  captured: number;
+  lords: number;
+  titles: Record<SeasonTitle, SeasonHolder[]>;
+  // The first ten rows of the land ranking
+  top: SeasonHolder[];
+};
+
+// One region's season as its page shows it: per map, the titles and the final land ranking
+export function seasonResult(region: Region, season: number): { maps: SeasonMap[]; linked: boolean } | null {
+  const { ranks, guilds } = load();
+  const s = seasonsOf(region).find((x) => x.season === season);
+  if (!s) return null;
+  const maps = rulesets.flatMap((ruleset): SeasonMap[] => {
+    const weeks = s.territory[ruleset];
+    const last = weeks.at(-1);
+    const given = s.titles[ruleset];
+    if (!last || !given) return [];
+    const cells = cellCounts(last.owner);
+    const places = landRanks(last.owner);
+    const holder = (id: string): SeasonHolder[] => {
+      const g = guildIn(ranks, id);
+      return g ? [{ id, name: g.name, faction: g.faction, cells: cells.get(id) ?? 0, lords: Object.values(last.lords).filter((l) => l === id).length, place: places.get(id) ?? 0 }] : [];
+    };
+    return [{
+      ruleset,
+      guilds: cells.size,
+      claimed: weeks.reduce((n, w) => n + w.claimed, 0),
+      captured: weeks.reduce((n, w) => n + w.captured, 0),
+      lords: Object.keys(last.lords).length,
+      titles: Object.fromEntries(SEASON_TITLES.map((t) => [t, given[t].flatMap(holder)])) as SeasonMap["titles"],
+      top: [...places].sort((a, b) => a[1] - b[1] || Number(a[0]) - Number(b[0])).flatMap(([id]) => holder(id)).slice(0, 10),
+    }];
+  });
+  return { maps, linked: ranks === guilds };
+}
+
+// A finished season's maps for the map view, week by week with the march replay where it was kept
+export function seasonMaps(region: Region, season: number): TerritoryMap[] {
+  const s = seasonsOf(region).find((x) => x.season === season);
+  if (!s) return [];
+  return rulesets.flatMap((ruleset) => (s.territory[ruleset].length ? [{ ...mapView(region, ruleset, s.territory[ruleset]), asOf: null }] : []));
+}
+
+// Season titles a guild has earned, oldest season first, for its page
+export function guildSeasonTitles(id: string): { season: number; title: SeasonTitle }[] {
+  const g = guildIn(load().ranks, id);
+  if (!g) return [];
+  return seasonsOf(g.region).flatMap((s) => SEASON_TITLES.filter((t) => s.titles[g.ruleset]?.[t].includes(id)).map((title) => ({ season: s.season, title })));
+}
+
+// Guilds that earned a title in the last finished season, across regions, for the title's page
+export type TitleHolder = SeasonHolder & { region: Region; ruleset: Ruleset };
+export function seasonTitleHolders(title: SeasonTitle): { season: number | null; rows: TitleHolder[]; linked: boolean } {
+  const { ranks, guilds } = load();
+  const season = seasonList().at(-1)?.season ?? null;
+  if (season === null) return { season, rows: [], linked: ranks === guilds };
+  const rows = shownRegions().flatMap((region) => (seasonResult(region, season)?.maps ?? []).flatMap((m) => m.titles[title].map((h) => ({ ...h, region, ruleset: m.ruleset }))));
+  return { season, rows, linked: ranks === guilds };
 }
 
 // R-24: one region and ruleset on its own page. Leagues span both rulesets of a region, so this is

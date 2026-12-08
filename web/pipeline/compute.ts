@@ -1,9 +1,10 @@
 // Daily scoring (DB_Design.md step 3): rebuilds each guild's daily views from the DB, runs the same
 // engine the site's mock season uses, and writes week_member, guild_week and badges. A week that
 // has ended is closed once (tiers, badges) and its territory march is stored; closed weeks are
-// never rewritten.
+// never rewritten. When a season's last week has marched, its titles are stored once too.
 import { readFileSync } from "node:fs";
-import { rankWeek, scoreGuild, type CharacterSnapshot, type DailyGuildView, type TrackedGuild } from "../lib/league.ts";
+import { rankWeek, scoreGuild, type CharacterSnapshot, type DailyGuildView, type TrackedGuild, type WeekTable } from "../lib/league.ts";
+import { seasonTitles } from "../lib/season.ts";
 import { runTerritory, type MapCells, type TerritoryGuild } from "../lib/territory.ts";
 import { REGIONS, RULESETS, type Region, type Ruleset } from "../server/types.ts";
 import type { Sql } from "./db.ts";
@@ -132,9 +133,10 @@ async function scoreWeek(sql: Sql, region: Region, byDay: Map<number, Run>, week
 
 // The march input for one map: each closed week of the season up to week, as the engine takes it.
 // The export rebuilds the march log from the same input (R-30), so it must stay the one source.
-export async function seasonInput(sql: Sql, region: Region, ruleset: Ruleset, week: number): Promise<TerritoryGuild[][]> {
+// loaded: the region's week tables when the caller has them already, to save reading them again.
+export async function seasonInput(sql: Sql, region: Region, ruleset: Ruleset, week: number, loaded?: WeekTable[]): Promise<TerritoryGuild[][]> {
   const season = Math.floor(week / SEASON_WEEKS);
-  const tables = (await loadTables(sql, region, (week + 1) * 7)).filter((t) => t.closed && t.week >= season * SEASON_WEEKS && t.week <= week);
+  const tables = (loaded ?? await loadTables(sql, region, (week + 1) * 7)).filter((t) => t.closed && t.week >= season * SEASON_WEEKS && t.week <= week);
   const guilds = await sql`select id, registered_at, opted_out_at from guild where region = ${region} and ruleset = ${ruleset}`;
   const mine = new Map(guilds.map((g) => [String(g.id), g]));
   return tables.map((t) => {
@@ -163,6 +165,36 @@ async function marchTerritory(sql: Sql, region: Region, weekId: number, week: nu
   }
 }
 
+// bigint[] comes back from Postgres as strings, with empty cells as "NULL"
+export const cellOwner = (o: unknown) => (o == null || o === "NULL" ? null : String(o));
+
+// Season titles (lib/season.ts) for each map whose season has ended: worked out from the season's
+// march and stored once. A map without a row is tried again on the next run.
+async function closeSeasons(sql: Sql, region: Region) {
+  const ended = await sql`select tw.ruleset, tw.season, w.number, tw.owner from territory_week tw join week w on w.id = tw.week_id
+    where w.region = ${region} and w.number = tw.season * ${SEASON_WEEKS}
+      and not exists (select 1 from territory_season s where s.region = w.region and s.ruleset = tw.ruleset and s.season = tw.season)
+    order by w.number, tw.ruleset`;
+  for (const m of ended) {
+    const input = await seasonInput(sql, region, m.ruleset, m.number - 1);
+    const run = runTerritory(map, input);
+    // The titles must describe the maps on record, so the rebuilt season has to end on the stored map
+    const stored = (m.owner as unknown[]).map(cellOwner);
+    if (run.length !== SEASON_WEEKS || !run[run.length - 1].owner.every((o, i) => o === stored[i])) {
+      console.log(`[${region}] season ${m.season} ${m.ruleset}: rebuilt season differs from the stored maps, no titles given`);
+      continue;
+    }
+    const titles = seasonTitles(map, run.map((w, k) => ({
+      owner: w.owner,
+      ranked: input[k].filter((g) => g.status === "ranked").map((g) => g.id),
+      events: w.events,
+    })));
+    await sql`insert into territory_season (region, ruleset, season, titles)
+      values (${region}, ${m.ruleset}, ${m.season}, ${sql.json(titles)}) on conflict do nothing`;
+    console.log(`[${region}] season ${m.season} ${m.ruleset} closed: ${Object.entries(titles).map(([t, ids]) => `${t} ${ids.length}`).join(", ")}`);
+  }
+}
+
 export async function compute(sql: Sql) {
   for (const region of REGIONS) {
     const byDay = await runsByDay(sql, region);
@@ -184,6 +216,12 @@ export async function compute(sql: Sql) {
     const unmarched = await sql`select id, number from week w where region = ${region} and status = 'closed'
       and not exists (select 1 from territory_week t where t.week_id = w.id) order by number`;
     for (const w of unmarched) await marchTerritory(sql, region, w.id, w.number - 1);
+    // Titles never hold up the ranks: a failure here (the table not created yet, say) waits for the next run
+    try {
+      await closeSeasons(sql, region);
+    } catch (e) {
+      console.log(`[${region}] season titles skipped: ${e instanceof Error ? e.message : e}`);
+    }
   }
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RegionPanel, RegionProvider, RegionTabs } from "@/components/RegionTabs";
 import { PageHead, SiteShell } from "@/components/SiteShell";
@@ -7,7 +8,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { isLang, locales, t } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
 import { regionNames } from "@/lib/map-regions";
-import { isSample, mapCentres, mapRegions, regionLabels, shownRegions, territoryView, type Region } from "@/lib/data";
+import { isSample, mapCentres, mapRegions, regionLabels, seasonList, shownRegions, territoryView, type Region } from "@/lib/data";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -23,6 +24,7 @@ export default async function MapPage({ params }: Props) {
   const d = dict.mapPage;
   const shown = shownRegions();
   const initial: Region = shown.includes(locales[lang].home) ? locales[lang].home : shown[0];
+  const lastSeason = seasonList().at(-1)?.season ?? null;
 
   return (
     <SiteShell lang={lang} path="/map/" scene="valley-guild-war">
@@ -63,6 +65,7 @@ export default async function MapPage({ params }: Props) {
             ))}
           </ul>
           <p className="season-note">{d.seasonNote}</p>
+          {lastSeason !== null && <p className="finder-foot"><Link href={`/${lang}/seasons/${lastSeason}/`}>{dict.seasons.see(lastSeason)}</Link></p>}
         </section>
         <p className="page-note tmap-note">{d.note}</p>
       </main>

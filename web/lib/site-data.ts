@@ -2,6 +2,7 @@
 // time. The mock season fills the same shape when there is no real data yet.
 import type { WeekTable } from "./league.ts";
 import type { MarchEvent } from "./territory.ts";
+import type { SeasonTitles } from "./season.ts";
 
 export type Region = "kr" | "tw" | "us" | "eu";
 export type Ruleset = "pvp" | "normal";
@@ -23,6 +24,18 @@ export type TerritoryRecord = {
   events?: MarchEvent[];
 };
 
+// A finished season: its maps week by week and the guilds that earned each title (lib/season.ts).
+// Kept for every season played, so past seasons stay readable after the map is cleared.
+export type SeasonRecord = {
+  // Counted from 1
+  season: number;
+  // First and last week of the season, counted from 0 like TerritoryRecord.week
+  weeks: [number, number];
+  territory: Record<Ruleset, TerritoryRecord[]>;
+  // Missing for a map nobody was on that season
+  titles: Partial<Record<Ruleset, SeasonTitles>>;
+};
+
 export type RegionData = {
   // Week 0 first; the last table is the week in progress
   tables: WeekTable[];
@@ -30,6 +43,8 @@ export type RegionData = {
   territory: Record<Ruleset, TerritoryRecord[]>;
   // R-31: the open week's march as if it closed at the last update; week is the open week
   forecast?: Partial<Record<Ruleset, TerritoryRecord>>;
+  // Finished seasons, oldest first; missing in data exported before season titles
+  seasons?: SeasonRecord[];
 };
 
 // One region and ruleset of the population page: current members of registered guilds, counted at

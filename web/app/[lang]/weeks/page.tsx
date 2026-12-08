@@ -45,6 +45,7 @@ export default async function Weeks({ params }: Props) {
         ) : (
           <div className="frame"><EmptyState text={d.notClosed} lang={lang} /></div>
         )}
+        <p className="finder-foot"><Link href={`/${lang}/seasons/`}>{dict.seasons.title}</Link></p>
       </main>
     </SiteShell>
   );

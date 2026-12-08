@@ -5,7 +5,7 @@ import { insights } from "@/lib/insights";
 import { news } from "@/lib/news";
 import { reportList, reportNotes } from "@/lib/report";
 import { regionListIndexable } from "@/lib/guild-regions";
-import { guildsSample, population, regions, boardIndexable, boards, closedWeeks, factions, guildDetail, guildIds, guildIndexable, isSample, lastRun, placeIndexable, sideIndexable } from "@/lib/data";
+import { guildsSample, population, regions, boardIndexable, boards, closedWeeks, factions, guildDetail, guildIds, guildIndexable, isSample, lastRun, placeIndexable, seasonList, sideIndexable } from "@/lib/data";
 import { FIRST_WEEK } from "@/server/types";
 import { terms } from "@/lib/glossary";
 import { POP_MIN } from "@/lib/population-link";
@@ -54,6 +54,9 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
   // they are noindex. Rules pages (answers, glossary, tiers, badges) are always listed.
   const ranked = boards().filter((b) => boardIndexable(b.region, b.ruleset)).map((b) => `/ranks/${b.slug}/`);
   const weeks = isSample() ? [] : closedWeeks().map((w) => `/weeks/${w}/`);
+  // A finished season's page changed when its last week closed
+  const seasons = new Map(seasonList().map((s) => [`/seasons/${s.season}/`, closedAt(s.to)]));
+  const lastSeason = seasonList().at(-1);
   // Reports join with the owner's notes (in any language); without them they repeat the tables
   const reports = isSample() ? [] : reportList().filter((r) => langs.some((l) => reportNotes(r.week, r.region, l).length)).map((r) => `/reports/${r.week}/${r.region}/`);
   const placed = boards().flatMap((b) => {
@@ -69,6 +72,7 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     ...(reportList().length && !isSample() ? ["/reports/", ...reports] : []),
     ...(ranked.length ? ["/ranks/", ...ranked] : []),
     ...(weeks.length ? ["/weeks/", ...weeks] : []),
+    ...(lastSeason ? ["/seasons/", ...seasons.keys()] : []),
     ...boards().flatMap((b) => factions.filter((f) => sideIndexable(b.region, b.ruleset, f)).map((f) => `/ranks/${b.slug}/${f}/`)),
     ...placed,
   ];
@@ -87,7 +91,8 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     root,
     ...data.map((p) => {
       const week = /^\/weeks\/(\d+)\/$/.exec(p);
-      return entry(p, week ? closedAt(Number(week[1])) : run);
+      if (p === "/seasons/") return entry(p, closedAt(lastSeason!.to));
+      return entry(p, week ? closedAt(Number(week[1])) : seasons.get(p) ?? run);
     }),
     ...guilds,
     ...(news.length ? entry("/news/", newest(news.map((x) => x.updated ?? x.date))) : []),

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EmptyState } from "@/components/EmptyState";
+import { LandList } from "@/components/LandList";
 import { RankList } from "@/components/RankList";
 import { SiteShell } from "@/components/SiteShell";
 import { isLang, t, type Lang } from "@/lib/i18n";
-import { badgeHolders, type Badge } from "@/lib/data";
+import { badgeHolders, seasonTitleHolders, type Badge } from "@/lib/data";
+import type { SeasonTitle } from "@/lib/season";
 import { pageMeta } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string; badge: string }> };
@@ -51,6 +53,8 @@ export default async function BadgePage({ params }: Props) {
   const dict = t(lang);
   const d = dict.honors;
   const holders = b.kind === "weekly" ? badgeHolders(badge as Badge) : null;
+  // A season title's holders are the last finished season's; none before the first season ends
+  const earned = b.kind === "season" ? seasonTitleHolders(badge as SeasonTitle) : null;
   const all = [...weekly, ...season];
   const i = all.indexOf(badge as Badge);
 
@@ -77,9 +81,18 @@ export default async function BadgePage({ params }: Props) {
         </article>
 
         <section className="frame" aria-labelledby="badge-holders">
-          <h2 className="frame-plate" id="badge-holders">{d.badgeHolders}</h2>
+          <h2 className="frame-plate" id="badge-holders">{holders ? d.badgeHolders : dict.seasons.holdersTitle}</h2>
           {!holders ? (
-            <EmptyState text={d.seasonPending} />
+            !earned || earned.season === null ? (
+              <EmptyState text={d.seasonPending} />
+            ) : earned.rows.length ? (
+              <>
+                <p className="finder-count"><Link href={`/${lang}/seasons/${earned.season}/`}>{dict.seasons.holdersSeason(earned.season)}</Link></p>
+                <LandList lang={lang} rows={earned.rows} linked={earned.linked} />
+              </>
+            ) : (
+              <p className="finder-empty">{dict.seasons.noneThisSeason}</p>
+            )
           ) : holders.week === null ? (
             <EmptyState text={d.noHolders} lang={lang} />
           ) : holders.rows.length ? (

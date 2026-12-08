@@ -16,7 +16,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { TierIcon } from "@/components/TierIcon";
 import { isLang, locales, t, updatedAt, type Lang } from "@/lib/i18n";
 import { regionNames } from "@/lib/map-regions";
-import { guildColorOf, guildDetail, guildIds, guildIndexable, guildMembers, guildNeighbours, guildProfile, guildsSample, guildTerritory, guildWar, type GuildDetail, type WeekResult } from "@/lib/data";
+import { guildColorOf, guildDetail, guildIds, guildIndexable, guildMembers, guildNeighbours, guildProfile, guildSeasonTitles, guildsSample, guildTerritory, guildWar, type GuildDetail, type WeekResult } from "@/lib/data";
 import { guildChange } from "@/lib/digest";
 import { guildLangs, pageMeta, SITE_URL } from "@/lib/site";
 
@@ -67,6 +67,7 @@ export default async function GuildPage({ params }: Props) {
   const weekLabel = (w: WeekResult) => (w.closed ? d.weekClosed(w.week) : g.weeks.length ? d.weekLive(w.week) : d.beforeStart);
   const tierName = (tier: number) => dict.tiers.names[tier - 1];
   const land = guildTerritory(g.id);
+  const seasonTitles = guildSeasonTitles(g.id);
   const moved = guildChange(g.region, g.id);
   const war = guildWar(g.id);
   const lastTier = [...g.weeks].reverse().find((w) => w.closed)?.tier ?? null;
@@ -213,6 +214,17 @@ export default async function GuildPage({ params }: Props) {
             {land && land.regions.length > 0 && (
               <ul className="guild-lordships" aria-label={dict.mapPage.lordOf}>
                 {land.regions.map((r) => <li key={r}>{dict.mapPage.lordTitle(regionNames(lang)[r])}</li>)}
+              </ul>
+            )}
+            {seasonTitles.length > 0 && (
+              <ul className="guild-lordships" aria-label={dict.honors.season}>
+                {seasonTitles.map((x) => (
+                  <li key={`${x.season}-${x.title}`}>
+                    <Link href={`/${lang}/seasons/${x.season}/`}>
+                      {dict.seasons.guildTitle(x.season, dict.mapPage.seasonRewards.find((r) => r.id === x.title)!.name)}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             )}
             {now.excluded > 0 && <p className="standing-note">{d.excluded(now.excluded)}</p>}

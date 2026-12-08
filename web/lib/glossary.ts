@@ -317,7 +317,7 @@ export const terms: Term[] = [
           "주간 1·2·3위는 리그 1~3위로 주를 마감한 길드가 받습니다. 3주 연속 상위권은 그 주와 앞선 두 주에 모두 리그 3위 안에 든 길드가 받습니다.",
           "급상승은 지난주보다 2계단 이상 올라 리그에서 가장 크게 오른 길드가 받습니다. 리그를 옮긴 길드는 대상이 아닙니다. 첫 순위는 처음으로 순위에 오른 길드가 받으며, 모두가 처음인 첫 주차에는 주지 않습니다.",
           "레벨·업적·명예 1위는 리그 안에서 그 항목의 인원당 점수가 가장 높은 길드가 받습니다. 레벨 점수에는 60레벨 달성 점수도 들어갑니다.",
-          "가장 좋은 값이 같은 길드가 여럿이면 모두 받습니다. 배지 규칙은 임시 규칙이며, 배지는 길드 페이지의 주차별 기록과 주차별 결과 페이지에 남습니다. 시즌이 끝날 때 줄 영토 칭호는 따로 준비 중입니다.",
+          "가장 좋은 값이 같은 길드가 여럿이면 모두 받습니다. 배지 규칙은 임시 규칙이며, 배지는 길드 페이지의 주차별 기록과 주차별 결과 페이지에 남습니다. 시즌이 끝날 때 주는 영토 칭호는 배지와 따로이며, 시즌 결산 페이지에 남습니다.",
         ],
       },
       en: {
@@ -327,7 +327,7 @@ export const terms: Term[] = [
           "First, second and third this week go to the guilds that finish the week first to third in their league. Top three, three weeks running goes to a guild that was in its league's top three this week and the two weeks before.",
           "Biggest climb goes to the guild that rose the most in its league, by at least 2 places since last week; guilds that changed league can't get it. First time ranked goes to a guild ranked for the first time, and isn't given in week one, when everyone is new.",
           "Top in levels, achievements and honor go to the guild with the most points per active member in that part of the score within its league. Level points include the bonus for reaching level 60.",
-          "When several guilds share the best value, they all get the badge. Badge rules are a draft. Badges stay in the guild page's week-by-week record and on the past weeks pages. The territory titles given at the end of a season are separate and still being prepared.",
+          "When several guilds share the best value, they all get the badge. Badge rules are a draft. Badges stay in the guild page's week-by-week record and on the past weeks pages. The territory titles given at the end of a season are separate from badges and stay on the season results page.",
         ],
       },
       "zh-tw": {
@@ -337,7 +337,7 @@ export const terms: Term[] = [
           "本週第一・第二・第三頒給以組內第 1～3 名結束一週的公會。連續三週前三頒給本週與前兩週都在組內前三的公會。",
           "最大躍升頒給比上週上升至少 2 名、且是組內上升最多的公會；換組的公會不列入。首次上榜頒給第一次上榜的公會，所有公會都是首次參加的第一週不頒發。",
           "等級・成就・榮譽第一頒給組內該項目每人分數最高的公會。等級分數包含達到 60 級的加分。",
-          "最佳數值相同的公會有好幾個時，全部都會獲得。徽章規則是暫定規則。徽章會留在公會頁面的歷週紀錄與歷週結果頁面上。賽季結束時頒發的領土稱號另外準備中。",
+          "最佳數值相同的公會有好幾個時，全部都會獲得。徽章規則是暫定規則。徽章會留在公會頁面的歷週紀錄與歷週結果頁面上。賽季結束時頒發的領土稱號與徽章分開，會留在賽季結算頁面上。",
         ],
       },
     },
@@ -607,7 +607,7 @@ export const terms: Term[] = [
   {
     slug: "seasons",
     related: ["territory-map", "region-lord", "badges"],
-    links: ["/map/", "/weeks/"],
+    links: ["/map/", "/seasons/", "/weeks/"],
     text: {
       ko: {
         term: "시즌",
@@ -615,7 +615,7 @@ export const terms: Term[] = [
         body: [
           "첫 시즌은 2026년 11월 19일에 시작한 1~4주차입니다. 시즌 안에서는 주마다 진군이 이어지고, 시즌이 바뀌면 모든 칸과 수도가 빈칸으로 돌아갑니다.",
           "시즌을 4주로 둔 이유는 지도가 보통 2~3주 만에 차고, 그 뒤로는 빼앗기 위주가 되기 때문입니다. 정해진 기간마다 지도를 비워야 새로 들어온 길드도 처음부터 겨룰 수 있습니다.",
-          "시즌이 끝나면 지도마다 시즌 영토 1위, 대륙의 패자, 철옹성, 역전 칭호를 줄 계획입니다. 기준은 초안이고 첫 시즌 마감 전에 확정하며, 실제 지급 계산은 아직 만들지 않았습니다.",
+          "시즌이 끝나면 지도마다 시즌 영토 1위, 대륙의 패자, 철옹성, 역전 칭호를 줍니다. 철옹성은 땅을 한 칸도 빼앗기지 않고 영토 순위 상위 10% 안에서 시즌을 마친 길드가, 역전은 첫 주보다 영토 순위가 가장 많이 오른 길드(3계단 이상)가 받습니다. 칭호는 마감 뒤 첫 갱신에서 정해져 시즌 결산 페이지와 길드 페이지에 남습니다.",
           "점수, 리그, 등급은 시즌과 상관없이 매주 따로 매깁니다. 시즌은 영토 지도와 영토 칭호에만 해당합니다.",
         ],
       },
@@ -625,7 +625,7 @@ export const terms: Term[] = [
         body: [
           "The first season is weeks 1 to 4, starting November 19, 2026. Within a season the marches carry on week to week; when a new season starts, every cell and capital goes back to empty.",
           "Seasons are four weeks because the map usually fills in two or three weeks and is mostly about taking land after that. Clearing it on a fixed schedule lets newly added guilds compete from the start.",
-          "At the end of a season, each map is planned to give out Season land leader, Continent ruler, Unbroken hold and Comeback titles. The thresholds are a draft to be settled before the first season ends, and the payout isn't built yet.",
+          "At the end of a season, each map gives out Season land leader, Continent ruler, Unbroken hold and Comeback titles. Unbroken hold goes to guilds that never lost a cell and finished in the top 10% of the land ranking; Comeback goes to the guild that climbed the most places in the land ranking since the first week, three or more. Titles are set at the first update after the close and stay on the season results page and on each guild's page.",
           "Scores, leagues and tiers are worked out every week regardless of seasons. Seasons only apply to the territory map and its titles.",
         ],
       },
@@ -635,7 +635,7 @@ export const terms: Term[] = [
         body: [
           "第一個賽季是從 2026 年 11 月 19 日開始的第 1～4 週。賽季內每週的進軍會延續下去；新賽季開始時，所有格子與首都都會回到無主狀態。",
           "賽季定為四週，是因為地圖通常兩三週就會填滿，之後主要是互相奪取。定期清空地圖，新加入的公會也能從頭開始競爭。",
-          "賽季結束時，每張地圖預計頒發賽季領土第一、大陸霸主、鐵壁、逆轉等稱號。標準是草案，會在第一個賽季結束前確定，實際的頒發計算還沒有做。",
+          "賽季結束時，每張地圖會頒發賽季領土第一、大陸霸主、鐵壁、逆轉等稱號。鐵壁頒給一格土地都沒被奪走、且以領土名次前 10% 結束賽季的公會；逆轉頒給領土名次比第一週上升最多（3 名以上）的公會。稱號在結束後的第一次更新決定，並留在賽季結算頁面與公會頁面上。",
           "分數、分組與等級不論賽季，每週分別計算。賽季只適用於領土地圖與領土稱號。",
         ],
       },

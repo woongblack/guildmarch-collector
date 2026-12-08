@@ -142,7 +142,7 @@ export function pageName(lang: Lang, path: string) {
   const s = t(lang).site;
   const names: Record<string, string> = {
     "/": s.home, "/guide/": s.guide, "/ranks/": s.boards, "/map/": s.map, "/factions/": s.factions,
-    "/guilds/": s.guilds, "/register/": s.register, "/weeks/": s.weeks, "/opt-out/": s.optOut,
+    "/guilds/": s.guilds, "/register/": s.register, "/weeks/": s.weeks, "/seasons/": s.seasons, "/opt-out/": s.optOut,
     "/glossary/": s.glossary, "/answers/": s.answers, "/reports/": s.reports, "/characters/": s.characters, "/insights/": s.insights, "/news/": s.news, "/population/": s.population, "/tiers/": s.tiers, "/badges/": s.badges,
     "/about/": s.about, "/contact/": s.contact, "/privacy/": s.privacy, "/terms/": s.terms,
   };
