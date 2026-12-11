@@ -818,7 +818,9 @@ const en: Dict = {
   description:
     "An unofficial weekly ranking for World of Warcraft: Forever guilds. Add your guild's name and your weekly score is worked out automatically.",
   meta: {
-    homeTitle: "WoW Forever guild ranks: weekly guild rankings · Guild March",
+    // The site name comes first on the English home (also the bare address), so Google reads it as
+    // the site's name rather than one more page ending in "· Guild March"
+    homeTitle: "Guild March: WoW Forever weekly guild ranks",
     pageTitles: {
       guilds: "Find a WoW Forever guild: search by name, region and faction",
       map: "WoW Forever guild territory map",
@@ -845,7 +847,7 @@ const en: Dict = {
   nav: { rank: "Ranks", score: "Score", rules: "Rules", join: "Add" },
   hero: {
     game: "Guild March is an unofficial weekly ranking of WoW: Forever guilds, scored from public game data.",
-    title: "Where does your guild\nrank this week?",
+    title: "Guild March:\nwhere does your guild rank this week?",
     body: "Add your guild's name and we score it each week from your members' levels, achievements and honorable kills. The table starts over every Thursday morning.",
     cta: "Add your guild",
     secondary: "See how scoring works",
